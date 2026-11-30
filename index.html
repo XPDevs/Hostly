@@ -43,6 +43,14 @@ svg{display:block}
 .proj-name{border:1px solid transparent;border-radius:5px;padding:2px 6px;font-weight:600;font-size:13px;background:transparent;width:186px;text-overflow:ellipsis}
 .proj-name:hover{border-color:var(--line2)}
 .proj-name:focus{border-color:var(--ac);background:#fff}
+.page-switch{display:flex;align-items:center;gap:6px;margin-left:2px}
+.page-switch select{height:30px;max-width:158px;border:1px solid var(--line);border-radius:6px;background:var(--sf2);font:600 12px var(--ui);padding:0 8px;color:var(--ink2);cursor:pointer}
+.page-switch select:hover{border-color:var(--line2);background:#fff}
+.layer .pslug{font-family:var(--mo);font-size:8px;color:var(--li);margin-left:5px;white-space:nowrap}
+.layer .pact{width:19px;height:19px;border-radius:4px;display:grid;place-items:center;color:var(--li);flex:none}
+.layer .pact:hover{background:#fff;color:var(--ink)}
+@media (max-width:1180px){.page-switch select{max-width:110px}}
+@media (max-width:900px){.page-switch{display:none}}
 .save-state{font-size:10px;color:var(--li);padding-left:7px;display:flex;align-items:center;gap:5px}
 .save-state b{width:5px;height:5px;border-radius:50%;background:var(--ok);display:inline-block}
 .tb-space{flex:1}
@@ -382,6 +390,7 @@ select.fin{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 .wfc .switch::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;background:#fff;border-radius:50%}
 .wfc .switch.off{background:#d8dce4}.wfc .switch.off::after{left:2px;right:auto}
 .wfc .nav{display:flex;align-items:center;gap:26px;padding:16px 26px;width:100%}
+.wfc .nav .links a.on{color:var(--wf-ac);font-weight:600}
 .wfc .nav a{font-size:13px;font-weight:500;color:inherit;text-decoration:none;opacity:.8}
 .wfc .nav a:hover{opacity:1}
 .wfc .nav .brand{font-family:var(--wf-head,Georgia,serif);font-weight:800;font-size:16px;letter-spacing:-.02em}
@@ -468,6 +477,10 @@ select.fin{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
   <div class="proj-wrap">
     <input id="projName" class="proj-name" value="Untitled project" spellcheck="false" aria-label="Project name">
     <div class="save-state"><b></b><span id="saveState">Saved locally</span></div>
+  </div>
+  <div class="page-switch" title="Switch page">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11l5 5v11H4z"/><path d="M8 12h8M8 16h5"/></svg>
+    <select id="pageSelect" aria-label="Current page"></select>
   </div>
   <div class="tb-space"></div>
   <button class="cmdk" id="paletteBtn">
@@ -576,6 +589,7 @@ select.fin{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
   <aside id="right">
     <div class="panel-tabs">
       <button class="ptab on" data-rpane="layers">Layers</button>
+      <button class="ptab" data-rpane="pages">Pages</button>
       <button class="ptab" data-rpane="page">Page</button>
       <button class="ptab" data-rpane="theme">Theme</button>
     </div>
@@ -591,18 +605,42 @@ select.fin{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
       </div>
       <div class="layers-list" id="layerList"></div>
     </div>
+    <div class="pane" id="pane-pages" hidden>
+      <div class="page-sec">
+        <h4>Pages</h4>
+        <div style="display:flex;gap:6px;margin-bottom:9px">
+          <button class="btn sm" id="addPage" style="flex:1">New page</button>
+          <button class="btn sm" id="duplicatePage" style="flex:1">Duplicate</button>
+        </div>
+        <div class="layers-list" id="pagesList" style="padding:0"></div>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <button class="btn sm" id="pageUp" style="flex:1" title="Move this page earlier in the menu">Move up</button>
+          <button class="btn sm" id="pageDown" style="flex:1" title="Move this page later in the menu">Move down</button>
+        </div>
+        <div class="theme-note">Every page shares the site theme, fonts and custom CSS. Each keeps its own title, description and layers.</div>
+      </div>
+      <div class="page-sec">
+        <h4>For coursework</h4>
+        <div class="theme-note" style="margin-top:0">Load the college project to get four finished pages with a working menu, then replace the writing with your own. The report and lab report templates are built for submissions.</div>
+        <button class="btn" id="collegeBtn" style="width:100%;margin-top:8px">Load the college project</button>
+        <button class="btn" id="pagesPrint" style="width:100%;margin-top:6px">Print every page</button>
+      </div>
+    </div>
     <div class="pane" id="pane-page" hidden>
       <div class="page-sec">
-        <h4>Document</h4>
+        <h4>This page</h4>
+        <div class="field"><label>Page name</label><input class="fin" id="pgName" placeholder="Home"></div>
+        <div class="field"><label>Address slug</label><input class="fin" id="pgSlug" placeholder="home"></div>
         <div class="field"><label>Page title</label><input class="fin" id="pgTitle" placeholder="My website"></div>
         <div class="field"><label>Description</label><textarea class="fin" id="pgDesc" rows="2" placeholder="One sentence about this page"></textarea></div>
+        <small style="font-size:10px;color:var(--li);line-height:1.5;display:block">The title and description appear in search results and browser tabs. Leave the slug as home for the first page.</small>
+      </div>
+      <div class="page-sec">
+        <h4>Site</h4>
         <div class="frow">
           <div class="fg"><label class="fl">Language</label><select class="fin" id="pgLang"><option value="en">English</option><option value="en-GB">English, United Kingdom</option><option value="fr">French</option><option value="de">German</option><option value="es">Spanish</option><option value="pt">Portuguese</option><option value="ja">Japanese</option></select></div>
           <div class="fg"><label class="fl">Theme colour</label><input class="fin" id="pgTheme" type="color" value="#2f5bea" style="padding:3px 4px"></div>
         </div>
-      </div>
-      <div class="page-sec">
-        <h4>Sharing</h4>
         <div class="field"><label>Social image URL</label><input class="fin" id="pgOg" placeholder="https://example.com/cover.jpg"></div>
         <div class="field"><label>Favicon URL</label><input class="fin" id="pgFav" placeholder="https://example.com/icon.png"></div>
         <small style="font-size:10px;color:var(--li);line-height:1.5;display:block">Both are optional. Use absolute links so shared pages resolve correctly.</small>
@@ -610,7 +648,7 @@ select.fin{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
       <div class="page-sec">
         <h4>Advanced</h4>
         <div class="field"><label>Custom head tags</label><textarea class="fin" id="pgHead" rows="3" placeholder="Meta tags, fonts, analytics"></textarea></div>
-        <div class="field"><label>Custom page CSS</label><textarea class="fin" id="pgCss" rows="4" placeholder="body { background: #fff }"></textarea></div>
+        <div class="field"><label>Custom site CSS</label><textarea class="fin" id="pgCss" rows="4" placeholder="body { background: #fff }"></textarea></div>
       </div>
     </div>
     <div class="pane" id="pane-theme" hidden>
@@ -650,7 +688,7 @@ select.fin{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 <div class="overlay" id="m-templates">
   <div class="modal wide">
     <div class="modal-h">
-      <div><h2>Template library</h2><p>Thirty complete page compositions. Load one as a starting point, then replace copy, imagery and colours.</p></div>
+      <div><h2>Template library</h2><p>Complete page compositions, including four page projects for coursework and reports. Load one as a starting point, then replace copy, imagery and colours.</p></div>
       <button class="icon-btn close" data-close="m-templates" aria-label="Close"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="modal-b">
@@ -664,16 +702,21 @@ select.fin{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 <div class="overlay" id="m-export">
   <div class="modal">
     <div class="modal-h">
-      <div><h2>Export</h2><p>A single standalone file with inline styles. No dependencies and no build step.</p></div>
+      <div><h2>Export</h2><p>One standalone website, or a folder with a separate file for every page. Inline styles, no dependencies and no build step.</p></div>
       <button class="icon-btn close" data-close="m-export" aria-label="Close"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="modal-b">
       <div class="tabs-mini">
-        <button class="on" data-exp="html">HTML page</button>
+        <button class="on" data-exp="site">Website file</button>
+        <button data-exp="pages">Separate pages</button>
         <button data-exp="json">Project file</button>
       </div>
-      <div id="expHtml">
+      <div id="expSite">
         <div class="code-box" id="codePrev"></div>
+      </div>
+      <div id="expPages" class="hide">
+        <div class="note-b"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span>Download a folder with one file per page and links between them, ready to submit or host. The list shows the file each page becomes.</span></div>
+        <div class="code-box" id="pagesPrev"></div>
       </div>
       <div id="expJson" class="hide">
         <div class="note-b"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span>A project file keeps every layer, theme token and page setting. Import it later to continue editing.</span></div>
@@ -683,8 +726,9 @@ select.fin{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
     <div class="modal-f">
       <button class="btn" data-close="m-export">Close</button>
       <button class="btn" id="copyOut">Copy</button>
-      <button class="btn" id="dlJson">Download project</button>
+      <button class="btn hide" id="dlJson">Download project</button>
       <button class="btn primary" id="dlHtml">Download HTML</button>
+      <button class="btn primary hide" id="dlPg">Download pages</button>
     </div>
   </div>
 </div>
@@ -692,7 +736,7 @@ select.fin{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 <div class="overlay" id="m-publish">
   <div class="modal">
     <div class="modal-h">
-      <div><h2>Publish</h2><p>The full page is compressed into the link itself, so no server or account is required.</p></div>
+      <div><h2>Publish</h2><p>The whole site is compressed into the link itself, so no server or account is required. Menu links work between pages.</p></div>
       <button class="icon-btn close" data-close="m-publish" aria-label="Close"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="modal-b">
@@ -747,6 +791,7 @@ select.fin{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
       Live preview <span id="pvMeta"></span>
     </div>
     <div style="flex:1"></div>
+    <button class="btn" id="pvPrint">Print</button>
     <button class="btn" id="pvDesktop">Desktop</button>
     <button class="btn" id="pvMobile">Mobile</button>
     <button class="btn" id="pvClose">Close preview</button>
@@ -1043,6 +1088,7 @@ REG.seriesNav={cat:'Editorial',tag:'div',ic:'SRN',lb:'Series navigation',d:{w:60
 
 /* Semantic and utility */
 REG.headerSemantic={cat:'Semantic',tag:'header',ic:'HDR',lb:'Header landmark',d:{w:1180,h:'auto',text:'Site header'},html:e=>D(e,'',`<header class="card flat" style="display:flex;align-items:center;justify-content:space-between"><span class="w600 fs13">${e.text||'Site header'}</span><span class="tiny">Landmark</span></header>`)};
+REG.pagenav={cat:'Components',tag:'nav',ic:'MENU',lb:'Page menu',d:{w:1180,h:'auto',text:'My portfolio'},html:e=>D(e,'nav',`<span class="brand">${esc(e.text||'My site')}</span><div class="links">${state.pages.map(p=>`<a href="${pageHref(p.slug)}" data-slug-link="${esc(p.slug)}"${(ACTIVE_SLUG||curPage().slug)===p.slug?' class="on"':''}>${esc(p.name)}</a>`).join('')}</div>`)};
 REG.navSemantic={cat:'Semantic',tag:'nav',ic:'NVS',lb:'Navigation landmark',d:{w:700,h:'auto',text:'Home|Product|About|Contact'},html:e=>D(e,'card flat row gap16',split(e,'Home|Product|About|Contact').map(t=>`<a href="#" style="font-size:12.5px;color:var(--wf-ink2);text-decoration:none">${t.trim()}</a>`).join(''))};
 REG.articleSemantic={cat:'Semantic',tag:'article',ic:'ART',lb:'Article landmark',d:{w:720,h:'auto',text:'Article title\nArticle body content sits inside this landmark.'},html:e=>{const l=(e.text||'Article title\nBody content.').split('\n');return D(e,'card',`<article><h3 style="font-size:22px;margin-bottom:8px">${l[0]}</h3><p class="muted fs14">${l.slice(1).join(' ')||''}</p></article>`)}};
 REG.asideSemantic={cat:'Semantic',tag:'aside',ic:'ASD',lb:'Aside landmark',d:{w:300,h:'auto',text:'Related links\nA short list of supporting material.'},html:e=>{const l=(e.text||'Related links\nSupporting material.').split('\n');return D(e,'card tint',`<aside><p class="up muted mb8">${l[0]}</p><p class="fs12 muted">${l.slice(1).join(' ')}</p></aside>`)}};
@@ -1057,7 +1103,14 @@ REG.anchorNav={cat:'Semantic',tag:'nav',ic:'ANC',lb:'Anchor links',d:{w:520,h:'a
 const CATS=['Layout','Text','Lists','Media','Interactive','Forms','Tables','Components','Data','Commerce','Editorial','Semantic'];
 /* State */
 const STORE='webforge.studio.v3';
-let state={name:'Untitled project',vp:'d',zoom:1,autofit:true,grid:true,snap:true,sel:null,els:[],theme:{accent:'#2f5bea',head:"'Bricolage Grotesque',Georgia,serif",body:"Inter,system-ui,sans-serif",radius:10,width:1280,bg:'#ffffff'},meta:{title:'',desc:'',lang:'en',favicon:'',og:'',css:'',head:''}};
+let pidc=1;
+const newPage=(name,slug,els)=>({id:'p'+(pidc++),name,slug,title:'',desc:'',els:els||[]});
+const firstPage=newPage('Home','home');
+let state={name:'Untitled project',pages:[firstPage],pageId:firstPage.id,vp:'d',zoom:1,autofit:true,grid:true,snap:true,sel:null,theme:{accent:'#2f5bea',head:"'Bricolage Grotesque',Georgia,serif",body:"Inter,system-ui,sans-serif",radius:10,width:1280,bg:'#ffffff'},meta:{lang:'en',favicon:'',og:'',css:'',head:''}};
+Object.defineProperty(state,'els',{
+  get(){const p=state.pages.find(x=>x.id===state.pageId)||state.pages[0];return p?p.els:[]},
+  set(v){const p=state.pages.find(x=>x.id===state.pageId)||state.pages[0];if(p)p.els=v}
+});
 let hist=[],hidx=-1,idc=1,clipboard=null,saveTimer=null,drag=null,resize=null,guideTimer=null;
 
 const FONTS=[
@@ -1118,26 +1171,36 @@ function save(now){
   clearTimeout(saveTimer);
   $('saveState').textContent='Saving';
   const write=()=>{
-    try{localStorage.setItem(STORE,JSON.stringify({name:state.name,els:state.els,theme:state.theme,meta:state.meta}));}catch(e){}
+    try{localStorage.setItem(STORE,JSON.stringify({name:state.name,pages:state.pages,pageId:state.pageId,theme:state.theme,meta:state.meta}));}catch(e){}
     $('saveState').textContent='Saved locally';
   };
   now?write():saveTimer=setTimeout(write,650);
+}
+function applyProject(d){
+  if(!d)return false;
+  if(Array.isArray(d.pages)&&d.pages.length){
+    state.pages=d.pages.map(p=>({id:p.id||('p'+(pidc++)),name:p.name||'Page',slug:slugify(p.slug||p.name||'page','page'),title:p.title||'',desc:p.desc||'',els:Array.isArray(p.els)?p.els:[]}));
+    state.pageId=state.pages.some(p=>p.id===d.pageId)?d.pageId:state.pages[0].id;
+  }else if(Array.isArray(d.els)){
+    const page=newPage('Home','home',d.els);
+    page.title=(d.meta&&d.meta.title)||'';page.desc=(d.meta&&d.meta.desc)||'';
+    state.pages=[page];state.pageId=page.id;
+  }else return false;
+  state.name=d.name||'Untitled project';state.theme=Object.assign(state.theme,d.theme||{});
+  state.meta=Object.assign(state.meta,d.meta||{});delete state.meta.title;delete state.meta.desc;
+  idc=state.pages.reduce((m,p)=>p.els.reduce((mm,e)=>Math.max(mm,parseInt(String(e.id).replace(/\D/g,''))||0),m),0)+1;
+  return true;
 }
 function load(){
   try{
     const raw=localStorage.getItem(STORE);
     if(!raw)return false;
-    const d=JSON.parse(raw);
-    if(!d||!Array.isArray(d.els))return false;
-    state.els=d.els||[];state.name=d.name||'Untitled project';state.theme=Object.assign(state.theme,d.theme||{});
-    state.meta=Object.assign(state.meta,d.meta||{});
-    idc=state.els.reduce((m,e)=>Math.max(m,parseInt(String(e.id).replace(/\D/g,''))||0),0)+1;
-    return true;
+    return applyProject(JSON.parse(raw));
   }catch(e){return false}
 }
 
 /* History */
-function snapshot(){return JSON.stringify({els:state.els,theme:state.theme,meta:state.meta,name:state.name})}
+function snapshot(){return JSON.stringify({pages:state.pages,pageId:state.pageId,theme:state.theme,meta:state.meta,name:state.name})}
 function commit(){
   hist=hist.slice(0,hidx+1);
   hist.push(snapshot());
@@ -1155,12 +1218,126 @@ function updHistButtons(){
 function restore(h){
   try{
     const d=JSON.parse(h);
-    state.els=d.els;state.theme=Object.assign(state.theme,d.theme);state.meta=Object.assign(state.meta,d.meta);state.name=d.name;
+    if(Array.isArray(d.pages)&&d.pages.length){
+      state.pages=d.pages;state.pageId=state.pages.some(p=>p.id===d.pageId)?d.pageId:state.pages[0].id;
+    }else if(Array.isArray(d.els)){
+      const page=newPage('Home','home',d.els);state.pages=[page];state.pageId=page.id;
+    }
+    state.theme=Object.assign(state.theme,d.theme);state.meta=Object.assign(state.meta,d.meta);state.name=d.name;
     if(state.sel&&!state.els.some(e=>e.id===state.sel))state.sel=null;
   }catch(e){}
 }
-function undo(){if(hidx<=0)return;hidx--;restore(hist[hidx]);applyTheme();render();renderLayers();syncStyle();updHistButtons();save(true);toast('Undone')}
-function redo(){if(hidx>=hist.length-1)return;hidx++;restore(hist[hidx]);applyTheme();render();renderLayers();syncStyle();updHistButtons();save(true);toast('Redone')}
+function undo(){if(hidx<=0)return;hidx--;restore(hist[hidx]);applyTheme();render();renderLayers();renderPages();syncPage();syncStyle();updHistButtons();save(true);toast('Undone')}
+function redo(){if(hidx>=hist.length-1)return;hidx++;restore(hist[hidx]);applyTheme();render();renderLayers();renderPages();syncPage();syncStyle();updHistButtons();save(true);toast('Redone')}
+
+/* Pages */
+function curPage(){return state.pages.find(p=>p.id===state.pageId)||state.pages[0]}
+function pageIdx(){return state.pages.findIndex(p=>p.id===state.pageId)}
+function slugify(v,fb){return String(v||'').toLowerCase().trim().replace(/[^a-z0-9]+/g,'').replace(/^\d+/,'')||fb||'page'}
+function uniqueSlug(base,skipId){
+  const seed=slugify(base,'page');let s=seed,n=2;
+  while(state.pages.some(p=>p.slug===s&&p.id!==skipId)){s=seed+n++}
+  return s;
+}
+function switchPage(id,quiet){
+  if(!state.pages.some(p=>p.id===id)||id===state.pageId)return;
+  state.pageId=id;state.sel=null;
+  render();renderLayers();syncStyle();renderPages();syncPage();
+  if(!quiet)toast(curPage().name+' opened');
+}
+function addPage(){
+  askConfirm({title:'New page',msg:'Give the page a name. A matching address is created for you, and the page starts empty.',label:'Page name',value:'New page',ok:'Create page',onOk:(name)=>{
+    if(!name)return;
+    const page=newPage(name.trim(),uniqueSlug(name));
+    state.pages.push(page);state.pageId=page.id;state.sel=null;
+    render();renderLayers();renderPages();syncPage();commit();
+    toast(page.name+' added');
+  }});
+}
+function duplicatePage(){
+  const src=curPage();
+  const copy={id:'p'+(pidc++),name:src.name+' copy',slug:uniqueSlug(src.slug+'copy'),title:src.title,desc:src.desc,
+    els:JSON.parse(JSON.stringify(src.els)).map(e=>Object.assign({},e,{id:'e'+(idc++)}))};
+  state.pages.splice(pageIdx()+1,0,copy);state.pageId=copy.id;state.sel=null;
+  render();renderLayers();renderPages();syncPage();commit();toast('Page duplicated');
+}
+function setPageName(v){
+  const p=curPage();p.name=v||'Page';
+  renderPages();commit();
+}
+function setPageSlug(v){
+  const p=curPage(),old=p.slug;
+  const clean=slugify(v,p.slug)||p.slug;
+  if(clean===old){$('pgSlug').value=old;return}
+  p.slug=uniqueSlug(clean,p.id);
+  state.pages.forEach(pg=>pg.els.forEach(e=>{if(e.href==='#/'+old)e.href='#/'+p.slug}));
+  renderPages();syncPage();render();commit();
+}
+function removePage(id){
+  if(state.pages.length<2)return toast('A site needs at least one page');
+  const p=state.pages.find(x=>x.id===id);if(!p)return;
+  askConfirm({title:'Delete '+p.name,msg:'The page and its layers are removed. Undo remains available in this session.',ok:'Delete page',onOk:()=>{
+    const i=state.pages.findIndex(x=>x.id===id);
+    state.pages=state.pages.filter(x=>x.id!==id);
+    state.pages.forEach(pg=>pg.els.forEach(e=>{if(e.href==='#/'+p.slug)e.href='#/'}));
+    if(state.pageId===id){state.pageId=state.pages[Math.max(0,i-1)].id;state.sel=null}
+    render();renderLayers();renderPages();syncPage();commit();toast('Page deleted');
+  }});
+}
+function movePage(dir){
+  const i=pageIdx(),j=i+dir;
+  if(i<0||j<0||j>=state.pages.length)return;
+  const list=state.pages;
+  const t=list[i];list[i]=list[j];list[j]=t;
+  renderPages();commit();
+}
+function renderPages(){
+  const sel=$('pageSelect');
+  if(sel)sel.innerHTML=state.pages.map(p=>`<option value="${p.id}" ${p.id===state.pageId?'selected':''}>${esc(p.name)}</option>`).join('');
+  const list=$('pagesList');
+  if(list)list.innerHTML=state.pages.map((p,i)=>`<div class="layer ${p.id===state.pageId?'on':''}" data-pid="${p.id}">
+    <span class="lm">${String(i+1).padStart(2,'0')}</span>
+    <span class="ln">${esc(p.name)}<span class="pslug">#/${esc(p.slug)}</span></span>
+    <span class="pact" data-del-page="${p.id}" title="Delete page"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></span>
+  </div>`).join('')||'<div class="el-empty">No pages yet.</div>';
+  const up=$('pageUp'),down=$('pageDown');
+  if(up)up.disabled=pageIdx()<=0;
+  if(down)down.disabled=pageIdx()>=state.pages.length-1;
+}
+function printSite(){
+  const f=document.createElement('iframe');
+  f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;opacity:0';
+  f.title='Print view';
+  document.body.appendChild(f);
+  f.srcdoc=buildHtml();
+  f.onload=()=>{
+    try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('Printing is blocked in this browser')}
+    setTimeout(()=>f.remove(),60000);
+  };
+}
+function initPages(){
+  $('pageSelect').addEventListener('change',e=>switchPage(e.target.value));
+  $('addPage').addEventListener('click',addPage);
+  $('duplicatePage').addEventListener('click',duplicatePage);
+  $('pageUp').addEventListener('click',()=>movePage(-1));
+  $('pageDown').addEventListener('click',()=>movePage(1));
+  $('pagesList').addEventListener('click',e=>{
+    const del=e.target.closest('[data-del-page]');
+    if(del){removePage(del.dataset.delPage);return}
+    const row=e.target.closest('[data-pid]');
+    if(row)switchPage(row.dataset.pid);
+  });
+  $('pgName').addEventListener('input',e=>{curPage().name=e.target.value||'Page';renderPages();save()});
+  $('pgName').addEventListener('change',()=>commit());
+  $('pgSlug').addEventListener('change',e=>setPageSlug(e.target.value));
+  $('collegeBtn').addEventListener('click',()=>{const t=TPL.find(x=>x.name==='College project');t?loadTemplate(t):toast('Template not found')});
+  $('pagesPrint').addEventListener('click',printSite);
+  $('styleBody').addEventListener('change',e=>{
+    const s=e.target.closest('[data-href-page]');if(!s)return;
+    const el=selected();if(!el)return;
+    el.href=s.value;render();commit();syncStyle();
+  });
+}
 
 /* Canvas helpers */
 function canvasW(){return state.vp==='t'?834:state.vp==='m'?420:state.theme.width}
@@ -1420,6 +1597,10 @@ const SECTIONS=[
 function fieldHTML(f,el){
   const v=el[f.k];
   if(f.ty==='num')return `<div class="fg"><label class="fl">${f.l}</label><input class="fin" type="number" data-k="${f.k}" data-ty="num" value="${v===undefined||v===null?'':v}"></div>`;
+  if(f.ty==='text'&&f.k==='href'){
+    const opts=state.pages.map(p=>`<option value="#/${esc(p.slug)}" ${v==='#/'+p.slug?'selected':''}>${esc(p.name)}</option>`).join('');
+    return `<div class="fg"><label class="fl">${f.l}</label><input class="fin" type="text" data-k="href" data-ty="text" value="${esc(v)}" placeholder="${f.ph||''}"><select class="fin" data-href-page="1" style="margin-top:4px" aria-label="Link to a page"><option value="">Link to a page</option>${opts}<option value="#/">Top of the site</option></select></div>`;
+  }
   if(f.ty==='text')return `<div class="fg"><label class="fl">${f.l}</label><input class="fin" type="text" data-k="${f.k}" data-ty="text" value="${esc(v)}" placeholder="${f.ph||''}"></div>`;
   if(f.ty==='area')return `<div class="fg"><label class="fl">${f.l}</label><textarea class="fin" data-k="${f.k}" data-ty="text" placeholder="${f.ph||''}" rows="3">${esc(v)}</textarea></div>`;
   if(f.ty==='select')return `<div class="fg"><label class="fl">${f.l}</label><select class="fin" data-k="${f.k}" data-ty="text">${f.opts.map(o=>`<option value="${esc(o[0])}" ${String(v||'')===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>`;
@@ -1605,24 +1786,23 @@ function componentCSS(){
   cssCache=out;
   return out;
 }
-function buildHtml(){
+let EXPORT_MODE='hash',ACTIVE_SLUG='';
+function isHomePage(page){return !!page&&state.pages[0]&&state.pages[0].id===page.id}
+function pageHref(slug){
+  if(EXPORT_MODE!=='file')return '#/'+slug;
+  return isHomePage(state.pages.find(p=>p.slug===slug))?'index.html':slug+'.html';
+}
+function elMarkup(el){
+  let inner='';
+  try{inner=(REG[el.type]?.html||(x=>`<div class="wfc">${esc(x.text||'')}</div>`))(el)}catch(err){inner=''}
+  return `<div style="position:absolute;left:${el.x||0}px;top:${el.y||0}px;width:${el.w||320}px;${typeof el.h==='number'?'height:'+el.h+'px;':''}z-index:${el.zidx||1}">${inner}</div>`;
+}
+function docHead(title,desc){
   const t=state.theme,m=state.meta;
-  const list=state.els.filter(e=>e.visible!==false).map((e,i)=>({e,i}))
-    .sort((a,b)=>((a.e.zidx||1)-(b.e.zidx||1))||(a.i-b.i)).map(x=>x.e);
-  const maxH=list.reduce((mx,e)=>Math.max(mx,(e.y||0)+elHeight(e)+80),640);
-  const body=list.map(el=>{
-    let inner='';
-    try{inner=(REG[el.type]?.html||(x=>`<div class="wfc">${esc(x.text||'')}</div>`))(el)}catch(err){inner=''}
-    return `<div style="position:absolute;left:${el.x||0}px;top:${el.y||0}px;width:${el.w||320}px;${typeof el.h==='number'?'height:'+el.h+'px;':''}z-index:${el.zidx||1}">${inner}</div>`;
-  }).join('\n');
-  const title=m.title||state.name||'Untitled project';
-  return `<!DOCTYPE html>
-<html lang="${esc(m.lang||'en')}">
-<head>
-<meta charset="UTF-8">
+  return `<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
-${m.desc?`<meta name="description" content="${esc(m.desc)}">`:''}
+${desc?`<meta name="description" content="${esc(desc)}">`:''}
 ${m.og?`<meta property="og:image" content="${esc(m.og)}">`:''}
 ${m.favicon?`<link rel="icon" href="${esc(m.favicon)}">`:''}
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1634,20 +1814,105 @@ ${m.favicon?`<link rel="icon" href="${esc(m.favicon)}">`:''}
 body{font-family:${t.body};background:${t.bg};color:#101318;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:${t.accent}}
-#page{position:relative;width:100%;max-width:${t.width}px;min-height:${maxH}px;margin:0 auto;background:${t.bg}}
-@media (max-width:${t.width}px){#page{transform:none}}
+.wf-page{display:none;width:100%;max-width:${t.width}px;margin:0 auto;background:${t.bg}}
+.wf-page.on{display:block}
+.wf-page .page{position:relative;width:100%}
+@media print{.wf-page{display:block!important;break-after:page;page-break-after:always}}
 ${ANIM_CSS}
 ${componentCSS()}
 ${m.css}
 </style>
-${m.head}
+${m.head}`;
+}
+function pageSection(page){
+  const list=page.els.filter(e=>e.visible!==false).map((e,i)=>({e,i}))
+    .sort((a,b)=>((a.e.zidx||1)-(b.e.zidx||1))||(a.i-b.i)).map(x=>x.e);
+  const maxH=list.reduce((mx,e)=>Math.max(mx,(e.y||0)+elHeight(e)+80),640);
+  return `<section class="wf-page" data-slug="${esc(page.slug)}" data-title="${esc(page.title||page.name)}" data-desc="${esc(page.desc||'')}"><div class="page" style="min-height:${maxH}px">
+${list.map(elMarkup).join('\n')}
+</div></section>`;
+}
+function buildHtml(){
+  const start=curPage(),title=start.title||state.name||'Untitled project';
+  return `<!DOCTYPE html>
+<html lang="${esc(state.meta.lang||'en')}">
+<head>
+${docHead(title,start.desc||'')}
 </head>
-<body>
-<div id="page">
-${body}
-</div>
+<body data-start="${esc(start.slug)}">
+${state.pages.map(pageSection).join('\n')}
+<script>
+(function(){
+  var pages=Array.prototype.slice.call(document.querySelectorAll('.wf-page'));
+  if(!pages.length)return;
+  function slug(){var h=location.hash.replace('#','');if(h.charAt(0)==='/')h=h.slice(1);return h||document.body.getAttribute('data-start')||pages[0].getAttribute('data-slug')}
+  function show(){
+    var s=slug(),hit=null;
+    pages.forEach(function(p){var on=p.getAttribute('data-slug')===s;p.classList.toggle('on',on);if(on)hit=p});
+    if(!hit){hit=pages[0];hit.classList.add('on')}
+    document.title=hit.getAttribute('data-title')||document.title;
+    var d=hit.getAttribute('data-desc'),m=document.querySelector('meta[name="description"]');
+    if(d){if(!m){m=document.createElement('meta');m.setAttribute('name','description');document.head.appendChild(m)}m.setAttribute('content',d)}
+    Array.prototype.forEach.call(document.querySelectorAll('[data-slug-link]'),function(a){
+      a.classList.toggle('on',a.getAttribute('data-slug-link')===hit.getAttribute('data-slug'));
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);show();
+})();
+<\/script>
 </body>
 </html>`;
+}
+function buildPageDoc(page){
+  const prevSlug=ACTIVE_SLUG,prevMode=EXPORT_MODE;
+  ACTIVE_SLUG=page.slug;EXPORT_MODE='file';
+  try{
+    const title=page.title||page.name;
+    const section=pageSection(page).replace('class="wf-page"','class="wf-page on"');
+    return `<!DOCTYPE html>
+<html lang="${esc(state.meta.lang||'en')}">
+<head>
+${docHead(title,page.desc||'')}
+</head>
+<body>
+${section}
+</body>
+</html>`;
+  }finally{ACTIVE_SLUG=prevSlug;EXPORT_MODE=prevMode}
+}
+function pageFileName(page){return isHomePage(page)?'index.html':page.slug+'.html'}
+function pageFiles(){return state.pages.map(p=>({name:pageFileName(p),text:buildPageDoc(p)}))}
+const CRC_TABLE=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(bytes){let c=0xFFFFFFFF;for(let i=0;i<bytes.length;i++)c=CRC_TABLE[(c^bytes[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zipStore(files){
+  const enc=new TextEncoder(),locals=[],central=[];let offset=0;
+  files.forEach(f=>{
+    const name=enc.encode(f.name),data=enc.encode(f.text),crc=crc32(data);
+    const head=new Uint8Array(30+name.length),dv=new DataView(head.buffer);
+    dv.setUint32(0,0x04034b50,true);dv.setUint16(4,20,true);dv.setUint16(6,0x0800,true);dv.setUint16(8,0,true);
+    dv.setUint16(10,0,true);dv.setUint16(12,0x21,true);dv.setUint32(14,crc,true);
+    dv.setUint32(18,data.length,true);dv.setUint32(22,data.length,true);dv.setUint16(26,name.length,true);dv.setUint16(28,0,true);
+    head.set(name,30);locals.push(head,data);
+    central.push({name,crc,size:data.length,offset});offset+=head.length+data.length;
+  });
+  const cd=[];
+  central.forEach(c=>{
+    const b=new Uint8Array(46+c.name.length),dv=new DataView(b.buffer);
+    dv.setUint32(0,0x02014b50,true);dv.setUint16(4,20,true);dv.setUint16(6,20,true);dv.setUint16(8,0x0800,true);
+    dv.setUint16(10,0,true);dv.setUint16(12,0,true);dv.setUint16(14,0x21,true);dv.setUint32(16,c.crc,true);
+    dv.setUint32(20,c.size,true);dv.setUint32(24,c.size,true);dv.setUint16(28,c.name.length,true);
+    dv.setUint32(42,c.offset,true);b.set(c.name,46);cd.push(b);
+  });
+  const cdSize=cd.reduce((s,b)=>s+b.length,0);
+  const end=new Uint8Array(22),ev=new DataView(end.buffer);
+  ev.setUint32(0,0x06054b50,true);ev.setUint16(8,central.length,true);ev.setUint16(10,central.length,true);
+  ev.setUint32(12,cdSize,true);ev.setUint32(16,offset,true);
+  const out=new Uint8Array(offset+cdSize+22);let p=0;
+  locals.forEach(b=>{out.set(b,p);p+=b.length});
+  cd.forEach(b=>{out.set(b,p);p+=b.length});
+  out.set(end,p);
+  return out;
 }
 function download(name,content,type){
   try{
@@ -1704,19 +1969,22 @@ async function decompress(code){
 function openPreview(){
   const html=buildHtml();
   $('pvFrame').srcdoc=html;
-  $('pvMeta').textContent=state.els.length+' elements, '+Math.round(html.length/1024)+' KB';
+  $('pvMeta').textContent=state.pages.length+' pages, '+state.pages.reduce((n,p)=>n+p.els.length,0)+' elements, '+Math.round(html.length/1024)+' KB';
   $('preview').classList.add('open');
 }
+function projectJson(){return JSON.stringify({name:state.name,pages:state.pages,pageId:state.pageId,theme:state.theme,meta:state.meta},null,2)}
 function initOutput(){
   $('previewBtn').addEventListener('click',openPreview);
   $('pvClose').addEventListener('click',()=>$('preview').classList.remove('open'));
+  $('pvPrint').addEventListener('click',()=>{try{$('pvFrame').contentWindow.focus();$('pvFrame').contentWindow.print()}catch(e){toast('Printing is blocked in this browser')}});
   $('pvDesktop').addEventListener('click',()=>{$('pvFrame').style.width='100%'});
   $('pvMobile').addEventListener('click',()=>{$('pvFrame').style.width='420px';$('pvFrame').style.margin='0 auto'});
-  $('dlHtml').addEventListener('click',()=>{download(slug()+'.html',buildHtml(),'text/html');toast('HTML file downloaded')});
-  $('dlJson').addEventListener('click',()=>{download(slug()+'.forge.json',JSON.stringify({name:state.name,theme:state.theme,meta:state.meta,els:state.els},null,2),'application/json');toast('Project file downloaded')});
+  $('dlHtml').addEventListener('click',()=>{download((slug()||'site')+'.html',buildHtml(),'text/html');toast('Website file downloaded')});
+  $('dlPg').addEventListener('click',()=>{download((slug()||'site')+'-pages.zip',zipStore(pageFiles()),'application/zip');toast('Folder downloaded with '+state.pages.length+' pages')});
+  $('dlJson').addEventListener('click',()=>{download((slug()||'site')+'.forge.json',projectJson(),'application/json');toast('Project file downloaded')});
   $('copyOut').addEventListener('click',async()=>{
     const isJson=!$('expJson').classList.contains('hide');
-    const ok=await copyText(isJson?JSON.stringify({name:state.name,theme:state.theme,meta:state.meta,els:state.els},null,2):buildHtml());
+    const ok=await copyText(isJson?projectJson():buildHtml());
     toast(ok?'Copied to clipboard':'Copy failed, select the text instead');
   });
   $('pubCopy').addEventListener('click',async()=>{
@@ -1727,10 +1995,15 @@ function initOutput(){
   $('pubOpen').addEventListener('click',()=>{const u=$('pubUrl').dataset.url;if(u)window.open(u,'_blank')});
   qa('[data-exp]').forEach(b=>b.addEventListener('click',()=>{
     qa('[data-exp]').forEach(x=>x.classList.toggle('on',x===b));
-    const json=b.dataset.exp==='json';
-    $('expHtml').classList.toggle('hide',json);
-    $('expJson').classList.toggle('hide',!json);
-    if(json)$('jsonPrev').textContent=JSON.stringify({name:state.name,theme:state.theme,meta:state.meta,els:state.els},null,2);
+    const key=b.dataset.exp;
+    $('expSite').classList.toggle('hide',key!=='site');
+    $('expPages').classList.toggle('hide',key!=='pages');
+    $('expJson').classList.toggle('hide',key!=='json');
+    $('dlHtml').classList.toggle('hide',key!=='site');
+    $('dlPg').classList.toggle('hide',key!=='pages');
+    $('dlJson').classList.toggle('hide',key!=='json');
+    if(key==='json')$('jsonPrev').textContent=projectJson();
+    if(key==='pages')$('pagesPrev').textContent=pageFiles().map(f=>f.name+'  '+Math.round(f.text.length/1024)+' KB').join('\n');
   }));
 }
 async function preparePublish(){
@@ -1753,7 +2026,8 @@ async function preparePublish(){
 }
 function prepareExport(){
   $('codePrev').textContent=buildHtml().slice(0,4000);
-  $('jsonPrev').textContent=JSON.stringify({name:state.name,theme:state.theme,meta:state.meta,els:state.els},null,2);
+  $('jsonPrev').textContent=projectJson();
+  $('pagesPrev').textContent=pageFiles().map(f=>f.name+'  '+Math.round(f.text.length/1024)+' KB').join('\n');
 }
 /* Template library */
 const TPL=[
@@ -1915,6 +2189,95 @@ const TPL=[
  ['navbarLight',{text:'Alder|Services|Cases|Team|Contact'}],
  ['heroSplit',{text:'Clarity before code\nWe help product teams decide what to build, then build the first version properly.',src:'https://picsum.photos/seed/consult3/1200/900'}],
  ['statsRow',{}],['featureGrid3',{}],['tableCompare',{}],['contactCard',{}],['footer',{}]
+]},
+{cat:'Academic',name:'College project',desc:'A four page site for a coursework submission.',tags:['college','coursework','multiple pages'],pages:[
+ {name:'Home',slug:'home',title:'Coursework portfolio',desc:'A coursework site covering the brief, the research and the finished outcome.',els:[
+  ['pagenav',{text:'Alex Morgan'}],
+  ['overline',{text:'Department of Geography, 2026'}],
+  ['h1',{text:'Coursework portfolio',fs:52}],
+  ['lead',{text:'Public space and everyday life, a study of three neighbourhoods in the city.'}],
+  ['divider',{}],
+  ['cols3',{text:'The brief|The research|The outcome'}],
+  ['section',{text:'About this submission\nIntroduce the module, your question and the argument you make. Replace this writing with your own and keep the layout as it is.'}],
+  ['linkArrow',{text:'Read the coursework',href:'#/coursework'}],
+  ['footer',{text:'Alex Morgan, 2026. Coursework for the module.|Home|About|Coursework|Contact'}]
+ ]},
+ {name:'About',slug:'about',title:'About the project',desc:'The question, the method and the reasons behind the project.',els:[
+  ['pagenav',{text:'Alex Morgan'}],
+  ['h1',{text:'About this project',fs:44}],
+  ['lead',{text:'A short introduction to the module, the question and why it matters.'}],
+  ['h2',{text:'The question'}],
+  ['p',{text:'State the question in one or two sentences. Explain the context, then say what the reader should expect from the pages that follow.'}],
+  ['h2',{text:'The method'}],
+  ['ol',{text:'Read the required literature|Collect the evidence|Analyse the findings|Write the argument'}],
+  ['quote',{text:'A quotation that frames the argument, with the author and the year in the text below.'}],
+  ['h2',{text:'Scope'}],
+  ['ul',{text:'Three neighbourhoods|Twelve interviews|One term of fieldwork'}],
+  ['footer',{text:'Alex Morgan, 2026. Coursework for the module.|Home|About|Coursework|Contact'}]
+ ]},
+ {name:'Coursework',slug:'coursework',title:'Coursework',desc:'The written submission, the evidence and the references.',els:[
+  ['pagenav',{text:'Alex Morgan'}],
+  ['h1',{text:'Coursework',fs:42}],
+  ['timeText',{text:'Submitted 12 May 2026'}],
+  ['h2',{text:'Summary'}],
+  ['p',{text:'Summarise the argument in a short paragraph. A reader should understand the claim, the evidence and the conclusion before reading the rest.'}],
+  ['h2',{text:'Key terms'}],
+  ['defList',{text:'Public space, land that is open to everyone|Third place, a setting that is neither home nor work|Walkability, how easily an area can be crossed on foot'}],
+  ['h2',{text:'Findings'}],
+  ['ul',{text:'Footpaths carry the most daily use|Shade changes how long people stay|Benches are used in groups, not alone'}],
+  ['h2',{text:'References'}],
+  ['ol',{text:'Author, A. 2024. Title of the source. Publisher.|Author, B. 2022. Title of the article. Journal, volume, pages.|Author, C. 2020. Title of the report. Organisation.'}],
+  ['footer',{text:'Alex Morgan, 2026. Coursework for the module.|Home|About|Coursework|Contact'}]
+ ]},
+ {name:'Contact',slug:'contact',title:'Contact',desc:'How to reach the author and the module tutor.',els:[
+  ['pagenav',{text:'Alex Morgan'}],
+  ['h1',{text:'Contact',fs:44}],
+  ['lead',{text:'Use this page for your email, your student number and the details your tutor needs.'}],
+  ['defList',{text:'Email, alex@example.edu|Student number, 20461873|Module, Public space and everyday life'}],
+  ['address',{text:'Department of Geography\nUniversity of the city\n12 College Road'}],
+  ['h2',{text:'Office hours'}],
+  ['p',{text:'Tuesday and Thursday, 14:00 to 16:00, room 214. Email ahead so we can plan the meeting.'}],
+  ['footer',{text:'Alex Morgan, 2026. Coursework for the module.|Home|About|Coursework|Contact'}]
+ ]}
+]},
+{cat:'Academic',name:'Assignment report',desc:'A structured report with headings and references.',tags:['assignment','report','essay'],els:[
+ ['overline',{text:'Module code, 2026'}],
+ ['h1',{text:'Assignment report title',fs:40}],
+ ['timeText',{text:'Submitted 12 May 2026'}],
+ ['lead',{text:'A one sentence summary of the argument and the evidence behind it.'}],
+ ['h2',{text:'Introduction'}],
+ ['p',{text:'Open with the question, say why it matters and set out the order of the report. Keep this section to one or two paragraphs.'}],
+ ['h2',{text:'Method'}],
+ ['ol',{text:'Describe the sources you used|Explain how you selected them|Say how you analysed the evidence'}],
+ ['h2',{text:'Findings'}],
+ ['p',{text:'Present the evidence in a clear order. One idea per paragraph, with the source named in the text.'}],
+ ['ul',{text:'The first finding, with its source|The second finding, with its source|The pattern that connects them'}],
+ ['h2',{text:'Discussion'}],
+ ['p',{text:'Explain what the findings mean, where the argument is weaker and what a reader should take away.'}],
+ ['h2',{text:'Conclusion'}],
+ ['p',{text:'Return to the question and answer it in two sentences. Do not add new evidence here.'}],
+ ['h2',{text:'References'}],
+ ['ol',{text:'Author, A. 2024. Title of the source. Publisher.|Author, B. 2022. Title of the article. Journal, volume, pages.|Author, C. 2020. Title of the report. Organisation.'}],
+ ['footnote',{text:'Word count, 2,480. Figures are your own unless stated.'}]
+]},
+{cat:'Academic',name:'Lab report',desc:'Aim, method, results and discussion for a practical.',tags:['lab','science','report'],els:[
+ ['overline',{text:'Practical two, 2026'}],
+ ['h1',{text:'Lab report title',fs:38}],
+ ['timeText',{text:'Submitted 5 March 2026'}],
+ ['defList',{text:'Author, Alex Morgan|Group, B|Demonstrator, Dr Patel'}],
+ ['h2',{text:'Aim'}],
+ ['p',{text:'State what the experiment sets out to measure and the prediction you made before starting.'}],
+ ['h2',{text:'Method'}],
+ ['ol',{text:'Set up the apparatus as shown in the diagram|Record the starting values|Repeat the measurement three times|Record the result for each run'}],
+ ['h2',{text:'Results'}],
+ ['p',{text:'Report the numbers without interpretation. Put the full table in an appendix if it is long.'}],
+ ['figure',{src:'https://picsum.photos/seed/labreport/1200/700',text:'Figure 1, the apparatus in place before the first run.'}],
+ ['h2',{text:'Discussion'}],
+ ['p',{text:'Explain what the results show, compare them with the prediction and name the main source of error.'}],
+ ['h2',{text:'Conclusion'}],
+ ['p',{text:'One short paragraph that states the result and whether the aim was met.'}],
+ ['h2',{text:'References'}],
+ ['ul',{text:'Author, A. 2023. Title of the source. Publisher.|Author, B. 2021. Title of the paper. Journal, volume, pages.'}]
 ]}
 ];
 function tplGrad(seed){
@@ -1949,7 +2312,7 @@ function newEl(type,extra){
     br:d.br||'',bd:d.bd||'',bs:d.bs||'',pad:d.pad||'',mxw:'',ov:'visible',tf:'',fi:'',tr:'',bm:'',an:'',css:'',fsi:false,tdu:false,tds:false};
   return Object.assign(el,extra||{});
 }
-function flowStack(){
+function flowStack(silent){
   let y=0;
   state.els.forEach(e=>{
     let w=e.w||canvasW();
@@ -1964,22 +2327,37 @@ function flowStack(){
     e.y=Math.round(y);
     y+=elHeight(e);
   });
-  render();commit();
+  render();
+  if(!silent)commit();
 }
 function loadTemplate(t){
   if(!t)return;
   if(state.els.length){
-    askConfirm({title:'Load '+t.name,msg:'This template replaces everything currently on the canvas. Undo remains available in this session.',ok:'Load template',onOk:()=>applyTemplate(t)});
+    askConfirm({title:'Load '+t.name,msg:t.pages?'This template replaces the whole site, including every page. Undo remains available in this session.':'This template replaces everything on the current page. Your other pages are left as they are. Undo remains available in this session.',ok:'Load template',onOk:()=>applyTemplate(t)});
     return;
   }
   applyTemplate(t);
 }
 function applyTemplate(t){
-  state.els=t.els.map(([type,props])=>newEl(type,props));
+  if(Array.isArray(t.pages)&&t.pages.length){
+    pidc=1;
+    const pages=t.pages.map(pg=>({id:'p'+(pidc++),name:pg.name,slug:slugify(pg.slug||pg.name,'page'),title:pg.title||pg.name,desc:pg.desc||'',els:[]}));
+    state.pages=pages;
+    t.pages.forEach((pg,i)=>{
+      state.pageId=pages[i].id;
+      state.pages[i].els=pg.els.map(([type,props])=>newEl(type,props));
+      flowStack(true);
+    });
+    state.pageId=pages[0].id;
+  }else{
+    const pg=curPage();
+    pg.els=t.els.map(([type,props])=>newEl(type,props));
+  }
   state.name=t.name;state.sel=null;
   $('projName').value=state.name;
   $('m-templates').classList.remove('open');
-  flowStack();renderLayers();syncStyle();toast(t.name+' loaded');
+  renderPages();syncPage();flowStack();renderLayers();syncStyle();commit();
+  toast(t.name+' loaded');
 }
 function stackAll(){flowStack();toast('Layers stacked into a page')}
 /* Panels */
@@ -1994,9 +2372,11 @@ const PAIRS=[
 ];
 const PRESET_KEY='webforge.presets.v1';
 function syncPage(){
-  const m=state.meta;
-  $('pgTitle').value=m.title||state.name;
-  $('pgDesc').value=m.desc||'';
+  const m=state.meta,p=curPage();
+  $('pgName').value=p.name||'';
+  $('pgSlug').value=p.slug||'';
+  $('pgTitle').value=p.title||'';
+  $('pgDesc').value=p.desc||'';
   $('pgLang').value=m.lang||'en';
   $('pgOg').value=m.og||'';
   $('pgFav').value=m.favicon||'';
@@ -2015,13 +2395,18 @@ function initPanels(){
     qa('.ptab[data-rpane]').forEach(x=>x.classList.toggle('on',x===b));
     const p=b.dataset.rpane;
     $('pane-layers').hidden=p!=='layers';
+    $('pane-pages').hidden=p!=='pages';
     $('pane-page').hidden=p!=='page';
     $('pane-theme').hidden=p!=='theme';
   }));
   $('projName').addEventListener('input',e=>{state.name=e.target.value||'Untitled project';save()});
   $('projName').addEventListener('change',()=>commit());
   const bind=(id,key,fn)=>$(id).addEventListener('input',e=>{state.meta[key]=e.target.value;fn&&fn();save()});
-  bind('pgTitle','title');bind('pgDesc','desc');bind('pgLang','lang');bind('pgOg','og');bind('pgFav','favicon');bind('pgHead','head');bind('pgCss','css');
+  $('pgTitle').addEventListener('input',e=>{curPage().title=e.target.value;save()});
+  $('pgTitle').addEventListener('change',()=>commit());
+  $('pgDesc').addEventListener('input',e=>{curPage().desc=e.target.value;save()});
+  $('pgDesc').addEventListener('change',()=>commit());
+  bind('pgLang','lang');bind('pgOg','og');bind('pgFav','favicon');bind('pgHead','head');bind('pgCss','css');
   $('pgTheme').addEventListener('input',e=>{state.theme.accent=e.target.value;applyTheme();render();save()});
 
   $('accentSwatches').innerHTML=ACCENTS.map(c=>`<button type="button" class="swatch ${c===state.theme.accent?'on':''}" style="background:${c}" data-c="${c}" title="${c}"></button>`).join('');
@@ -2165,9 +2550,10 @@ function newProject(){
   askConfirm({title:'Start a new project',msg:'The current canvas will be cleared. Undo stays available until the page is reloaded.',ok:'New project',onOk:resetProject});
 }
 function resetProject(){
-  state.els=[];state.sel=null;state.name='Untitled project';
+  const home=newPage('Home','home');
+  state.pages=[home];state.pageId=home.id;state.sel=null;state.name='Untitled project';
   state.theme={accent:'#2f5bea',head:"'Bricolage Grotesque',Georgia,serif",body:'Inter,system-ui,sans-serif',radius:10,width:1280,bg:'#ffffff'};
-  state.meta={title:'',desc:'',lang:'en',favicon:'',og:'',css:'',head:''};
+  state.meta={lang:'en',favicon:'',og:'',css:'',head:''};
   hist=[];hidx=-1;
   applyTheme();syncPage();render();renderLayers();syncStyle();commit();
   qa('.ptab[data-pane="insert"]')[0].click();
@@ -2192,10 +2578,8 @@ function importProject(){
     reader.onload=()=>{
       try{
         const d=JSON.parse(String(reader.result));
-        if(!Array.isArray(d.els))throw new Error('bad file');
-        state.els=d.els;state.theme=Object.assign(state.theme,d.theme||{});state.meta=Object.assign(state.meta,d.meta||{});state.name=d.name||'Imported project';
-        idc=state.els.reduce((m,e)=>Math.max(m,parseInt(String(e.id).replace(/\D/g,''))||0),0)+1;
-        state.sel=null;applyTheme();syncPage();render();renderLayers();syncStyle();commit();toast('Project imported');
+        if(!applyProject(d))throw new Error('bad file');
+        state.sel=null;applyTheme();syncPage();renderPages();render();renderLayers();syncStyle();commit();toast('Project imported');
       }catch(e){toast('That file is not a WebForge project')}
     };
     reader.readAsText(f);
@@ -2260,8 +2644,8 @@ function markPal(){
 function initApp(){
   applyTheme();
   buildInsert();
-  initInspector();initLayers();initViewControls();initTemplates();initOutput();initPanels();initPalette();initModals();initKeys();initConfirm();
-  renderLayers();syncPage();
+  initInspector();initLayers();initViewControls();initTemplates();initOutput();initPanels();initPages();initPalette();initModals();initKeys();initConfirm();
+  renderLayers();renderPages();syncPage();
   if(!state.els.length){render();commit();}
   else{render();commit();toast('Draft restored from this browser')}
   $('alignTools').classList.add('hide');
