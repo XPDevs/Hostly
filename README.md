@@ -12,6 +12,9 @@ Files in this package
                    and the renderer used by the editor, the store and exports
   studio-more.js   folders, tags and bulk actions, named versions, the export
                    size report, the weight panel and the publish checklist
+  studio-tools.js  collections, the code editor, site import, motion, the SVG
+                   and image studios, languages, form endpoints, layout presets
+                   and the deployment assistant
 
 Open index.html in a browser to begin. It works from a folder, from a static
 host, or from a USB stick. The store needs studio-data.js next to it, and the
@@ -22,6 +25,17 @@ Finding your work again
   With several cards selected, the bar above the grid exports them as one ZIP,
   moves them into a folder, tags them or deletes them together. Named versions
   keep a restorable copy of a website, and the comparison lists what changed.
+
+Studio tools
+  The Studio tools button on the canvas bar opens ten local tools. Content
+  collections hold structured items that a collection list block renders on any
+  page. The code editor writes site and page CSS, head tags and a body script.
+  Import brings an existing HTML file in as pages. The motion timeline sets a
+  delay, duration and easing for each block. The SVG and image studios build
+  artwork and save it to the asset library. Languages keep a translation per
+  block and export a folder per language. Form endpoints make a form post to
+  your own service. Layout presets reflow a page, and the deployment assistant
+  adds the small config files a static host expects.
 
 Before you publish
   The export dialog has a checks page and a size report. Turn on the reduce
