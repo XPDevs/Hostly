@@ -548,9 +548,9 @@ body.editing #home{display:none}
 .pcard .pfoot .pdel:hover{background:var(--dgs);border-color:#f3c9c9;color:var(--dg)}
 .pcard .pmenu-btn{width:26px;height:26px;border-radius:5px;border:1px solid var(--line);background:var(--sf);color:var(--mu);display:grid;place-items:center}
 .pcard .pmenu-btn:hover{background:var(--sf2);color:var(--ink)}
-.pcard .pmenu{position:absolute;right:8px;bottom:44px;width:186px;background:var(--sf);border:1px solid var(--line);border-radius:8px;box-shadow:0 18px 40px rgba(16,24,40,.18);padding:5px;z-index:6;display:none}
+.pcard .pmenu{position:absolute;right:8px;bottom:44px;width:196px;max-height:214px;overflow-y:auto;background:var(--sf);border:1px solid var(--line);border-radius:8px;box-shadow:0 18px 40px rgba(16,24,40,.18);padding:5px;z-index:6;display:none}
 .pcard .pmenu.open{display:block}
-.pcard .pmenu button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;height:28px;padding:0 8px;border-radius:5px;font-size:11.5px;color:var(--ink2)}
+.pcard .pmenu button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;height:26px;padding:0 8px;border-radius:5px;font-size:11.5px;color:var(--ink2);flex-shrink:0}
 .pcard .pmenu button:hover{background:var(--sf2);color:var(--ink)}
 .pcard .pmenu button.danger{color:var(--dg)}
 .pcard .pmenu hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
@@ -618,6 +618,73 @@ body.editing #home{display:none}
 .pv-device.tablet iframe{border-radius:8px}
 .pv-scale{transform-origin:top left}
 
+/* studio extras, project folders, named versions, weight and publish */
+.proj-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--sf)}
+.proj-tools[hidden]{display:none}
+.proj-tools .folders{display:flex;gap:5px;flex-wrap:wrap;flex:1;min-width:0}
+.proj-tools .folders .chip{height:24px;font-size:10.5px}
+.proj-tools .tool-right{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.proj-tools select{height:26px;border:1px solid var(--line);border-radius:5px;background:var(--sf2);font-size:11px;padding:0 6px;color:var(--ink2)}
+.proj-tools .pv-seg{display:flex;background:var(--sf2);border:1px solid var(--line);border-radius:6px;padding:2px}
+.proj-tools .pv-seg button{height:22px;padding:0 8px;border-radius:4px;font-size:10.5px;font-weight:600;color:var(--mu)}
+.proj-tools .pv-seg button.on{background:#fff;color:var(--ink);box-shadow:var(--sh1)}
+.bulk-bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 12px;padding:8px 10px;border:1px solid var(--ab);border-radius:9px;background:var(--acs)}
+.bulk-bar[hidden]{display:none}
+.bulk-bar .bcount{font-size:11.5px;font-weight:700;color:var(--ac)}
+.bulk-bar .bspace{flex:1}
+.pcard .psel{position:absolute;top:8px;right:8px;z-index:5;width:19px;height:19px;border-radius:4px;border:1px solid var(--line2);background:rgba(255,255,255,.95);display:grid;place-items:center;color:transparent;padding:0}
+.pcard .psel:hover{border-color:var(--ac)}
+.pcard .psel.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.pcard.selected{border-color:var(--ac);box-shadow:0 0 0 2px var(--acs)}
+.pcard .pchips{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.ptag{font-size:9px;font-weight:600;color:var(--mu);background:var(--sf2);border:1px solid var(--line);border-radius:99px;padding:1px 7px;line-height:1.5}
+.ptag:hover{border-color:var(--ab);color:var(--ac)}
+.pfolder{font-size:9px;font-weight:700;letter-spacing:.03em;color:var(--ac);background:var(--acs);border:1px solid var(--ab);border-radius:4px;padding:1px 6px;line-height:1.5}
+#projGrid.list{grid-template-columns:1fr;gap:8px}
+#projGrid.list .pcard{flex-direction:row;align-items:stretch;min-height:96px}
+#projGrid.list .pcard .pthumb{width:152px;height:auto;min-height:96px;border-bottom:0;border-right:1px solid var(--line);flex:none}
+#projGrid.list .pcard .pbody{flex:1;justify-content:center;padding:10px 14px}
+#projGrid.list .pcard .pfoot{align-items:center;padding:0 14px 0 0}
+#projGrid.list .pcard .pmenu{top:50%;bottom:auto;transform:translateY(-50%)}
+#projGrid.list .pcard .psel{top:8px;right:auto;left:158px}
+#projGrid.list .pcard .pstatus{top:6px;left:6px}
+.vrow{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--sf)}
+.vrow .vmeta{flex:1;min-width:0}
+.vrow b{font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vrow small{font-size:10px;color:var(--mu)}
+.vrow .btn{height:24px;font-size:10.5px;padding:0 7px}
+.vdiff{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--sf2);font-size:11px;line-height:1.7;max-height:220px;overflow:auto}
+.vdiff>b{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--li);margin-bottom:4px}
+.vdiff .vline{display:flex;gap:7px}
+.vdiff .vline i{font-style:normal;color:var(--ac);font-weight:700;flex:none;min-width:44px}
+.wrow{display:flex;flex-direction:column;gap:3px;padding:7px 0;border-bottom:1px solid var(--line)}
+.wrow:last-child{border-bottom:0}
+.wrow .whead{display:flex;justify-content:space-between;gap:8px;font-size:11px}
+.wrow .whead b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wrow .whead span{font-family:var(--mo);font-size:9.5px;color:var(--mu);flex:none}
+.wrow small{font-size:9.5px;color:var(--li)}
+.wrow.tight{padding:5px 0}
+.wbar{height:6px;border-radius:99px;background:var(--sf3);overflow:hidden}
+.wbar i{display:block;height:100%;background:var(--ac);border-radius:99px}
+.pub-row{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:11.5px;line-height:1.5}
+.pub-row:last-child{border-bottom:0}
+.pub-row .pdot{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:9px;flex:none;margin-top:1px;font-weight:800}
+.pub-row.pass .pdot{background:var(--oks);color:var(--ok)}
+.pub-row.warn .pdot{background:var(--warns);color:var(--warn)}
+.pub-row.info .pdot{background:var(--sf3);color:var(--mu)}
+.pub-row b{display:block;font-size:11.5px}
+.pub-row small{color:var(--mu);font-size:10.5px;line-height:1.55;display:block}
+.pub-steps{margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--sf2)}
+.pub-steps h4{font-size:9.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--li);margin-bottom:6px}
+.pub-steps ol{margin:0;padding-left:16px;font-size:11px;line-height:1.7;color:var(--ink2)}
+.zip-list{white-space:normal}
+.zip-list .zrow{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px solid var(--line);font-family:var(--mo);font-size:9.5px;line-height:1.7}
+.zip-list .zrow:last-child{border-bottom:0}
+.zip-list .ztotal{font-weight:700;border-top:1px solid var(--line2);border-bottom:0;margin-top:2px}
+.zip-list .zsaved{font-size:10px;color:var(--mu);padding-top:6px;font-family:var(--ui);line-height:1.5}
+#right .panel-tabs .ptab{font-size:10px}
+#right .panel-tabs{gap:1px;padding:7px 6px}
+#m-confirm{z-index:460}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2f5bea">
@@ -916,6 +983,7 @@ body.editing #home{display:none}
       <div class="page-sec">
         <h4>History</h4>
         <div class="stack6" id="histList"></div>
+        <button class="btn sm" id="openVersionsBtn" style="width:100%;margin-top:7px">Named versions</button>
         <div class="theme-note">Every edit creates a restore point for this session. Select one to step back without losing later work in the list.</div>
       </div>
       <div class="page-sec">
@@ -1052,6 +1120,7 @@ body.editing #home{display:none}
         <label class="opt-row"><input type="checkbox" id="optProject" checked><span><b>Include the project file</b><small>Open it again later to keep editing every layer.</small></span></label>
         <label class="opt-row"><input type="checkbox" id="optReadme" checked><span><b>Include a README</b><small>Page list, colours, fonts, export notes and submission details.</small></span></label>
         <label class="opt-row"><input type="checkbox" id="optSingle"><span><b>Single file site instead of a folder</b><small>One HTML file with hash links for every page. Best for a quick upload.</small></span></label>
+        <label class="opt-row"><input type="checkbox" id="optMin"><span><b>Reduce the file size</b><small>Strip comments and extra whitespace from every exported page. The site looks the same.</small></span></label>
         <div class="zip-list" id="zipPrev"></div>
       </div>
       <div id="expSite" class="hide">
@@ -2248,6 +2317,20 @@ function sitemapText(pages,origin){
   const urls=(pages||[]).map((pg,i)=>'  <url><loc>'+base+'/'+(i===0?'':(pg.slug||'page')+'.html')+'</loc><lastmod>'+d+'</lastmod><priority>'+(i===0?'1.0':'0.7')+'</priority></url>').join('\n');
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls+'\n</urlset>\n';
 }
+function optimiseOn(){try{return localStorage.getItem('webforge.optimise')==='1'}catch(e){return false}}
+function optimiseDoc(html){
+  if(!html)return html;
+  let out=String(html);
+  out=out.replace(/<!--(?!\[if)[\s\S]*?-->/g,'');
+  out=out.replace(/<style>([\s\S]*?)<\/style>/g,(m,css)=>'<style>'+css
+    .replace(/\/\*[\s\S]*?\*\//g,'')
+    .replace(/\s+/g,' ')
+    .replace(/\s*([{};])\s*/g,'$1')
+    .replace(/;}/g,'}')
+    .trim()+'</style>');
+  out=out.replace(/[ \t]+$/gm,'').replace(/\n{3,}/g,'\n\n').trim();
+  return out;
+}
 function exportZipFiles(){
   const single=$('optSingle').checked;
   const files=single?[{name:'index.html',text:buildHtml()}]:pageFiles();
@@ -2257,7 +2340,14 @@ function exportZipFiles(){
   }
   if($('optReadme').checked)files.push({name:'README.txt',text:siteReadme()});
   if($('optProject').checked)files.push({name:exportName()+'.forge.json',text:projectJson()});
-  return files;
+  const on=optimiseOn();let saved=0;
+  const out=files.map(f=>{
+    if(!on||!/\.html$/i.test(f.name))return f;
+    const t=optimiseDoc(f.text);saved+=f.text.length-t.length;
+    return {name:f.name,text:t};
+  });
+  window.__wfSavedBytes=on?saved:0;
+  return out;
 }
 function refreshExportPreview(){
   const files=exportZipFiles();
@@ -2282,7 +2372,7 @@ function initOutput(){
   $('pvDevices').addEventListener('click',ev=>{const b=ev.target.closest('[data-pv]');if(!b)return;pvDev=+b.dataset.pv;qa('#pvDevices button').forEach(x=>x.classList.toggle('on',x===b));fitPreview()});
   $('pvPage').addEventListener('change',e=>{pvSlug=e.target.value;openPreview(pvDev)});
   window.addEventListener('resize',()=>{if($('preview').classList.contains('open'))fitPreview()});
-  $('dlHtml').addEventListener('click',()=>{download((exportName()||'site')+'.html',buildHtml(),'text/html');toast('Website file downloaded')});
+  $('dlHtml').addEventListener('click',()=>{const html=buildHtml();download((exportName()||'site')+'.html',optimiseOn()?optimiseDoc(html):html,'text/html');toast('Website file downloaded')});
   $('dlZip').addEventListener('click',()=>{
     const files=exportZipFiles();
     download((exportName()||'site')+'.zip',zipStore(files),'application/zip');
@@ -3163,7 +3253,8 @@ function projectFiles(p){
     text:SD.buildDoc({mode:'page',theme,meta:p.meta||{},pages:[pg],page:pg,title:pg.title||pg.name,desc:pg.desc||'',linkMode:'file',homeSlug:(pages[0]||{}).slug})}));
   out.push({name:'robots.txt',text:'User-agent: *\nAllow: /\nSitemap: sitemap.xml\n'});
   out.push({name:'sitemap.xml',text:sitemapText(pages,'https://example.com')});
-  return out;
+  if(!optimiseOn())return out;
+  return out.map(f=>/\.html$/i.test(f.name)?{name:f.name,text:optimiseDoc(f.text)}:f);
 }
 function renderHome(){
   const list=projectList().slice().sort((a,b)=>(b.updated||0)-(a.updated||0));
@@ -3551,7 +3642,7 @@ let hadDraft=false;
   initApp();
   templateFromQuery();
   if(location.hash==='#guide')$('welcome').classList.add('open');
-})();
+})().then(()=>{window.__wfReady=true;window.dispatchEvent(new Event('wf-ready'))});
 updateNet();
 if(document.getElementById('homeInstall')){
   document.getElementById('homeInstall').addEventListener('click',async()=>{
@@ -3566,5 +3657,6 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
+<script src="studio-more.js"></script>
 </body>
 </html>

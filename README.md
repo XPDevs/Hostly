@@ -10,10 +10,23 @@ Files in this package
   store.html       the standalone template store, 72 complete websites
   studio-data.js   the shared block registry, template library, theme tokens
                    and the renderer used by the editor, the store and exports
+  studio-more.js   folders, tags and bulk actions, named versions, the export
+                   size report, the weight panel and the publish checklist
 
 Open index.html in a browser to begin. It works from a folder, from a static
-host, or from a USB stick. The store needs studio-data.js next to it, so keep
-the three files together.
+host, or from a USB stick. The store needs studio-data.js next to it, and the
+studio also loads studio-more.js, so keep the files together.
+
+Finding your work again
+  Group websites into folders, add your own tags and click a card to select it.
+  With several cards selected, the bar above the grid exports them as one ZIP,
+  moves them into a folder, tags them or deletes them together. Named versions
+  keep a restorable copy of a website, and the comparison lists what changed.
+
+Before you publish
+  The export dialog has a checks page and a size report. Turn on the reduce
+  option to strip comments and extra whitespace from exported pages. The
+  weight panel measures each page as it will download.
 
 Where projects are saved
   Projects, style presets and the last opened website live in IndexedDB, the
