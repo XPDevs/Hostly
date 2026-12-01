@@ -554,6 +554,27 @@ body.editing #home{display:none}
 .pcard .pmenu button:hover{background:var(--sf2);color:var(--ink)}
 .pcard .pmenu button.danger{color:var(--dg)}
 .pcard .pmenu hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
+.comp-list{display:flex;flex-direction:column;gap:4px}
+.comp-row{display:flex;align-items:center;gap:7px;width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--sf);cursor:pointer;text-align:left;font-size:11.5px;color:var(--ink2)}
+.comp-row:hover{border-color:var(--ac);color:var(--ink)}
+.comp-row .cmi{font-family:var(--mono);font-size:9px;color:var(--mu);background:var(--sf2);border-radius:4px;padding:2px 4px}
+.comp-row .cmx{margin-left:auto;color:var(--mu);display:grid;place-items:center;width:18px;height:18px;border-radius:4px}
+.comp-row .cmx:hover{background:var(--dgs);color:var(--dg)}
+.lib-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lib-item{border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--sf);display:flex;flex-direction:column}
+.lib-item .lth{height:64px;background:var(--sf2) center/cover no-repeat;display:grid;place-items:center;font-family:var(--mono);font-size:9px;color:var(--mu)}
+.lib-item .lmeta{padding:5px 6px;font-size:9.5px;line-height:1.45}
+.lib-item .lmeta b{display:block;font-size:10px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}
+.lib-item .lacts{display:flex;border-top:1px solid var(--line)}
+.lib-item .lacts button{flex:1;border:0;background:var(--sf);height:23px;font-size:9.5px;color:var(--ink2);border-right:1px solid var(--line)}
+.lib-item .lacts button:last-child{border-right:0}
+.lib-item .lacts button:hover{background:var(--sf2);color:var(--ac)}
+.lib-item .lacts button.dg{color:var(--dg)}
+.find-row{display:flex;gap:8px;align-items:flex-start;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--sf);font-size:11px}
+.find-row b{font-size:10.5px}
+.find-row .frk{font-family:var(--mono);font-size:9px;color:var(--mu);text-transform:uppercase}
+.find-row .frv{color:var(--mu);font-size:10px;margin-top:2px;word-break:break-word}
+.find-row button{margin-left:auto;flex-shrink:0}
 .home-empty{border:1px dashed var(--line2);border-radius:12px;padding:34px 20px;text-align:center;background:var(--sf)}
 .home-empty h3{font-family:var(--dp);font-size:17px;font-weight:800;margin-bottom:5px}
 .home-empty p{font-size:11.5px;color:var(--mu);line-height:1.6;max-width:420px;margin:0 auto 14px}
@@ -598,6 +619,8 @@ body.editing #home{display:none}
 .pv-scale{transform-origin:top left}
 
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f5bea">
 </head>
 <body class="home-mode">
 <div id="home">
@@ -616,6 +639,7 @@ body.editing #home{display:none}
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input id="homeSearch" placeholder="Search websites" autocomplete="off" aria-label="Search websites">
     </div>
+    <button class="btn ghost" id="homeInstall" hidden>Install app</button>
     <button class="btn ghost" id="homeImport">Import project</button>
     <button class="btn primary" id="homeNew">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -645,6 +669,7 @@ body.editing #home{display:none}
           <h3>Studio status</h3>
           <div class="side-row"><span>Storage</span><b id="sideStore">IndexedDB, this browser</b></div>
           <div class="side-row"><span>Saved data</span><b id="sideSize">calculating</b></div>
+          <div class="side-row"><span>Connection</span><b id="netPill">Online</b></div>
           <div class="side-row"><span>Backend</span><b>None</b></div>
           <div class="side-row"><span>Export</span><b>ZIP or HTML</b></div>
           <div class="side-row"><span>Devices</span><b>Desktop, tablet, mobile</b></div>
@@ -721,6 +746,12 @@ body.editing #home{display:none}
       <button class="ptab" data-pane="style">Style</button>
     </div>
     <div class="pane" id="pane-insert">
+      <div class="page-sec" style="padding-bottom:6px">
+        <h4>Components <span class="count" id="compCount" style="float:right;font-size:9.5px;color:var(--mu)"></span></h4>
+        <div class="comp-list" id="compList"></div>
+        <button class="btn sm" id="compCreate" style="width:100%;margin-top:7px">Create from selection</button>
+        <div class="theme-note">Reusable blocks. Edit one instance and every copy on every page follows. Detach a copy to break the link.</div>
+      </div>
       <div class="search">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input id="elSearch" placeholder="Search elements, blocks and templates" autocomplete="off">
@@ -826,6 +857,7 @@ body.editing #home{display:none}
           <button class="btn sm" id="duplicatePage" style="flex:1">Duplicate</button>
         </div>
         <div class="layers-list" id="pagesList" style="padding:0"></div>
+        <button class="btn sm" id="openFind" style="width:100%;margin-top:8px">Find and replace</button>
         <div style="display:flex;gap:6px;margin-top:8px">
           <button class="btn sm" id="pageUp" style="flex:1" title="Move this page earlier in the menu">Move up</button>
           <button class="btn sm" id="pageDown" style="flex:1" title="Move this page later in the menu">Move down</button>
@@ -902,6 +934,17 @@ body.editing #home{display:none}
     </div>
     <div class="pane" id="pane-assets" hidden>
       <div class="page-sec">
+        <h4>Asset library <span class="count" id="libTotal" style="float:right;font-size:9.5px;color:var(--mu)"></span></h4>
+        <div class="btn-row2">
+          <button class="btn sm" id="assetUploadBtn">Upload files</button>
+          <button class="btn sm" id="assetUnusedBtn">Show unused</button>
+        </div>
+        <input type="file" id="assetInput" accept="image/*,.svg,.woff,.woff2,.ttf,.otf" multiple style="display:none">
+        <div class="meta-box" id="libSummary" style="margin:8px 0">No assets yet.</div>
+        <div class="lib-grid" id="libList"></div>
+        <div class="theme-note">Assets are read in this browser and kept in its database. Insert or replace any image, check size and usage, remove what you do not need. The export carries the image data itself.</div>
+      </div>
+      <div class="page-sec">
         <h4>Media on this page</h4>
         <div class="search" style="padding:0 0 8px">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -955,6 +998,20 @@ body.editing #home{display:none}
           <div class="fg"><label class="fl">Tint</label><div class="sw" style="width:100%"><input type="color" id="themeTint" value="#f8f9fb"></div></div>
         </div>
         <div class="theme-note">These four colours travel with the site into CSS variables, so a template keeps its character after you swap the accent.</div>
+      </div>
+      <div class="page-sec">
+        <h4>Design tokens</h4>
+        <div class="frow">
+          <div class="fg"><label class="fl">Spacing unit</label><select class="fin" id="tokenSpace"><option value="4">4 pixels</option><option value="6">6 pixels</option><option value="8">8 pixels</option><option value="10">10 pixels</option><option value="12">12 pixels</option><option value="16">16 pixels</option></select></div>
+          <div class="fg"><label class="fl">Shadow</label><select class="fin" id="tokenShadow"><option value="none">None</option><option value="soft">Soft</option><option value="raised">Raised</option><option value="lifted">Lifted</option></select></div>
+        </div>
+        <div class="field"><label>Button corner radius</label><div class="rng"><input type="range" id="tokenBtnR" min="0" max="30" value="8"><span class="val" id="tokenBtnRVal">8</span></div></div>
+        <div class="field"><label>Custom tokens</label>
+          <div class="stack6" id="tokenList"></div>
+          <div class="frow" style="margin-top:6px"><div class="fg"><input class="fin" id="tokenName" placeholder="name, like brand-fade"></div><div class="fg"><input class="fin" id="tokenValue" placeholder="value"></div></div>
+          <button class="btn sm" id="tokenAdd" style="width:100%;margin-top:6px">Add token</button>
+        </div>
+        <div class="theme-note">Tokens become CSS variables on the canvas and in the export, for example var(--wf-brand-fade). Per block settings still win.</div>
       </div>
       <div class="page-sec">
         <h4>Style presets</h4>
@@ -1016,6 +1073,27 @@ body.editing #home{display:none}
   </div>
 </div>
 
+<div class="overlay" id="m-find">
+  <div class="modal" style="max-width:640px">
+    <div class="modal-h">
+      <div><h2>Find and replace</h2><p>Search text, links, alternative text, page titles, descriptions and custom code across every page.</p></div>
+      <button class="icon-btn close" data-close="m-find" aria-label="Close"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-b">
+      <div class="frow">
+        <div class="fg"><label class="fl">Find</label><input class="fin" id="findQ" placeholder="Text to find"></div>
+        <div class="fg"><label class="fl">Replace with</label><input class="fin" id="findR" placeholder="New text"></div>
+      </div>
+      <div class="toggler" style="margin-top:9px"><span>Match case</span><button class="tg" id="findCase" type="button" aria-label="Match case"></button></div>
+      <div class="btn-row2" style="margin-top:10px">
+        <button class="btn" id="findRun">Search</button>
+        <button class="btn primary" id="findAll">Replace every result</button>
+      </div>
+      <div class="stack6" id="findList" style="margin-top:10px;max-height:300px;overflow:auto"></div>
+      <div class="theme-note" id="findNote">Type something to search every page.</div>
+    </div>
+  </div>
+</div>
 <div class="overlay" id="m-about">
   <div class="modal">
     <div class="modal-h">
@@ -1186,6 +1264,13 @@ function applyTheme(){
   cv.style.setProperty('--wf-line',t.line||'#e4e7ec');
   cv.style.setProperty('--wf-tint',t.tint||'#f8f9fb');
   cv.style.setProperty('--wf-mono',"'JetBrains Mono',monospace");
+  cv.style.setProperty('--wf-s',(Number(t.space)||8)+'px');
+  cv.style.setProperty('--wf-sh',SD.SHADOWS[t.shadow]||SD.SHADOWS.soft);
+  cv.style.setProperty('--wf-btn-r',(t.btnR===undefined?t.radius:t.btnR)+'px');
+  (Array.isArray(t.tokens)?t.tokens:[]).forEach(row=>{
+    const n=String(row&&row.name||'').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'');
+    if(n)cv.style.setProperty('--wf-'+n,String(row&&row.value||''));
+  });
   cv.style.background=t.bg;
   cv.style.backgroundImage=t.bgImage?`url("${t.bgImage}")`:'none';
   cv.style.backgroundSize='cover';
@@ -1207,6 +1292,51 @@ function applyTheme(){
   $('themeRadiusVal').textContent=t.radius;
   qa('#accentSwatches .swatch').forEach(b=>b.classList.toggle('on',b.dataset.c.toLowerCase()===t.accent.toLowerCase()));
   qa('#fontPairs .font-pair').forEach(b=>b.classList.toggle('on',b.dataset.h===t.head));
+  if(typeof syncTokenUI==='function')syncTokenUI();
+}
+
+/* Components */
+function compById(id){return componentsCache.find(c=>c.id===id)}
+function resolveEl(el){
+  if(!el||!el.comp)return el;
+  const m=compById(el.comp);
+  if(!m||!m.el)return el;
+  return Object.assign({},m.el,{id:el.id,x:el.x,y:el.y,w:el.w,h:el.h,zidx:el.zidx,resp:el.resp,comp:el.comp,locked:el.locked,visible:el.visible,name:el.name||m.el.name||m.name});
+}
+function resolvePages(pages){
+  return (pages||[]).map(p=>Object.assign({},p,{els:(p.els||[]).map(resolveEl)}));
+}
+function createComponentFrom(el,name){
+  if(!el)return null;
+  const master=JSON.parse(JSON.stringify(el));
+  ['id','x','y','zidx','resp'].forEach(k=>delete master[k]);
+  delete master.comp;
+  const m={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:name||'Component',el:master,created:Date.now()};
+  persistComponent(m);
+  el.comp=m.id;
+  toast('Component created, edits now update every copy');
+  return m;
+}
+function insertComponent(id){
+  const m=compById(id);if(!m)return;
+  const page=curPage();if(!page)return;
+  const w=m.el.w||760;
+  const y=state.els.reduce((mx,e)=>Math.max(mx,(e.y||0)+(typeof e.h==='number'?e.h:260)),0)+24;
+  const inst={id:'e'+(idc++),type:m.el.type,x:Math.max(0,Math.round((canvasW()-w)/2)),y:y,w:w,h:m.el.h||'auto',zidx:state.els.length+1,comp:id};
+  if(m.el.text)inst.text=m.el.text;
+  state.pages.forEach(p=>{if(p.id===page.id)p.els.push(inst)});
+  select(inst.id);render();renderLayers();syncStyle();commit();save();
+  toast('Component added');
+}
+function detachComponent(el){
+  if(!el||!el.comp)return;
+  const m=compById(el.comp);
+  if(m){
+    const layout={id:el.id,x:el.x,y:el.y,w:el.w,h:el.h,zidx:el.zidx,resp:el.resp};
+    Object.assign(el,m.el,layout);
+  }
+  delete el.comp;
+  render();syncStyle();commit();toast('Detached from the component');
 }
 
 /* Persistence */
@@ -1233,6 +1363,10 @@ function applyProject(d){
   }else return false;
   state.name=d.name||'Untitled project';state.theme=Object.assign(state.theme,d.theme||{});
   state.meta=Object.assign(state.meta,d.meta||{});delete state.meta.title;delete state.meta.desc;
+  if(Array.isArray(d.components)&&d.components.length){
+    d.components.forEach(c=>{if(c&&c.id&&c.el){const i=componentsCache.findIndex(x=>x.id===c.id);if(i<0)componentsCache.push(c);else componentsCache[i]=c}});
+    if(storeMode==='indexeddb')componentsCache.forEach(c=>dbPut('components',c).catch(()=>{}));
+  }
   idc=state.pages.reduce((m,p)=>p.els.reduce((mm,e)=>Math.max(mm,parseInt(String(e.id).replace(/\D/g,''))||0),m),0)+1;
   return true;
 }
@@ -1427,8 +1561,9 @@ function render(){
 
   const entries=state.els.map((e,i)=>({e,i}));
   entries.sort((a,b)=>flow?devOrder(a.e,a.i)-devOrder(b.e,b.i):(((a.e.zidx||1)-(b.e.zidx||1))||(a.i-b.i)));
-  entries.map(x=>x.e).forEach(el=>{
-    if(!elVisibleHere(el))return;
+  entries.map(x=>x.e).forEach(rawEl=>{
+    if(!elVisibleHere(rawEl))return;
+    const el=resolveEl(rawEl);
     const d=devOf(el);
     const wrap=document.createElement('div');
     wrap.className='cel'+(el.id===state.sel?' sel':'')+(el.locked?' locked':'')+(flow?' flow':'');
@@ -1443,7 +1578,7 @@ function render(){
 
     const bar=document.createElement('div');bar.className='el-tools';
     const move=flow?`<button type="button" title="Move earlier on this screen" onclick="event.stopPropagation();moveDev('${el.id}',-1)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button type="button" title="Move later on this screen" onclick="event.stopPropagation();moveDev('${el.id}',1)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>`:'';
-    bar.innerHTML=`<span class="tag">${esc(el.name||REG[el.type]?.lb||el.type)}</span>${move}
+    bar.innerHTML=`<span class="tag">${esc(el.name||REG[el.type]?.lb||el.type)}${rawEl.comp?' <span style="opacity:.6">component</span>':''}</span>${move}
       <button type="button" title="Bring forward" onclick="event.stopPropagation();bringFwd('${el.id}')"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
       <button type="button" title="Send backward" onclick="event.stopPropagation();sendBck('${el.id}')"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
       <button type="button" title="Duplicate" onclick="event.stopPropagation();dupEl('${el.id}')"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5h10"/></svg></button>
@@ -1755,15 +1890,19 @@ function syncStyle(){
   if(!el){empty.style.display='block';body.innerHTML='';$('alignTools').classList.add('hide');return}
   empty.style.display='none';
   $('alignTools').classList.remove('hide');
+  const view=resolveEl(el);
   const label=el.name||REG[el.type]?.lb||el.type;
   const typeOpts=Object.keys(REG).sort((a,b)=>REG[a].cat.localeCompare(REG[b].cat)||REG[a].lb.localeCompare(REG[b].lb)).map(k=>`<option value="${k}" ${k===el.type?'selected':''}>${esc(REG[k].cat)} · ${esc(REG[k].lb)}</option>`).join('');
+  const master=el.comp?compById(el.comp):null;
+  const compNote=el.comp?`<div style="padding:10px 12px;border-bottom:1px solid var(--line);background:var(--sf2)"><div class="row between"><b style="font-size:11px">Component, ${esc(master?master.name:'missing master')}</b><span class="tiny">${master?componentsCache.filter(c=>c.id===el.comp).length+' master':'detached'}</span></div><p style="font-size:10px;color:var(--mu);margin-top:3px;line-height:1.5">Content and style edits here update every copy on every page. Position and size stay local to this instance.</p><button class="btn sm" type="button" data-act="detach" style="width:100%;margin-top:6px">Detach instance</button></div>`:'';
   body.innerHTML=`<div class="sel-head"><span class="mono">${esc((REG[el.type]?.ic||'EL').slice(0,3))}</span><div><h3>${esc(label)}</h3><p>${esc(REG[el.type]?.tag||'element')} at ${Math.round(el.x)}, ${Math.round(el.y)}</p></div></div>
   <div style="padding:8px 12px;border-bottom:1px solid var(--line)">
     <label class="fl" style="margin-bottom:4px">Block type</label>
     <select class="fin" id="typeSwitch" aria-label="Change block type">${typeOpts}</select>
     <div class="stroke-note" style="margin-top:4px">Change the block without losing its position, text or style.</div>
   </div>
-  ${SECTIONS.map((s,i)=>`<div class="sec ${s.open?'':'closed'}"><button class="sec-h" type="button">${s.t}<svg class="caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="sec-b">${s.f.map(f=>fieldHTML(f,el)).join('')}</div></div>`).join('')}
+  ${compNote}
+  ${SECTIONS.map((s,i)=>`<div class="sec ${s.open?'':'closed'}"><button class="sec-h" type="button">${s.t}<svg class="caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="sec-b">${s.f.map(f=>fieldHTML(f,view)).join('')}</div></div>`).join('')}
   ${devicePanelHTML(el)}
   <div style="padding:12px;display:flex;flex-direction:column;gap:6px">
     <button class="btn" type="button" data-act="center">Centre on canvas</button>
@@ -1802,6 +1941,17 @@ function applyRespRaw(k,val,node){
 }
 function applyProp(k,val,node){
   const el=selected();if(!el)return;
+  const LOCAL=['x','y','w','h','zidx','visible','locked','name'];
+  if(el.comp&&!LOCAL.includes(k)){
+    const m=compById(el.comp);
+    if(m){
+      m.el[k]=val;
+      persistComponent(m);
+      if(k==='fs'||k==='op'||k==='br'){const out=document.querySelector(`[data-out="${k}"]`);if(out)out.textContent=val+(k==='op'?'%':'px')}
+      clearTimeout(applyProp._t);applyProp._t=setTimeout(()=>commit(),700);
+      return;
+    }
+  }
   if(k==='h'){el.h=val===''||val==='auto'?'auto':(parseInt(val)||'auto')}
   else if(['x','y','w','zidx','fs','op','br'].includes(k)){el[k]=parseInt(val);if(isNaN(el[k]))el[k]=0}
   else if(['visible','locked','fsi','tdu','tds'].includes(k)){el[k]=!!val}
@@ -1854,6 +2004,7 @@ function initInspector(){
       if(a==='copystyle')copyElementStyle();
       if(a==='pastestyle')pasteElementStyle();
       if(a==='resetstyle')resetElementStyle();
+      if(a==='detach')detachComponent(selected());
     }
   });
   body.addEventListener('input',ev=>{
@@ -1969,14 +2120,15 @@ function pageHref(slug){
 }
 function buildHtml(){
   const start=curPage();
-  return SD.buildDoc({mode:'site',theme:state.theme,meta:state.meta,pages:state.pages,page:start,
+  const pages=resolvePages(state.pages);
+  return SD.buildDoc({mode:'site',theme:state.theme,meta:state.meta,pages:pages,page:resolveEl(start),
     title:start.title||state.name||'Untitled project',desc:start.desc||''});
 }
 function buildPageDoc(page){
   const prevSlug=ACTIVE_PREVIEW_SLUG;
   ACTIVE_PREVIEW_SLUG=page.slug;SD.setActiveSlug(page.slug);EXPORT_MODE='file';
   try{
-    return SD.buildDoc({mode:'page',theme:state.theme,meta:state.meta,pages:[page],page,
+    return SD.buildDoc({mode:'page',theme:state.theme,meta:state.meta,pages:[resolveEl(page)],page:resolveEl(page),
       title:page.title||page.name,desc:page.desc||''});
   }finally{ACTIVE_PREVIEW_SLUG=prevSlug;SD.setActiveSlug(prevSlug||'');EXPORT_MODE='hash'}
 }
@@ -2071,7 +2223,7 @@ function previewTab(){
     setTimeout(()=>URL.revokeObjectURL(url),60000);
   }catch(e){toast('This browser blocked the new tab')}
 }
-function projectJson(){return JSON.stringify({name:state.name,pages:state.pages,pageId:state.pageId,theme:state.theme,meta:state.meta},null,2)}
+function projectJson(){return JSON.stringify({name:state.name,pages:state.pages,pageId:state.pageId,theme:state.theme,meta:state.meta,components:componentsCache},null,2)}
 function exportName(){
   const raw=($('expName').value||'').trim()||slug()||'site';
   return raw.toLowerCase().replace(/[^a-z0-9]+/g,'')||'site';
@@ -2280,7 +2432,7 @@ function initPanels(){
     $('pane-theme').hidden=p!=='theme';
     $('pane-assets').hidden=p!=='assets';
     $('pane-check').hidden=p!=='check';
-    if(p==='assets')renderAssets();
+    if(p==='assets'){renderAssets();renderLibrary()}
     if(p==='check')renderAudit();
   }));
   $('projName').addEventListener('input',e=>{state.name=e.target.value||'Untitled project';syncSeo();save()});
@@ -2333,6 +2485,263 @@ function renderPresets(){
   box.onclick=e=>{const b=e.target.closest('[data-preset]');if(!b)return;const p=getPresets()[+b.dataset.preset];if(!p)return;state.theme=Object.assign(state.theme,JSON.parse(JSON.stringify(p.theme)));applyTheme();render();save();toast('Preset applied')};
 }
 
+
+/* ---------- Design tokens ---------- */
+function initTokens(){
+  renderTokens();
+  const set=fn=>()=>{fn();applyTheme();render();save()};
+  $('tokenSpace').addEventListener('change',set(()=>{state.theme.space=+$('tokenSpace').value}));
+  $('tokenShadow').addEventListener('change',set(()=>{state.theme.shadow=$('tokenShadow').value}));
+  $('tokenBtnR').addEventListener('input',()=>{state.theme.btnR=+$('tokenBtnR').value;$('tokenBtnRVal').textContent=$('tokenBtnR').value;applyTheme();render();save()});
+  const add=()=>{
+    const name=$('tokenName').value.trim(),value=$('tokenValue').value.trim();
+    if(!name||!value)return toast('A token needs a name and a value');
+    if(!/^[a-zA-Z][a-zA-Z0-9- ]*$/.test(name))return toast('Use letters, numbers and dashes in the name');
+    state.theme.tokens=Array.isArray(state.theme.tokens)?state.theme.tokens:[];
+    const clean=name.toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'');
+    state.theme.tokens=state.theme.tokens.filter(t=>String(t.name).toLowerCase().replace(/[^a-z0-9-]+/g,'-')!==clean);
+    state.theme.tokens.push({name,value});
+    $('tokenName').value='';$('tokenValue').value='';
+    renderTokens();applyTheme();render();save();toast('Token added');
+  };
+  $('tokenAdd').addEventListener('click',add);
+  ['tokenName','tokenValue'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add()}}));
+  $('tokenList').addEventListener('click',e=>{
+    const b=e.target.closest('[data-tokdel]');if(!b)return;
+    state.theme.tokens=state.theme.tokens.filter((t,i)=>String(i)!==b.dataset.tokdel);
+    renderTokens();applyTheme();render();save();
+  });
+}
+function renderTokens(){
+  const box=$('tokenList');if(!box)return;
+  const list=Array.isArray(state.theme.tokens)?state.theme.tokens:[];
+  box.innerHTML=list.length?list.map((t,i)=>`<div class="row between" style="padding:5px 7px;border:1px solid var(--line);border-radius:5px;font-size:10.5px"><span style="font-family:var(--mono);font-size:9.5px;color:var(--ac)">--wf-${esc(String(t.name).toLowerCase().replace(/[^a-z0-9-]+/g,'-'))}</span><span style="color:var(--mu);max-width:44%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t.value)}</span><button class="icon-btn" type="button" data-tokdel="${i}" aria-label="Remove token" style="width:18px;height:18px">x</button></div>`).join(''):'<div class="theme-note" style="margin:0">No custom tokens yet. Any name you add becomes var(--wf-name) in the export.</div>';
+}
+function syncTokenUI(){
+  if(!$('tokenSpace'))return;
+  const t=state.theme;
+  $('tokenSpace').value=String(Number(t.space)||8);
+  $('tokenShadow').value=t.shadow||'soft';
+  const br=t.btnR===undefined?t.radius:t.btnR;
+  $('tokenBtnR').value=br;$('tokenBtnRVal').textContent=br;
+  renderTokens();
+}
+
+/* ---------- Reusable components ---------- */
+function renderComponents(){
+  const box=$('compList');if(!box)return;
+  if($('compCount'))$('compCount').textContent=componentsCache.length?componentsCache.length+' saved':'';
+  box.innerHTML=componentsCache.length?componentsCache.map(c=>`<button class="comp-row" type="button" data-comp="${c.id}"><span class="cmi">${esc((REG[c.el&&c.el.type]?.ic||'CMP').slice(0,3))}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.name)}</span><span class="cmx" data-compdel="${c.id}" title="Delete component">x</span></button>`).join(''):'<div class="theme-note" style="margin:0">No components yet. Select a block on the canvas and save it as a component.</div>';
+}
+function removeComponent(id){
+  const m=compById(id);if(!m)return;
+  askConfirm({title:'Delete '+m.name,msg:'Every copy on every page becomes a normal, independent block. Nothing visual is lost, they just stop sharing edits.',ok:'Delete component',onOk:()=>{
+    state.pages.forEach(p=>p.els.forEach(e=>{
+      if(e.comp===id){
+        const layout={id:e.id,x:e.x,y:e.y,w:e.w,h:e.h,zidx:e.zidx,resp:e.resp};
+        Object.assign(e,m.el,layout);delete e.comp;
+      }
+    }));
+    dropComponent(id);render();renderLayers();syncStyle();commit();save();toast('Component deleted, copies kept');
+  }});
+}
+function initComponents(){
+  renderComponents();
+  $('compCreate').addEventListener('click',()=>{
+    const el=selected();
+    if(!el)return toast('Select a block on the canvas first');
+    const label=el.name||REG[el.type]?.lb||'Component';
+    askConfirm({title:'Save as a component',msg:'The selected block becomes the master. Edits to any copy update every copy on every page.',label:'Component name',value:label,ok:'Create component',onOk:(name)=>{
+      if(!name)return;
+      createComponentFrom(el,name.trim());
+      renderComponents();renderLayers();syncStyle();render();commit();save();
+    }});
+  });
+  $('compList').addEventListener('click',e=>{
+    const del=e.target.closest('[data-compdel]');
+    if(del){e.stopPropagation();removeComponent(del.dataset.compdel);return}
+    const row=e.target.closest('[data-comp]');
+    if(row)insertComponent(row.dataset.comp);
+  });
+}
+
+
+/* ---------- Asset library ---------- */
+let libUnused=false;
+function hashStr(str){
+  let h=2166136261;
+  for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}
+  return (h>>>0).toString(36)+'-'+str.length.toString(36);
+}
+function readAsDataURL(file){
+  return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(file)});
+}
+function assetUsage(){
+  const map={};
+  const add=v=>{if(!v||typeof v!=='string')return;if(!map[v])map[v]={count:0};map[v].count++};
+  state.pages.forEach(p=>p.els.forEach(e=>{
+    add(e.src);
+    if(typeof e.bg==='string'&&e.bg.startsWith('data:'))add(e.bg);
+    if(typeof e.gr==='string'&&e.gr.includes('data:'))add(e.gr);
+  }));
+  if(state.theme.bgImage)add(state.theme.bgImage);
+  return map;
+}
+function extOf(name){const m=String(name||'').match(/\.([a-z0-9]+)$/i);return m?m[1].toUpperCase():'FILE'}
+function renderLibrary(){
+  const box=$('libList');if(!box)return;
+  const uses=assetUsage();
+  const all=assetsCache;
+  const unused=all.filter(a=>!uses[a.data]);
+  const total=all.reduce((n,a)=>n+(a.size||0),0);
+  if($('libTotal'))$('libTotal').textContent=all.length?all.length+' files':'';
+  if($('libSummary'))$('libSummary').innerHTML=all.length?`<b>${all.length}</b> asset${all.length===1?'':'s'}, <b>${fmtBytes(total)}</b> stored${unused.length?', <b style="color:var(--warn)">'+unused.length+' unused</b>':', every asset in use'}.`:'No assets yet. Upload an image or an SVG and it is stored in this browser database.';
+  const list=libUnused?unused:all;
+  if($('assetUnusedBtn'))$('assetUnusedBtn').textContent=libUnused?'Show all':'Show unused';
+  if(!list.length){box.innerHTML=all.length?'<div class="theme-note" style="grid-column:1/-1;margin:0">Every asset is in use on a page.</div>':'';return}
+  box.innerHTML=list.map(a=>{
+    const isImg=/^image\//.test(a.type)||/\.svg$/i.test(a.name);
+    const thumb=isImg?`<div class="lth" style="background-image:url('${a.data}')"></div>`:`<div class="lth">${esc(extOf(a.name))}</div>`;
+    const used=(uses[a.data]||{}).count||0;
+    return `<div class="lib-item">${thumb}<div class="lmeta"><b title="${esc(a.name)}">${esc(a.name)}</b>${fmtBytes(a.size)} ${used?'in use, '+used:'unused'}</div>
+      <div class="lacts"><button type="button" data-ains="${a.id}" title="Insert or replace on the selected block">Insert</button><button type="button" data-arep="${a.id}" title="Use on the selected image block">Replace</button><button type="button" class="dg" data-adel="${a.id}" title="Delete asset">Delete</button></div></div>`;
+  }).join('');
+}
+function insertAsset(id,replaceOnly){
+  const a=assetsCache.find(x=>x.id===id);if(!a)return;
+  const el=selected();
+  const media=/^image\//.test(a.type)||/\.svg$/i.test(a.name);
+  if(!media)return toast('That file is stored for download and custom code, it is not an image');
+  const canMedia=!!(el&&MEDIA_TYPES.has(el.type));
+  if(replaceOnly&&!canMedia)return toast('Select an image or media block first');
+  if(canMedia&&(replaceOnly||!el.src||el.src.startsWith('data:'))){
+    el.src=a.data;
+    if(!el.alt)el.alt=a.name.replace(/\.[a-z0-9]+$/i,'').replace(/[-_]+/g,' ');
+    render();renderLayers();syncStyle();commit();save();
+    toast('Image set from the library');
+    return;
+  }
+  addEl('img',{src:a.data,alt:a.name.replace(/\.[a-z0-9]+$/i,'').replace(/[-_]+/g,' ')});
+  save();
+}
+function initLibrary(){
+  renderLibrary();
+  $('assetUploadBtn').addEventListener('click',()=>$('assetInput').click());
+  $('assetInput').addEventListener('change',async e=>{
+    const files=[...e.target.files||[]];
+    e.target.value='';
+    if(!files.length)return;
+    let added=0,dupes=0,skipped=0;
+    for(const f of files){
+      if(f.size>6*1024*1024){skipped++;continue}
+      try{
+        const data=await readAsDataURL(f);
+        const hash=hashStr(data);
+        if(assetsCache.some(a=>a.hash===hash)){dupes++;continue}
+        persistAsset({id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:f.name,type:f.type||'application/octet-stream',size:f.size,data,hash,created:Date.now()});
+        added++;
+      }catch(err){skipped++}
+    }
+    renderLibrary();
+    toast(added?added+' added'+(dupes?', '+dupes+' already here':'')+(skipped?', '+skipped+' skipped':''):(dupes?'Those files are already in the library':'Those files could not be read'));
+    if(added)commit();
+  });
+  $('assetUnusedBtn').addEventListener('click',()=>{libUnused=!libUnused;renderLibrary()});
+  $('libList').addEventListener('click',e=>{
+    const ins=e.target.closest('[data-ains]');if(ins){insertAsset(ins.dataset.ains);return}
+    const rep=e.target.closest('[data-arep]');if(rep){insertAsset(rep.dataset.arep,true);return}
+    const del=e.target.closest('[data-adel]');
+    if(del){
+      const a=assetsCache.find(x=>x.id===del.dataset.adel);if(!a)return;
+      const uses=(assetUsage()[a.data]||{}).count||0;
+      askConfirm({title:'Delete '+a.name,msg:uses?'This asset is used '+uses+' time'+(uses===1?'':'s')+'. Deleting it leaves those blocks with a broken image until you pick another one.':'This asset is not used anywhere. It is removed from the browser database.',ok:'Delete asset',onOk:()=>{dropAsset(a.id);render();commit();save();toast('Asset deleted')}});
+    }
+  });
+}
+
+/* ---------- Find and replace ---------- */
+let findRows=[];
+function fieldLabel(k){return ({text:'Text',alt:'Alt text',href:'Link',name:'Name',css:'Block CSS',pageTitle:'Page title',pageDesc:'Page description',pageSlug:'Address slug',pageName:'Page name',head:'Custom head',metaCss:'Global CSS'})[k]||k}
+function collectMatches(q,caseSens){
+  if(!q)return [];
+  const needle=caseSens?q:q.toLowerCase();
+  const hit=v=>typeof v==='string'&&(caseSens?v.includes(needle):v.toLowerCase().includes(needle));
+  const rows=[];
+  state.pages.forEach(p=>{
+    p.els.forEach(e=>{
+      ['text','alt','href','name','css'].forEach(k=>{
+        if(hit(e[k]))rows.push({page:p.id,el:e.id,key:k,value:e[k]});
+      });
+    });
+    [['name','pageName'],['title','pageTitle'],['desc','pageDesc'],['slug','pageSlug']].forEach(pair=>{if(hit(p[pair[0]]))rows.push({page:p.id,key:pair[1],value:p[pair[0]]})});
+  });
+  ['head','css'].forEach(k=>{if(hit(state.meta[k]))rows.push({page:'',key:k==='head'?'head':'metaCss',value:state.meta[k]})});
+  return rows;
+}
+function applyMatch(row,q,replacement,caseSens){
+  const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),caseSens?'g':'gi');
+  if(row.key==='head'){state.meta.head=String(state.meta.head).replace(re,replacement);return true}
+  if(row.key==='metaCss'){state.meta.css=String(state.meta.css).replace(re,replacement);return true}
+  const page=state.pages.find(p=>p.id===row.page);
+  if(!page)return false;
+  if(row.key==='pageName'||row.key==='pageTitle'||row.key==='pageDesc'||row.key==='pageSlug'){
+    const k=row.key.slice(4).toLowerCase();
+    page[k]=String(page[k]||'').replace(re,replacement);
+    return true;
+  }
+  const el=page.els.find(e=>e.id===row.el);
+  if(!el)return false;
+  el[row.key]=String(el[row.key]||'').replace(re,replacement);
+  return true;
+}
+function renderFind(rows,q,replacement,caseSens){
+  const box=$('findList');
+  box.innerHTML=rows.length?rows.map((r,i)=>{
+    const page=state.pages.find(p=>p.id===r.page);
+    const el=page&&r.el?page.els.find(e=>e.id===r.el):null;
+    const where=page?page.name+(el?', '+(el.name||REG[el.type]?.lb||el.type):''):'Site settings';
+    const preview=String(r.value).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),caseSens?'g':'gi'),m=>'['+m+']');
+    return `<div class="find-row"><div style="min-width:0"><b>${esc(where)}</b> <span class="frk">${esc(fieldLabel(r.key))}</span><div class="frv">${esc(preview.slice(0,150))}</div></div><button class="btn sm" type="button" data-frep="${i}">Replace</button></div>`;
+  }).join(''):'<div class="theme-note" style="margin:0">No matches. Try a shorter word or turn off Match case.</div>';
+  const pages=new Set(rows.map(r=>r.page)).size;
+  $('findNote').textContent=rows.length?rows.length+' result'+(rows.length===1?'':'s')+' across '+pages+' page'+(pages===1?'':'s')+'.':'Type something to search every page.';
+}
+function runFind(){
+  const q=$('findQ').value;
+  if(!q)return toast('Type something to find');
+  findRows=collectMatches(q,$('findCase').classList.contains('on'));
+  renderFind(findRows,q,$('findR').value,$('findCase').classList.contains('on'));
+}
+function replaceAllFind(){
+  const q=$('findQ').value,replacement=$('findR').value;
+  if(!q)return toast('Type something to find');
+  const caseSens=$('findCase').classList.contains('on');
+  const rows=collectMatches(q,caseSens);
+  if(!rows.length)return toast('No matches to replace');
+  rows.forEach(r=>applyMatch(r,q,replacement,caseSens));
+  findRows=collectMatches(q,caseSens);
+  renderFind(findRows,q,replacement,caseSens);
+  render();renderLayers();renderPages();syncPage();syncStyle();commit();save();renderAudit();
+  toast(rows.length+' replacement'+(rows.length===1?'':'s')+' saved');
+}
+function initFind(){
+  $('findRun').addEventListener('click',runFind);
+  $('findAll').addEventListener('click',replaceAllFind);
+  $('findQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runFind()}});
+  $('findR').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();replaceAllFind()}});
+  $('findCase').addEventListener('click',e=>{e.currentTarget.classList.toggle('on');if($('findQ').value)runFind()});
+  $('findList').addEventListener('click',e=>{
+    const b=e.target.closest('[data-frep]');if(!b)return;
+    const row=findRows[+b.dataset.frep];if(!row)return;
+    applyMatch(row,$('findQ').value,$('findR').value,$('findCase').classList.contains('on'));
+    findRows=collectMatches($('findQ').value,$('findCase').classList.contains('on'));
+    renderFind(findRows,$('findQ').value,$('findR').value,$('findCase').classList.contains('on'));
+    render();renderLayers();syncStyle();commit();save();
+  });
+  const openBtn=$('openFind');
+  if(openBtn)openBtn.addEventListener('click',()=>{openModal('m-find');setTimeout(()=>$('findQ').focus(),60)});
+}
+
 /* Modals */
 let confirmCb=null;
 function askConfirm(opts){
@@ -2373,6 +2782,8 @@ const ACTIONS=[
   {g:'Project',l:'Import project file',k:'',r:importProject},
   {g:'Project',l:'Download project file',k:'',r:()=>$('dlJson').click()},
   {g:'Project',l:'Stack layers into a page',k:'',r:stackAll},
+  {g:'Edit',l:'Find and replace across the site',k:'Ctrl Shift F',r:()=>{openModal('m-find');setTimeout(()=>$('findQ').focus(),60)}},
+  {g:'Edit',l:'Save selection as a component',k:'',r:()=>{const b=$('compCreate');if(b)b.click()}},
   {g:'Edit',l:'Undo',k:'Ctrl Z',r:undo},
   {g:'Edit',l:'Redo',k:'Ctrl Y',r:redo},
   {g:'Edit',l:'Duplicate selection',k:'Ctrl D',r:()=>{if(state.sel)dupSel(state.sel)}},
@@ -2468,7 +2879,7 @@ function importProject(){
 }
 
 /* Keyboard */
-const SHORTCUTS=[['Undo','Ctrl','Z'],['Redo','Ctrl','Y'],['Command palette','Ctrl','K'],['Duplicate','Ctrl','D'],['Copy','Ctrl','C'],['Paste','Ctrl','V'],['Delete selection','Del'],['Deselect','Esc'],['Nudge by one pixel','Arrow keys'],['Nudge by ten pixels','Shift','Arrow keys'],['Bring forward','Ctrl',']'],['Send backward','Ctrl','['],['Preview','Ctrl','Enter'],['Download HTML','Ctrl','S'],['Download ZIP','Ctrl','Shift','S'],['Close any panel','Esc'],['Open template store','Palette'],['Run site check','Palette']];
+const SHORTCUTS=[['Undo','Ctrl','Z'],['Redo','Ctrl','Y'],['Command palette','Ctrl','K'],['Duplicate','Ctrl','D'],['Copy','Ctrl','C'],['Paste','Ctrl','V'],['Delete selection','Del'],['Deselect','Esc'],['Nudge by one pixel','Arrow keys'],['Nudge by ten pixels','Shift','Arrow keys'],['Bring forward','Ctrl',']'],['Send backward','Ctrl','['],['Preview','Ctrl','Enter'],['Download HTML','Ctrl','S'],['Download ZIP','Ctrl','Shift','S'],['Close any panel','Esc'],['Open template store','Palette'],['Run site check','Palette'],['Find and replace','Ctrl','Shift F']];
 function initKeys(){
   $('shortcutList').innerHTML=SHORTCUTS.map(s=>`<div class="shortcut-row"><span>${s[0]}</span><div class="keys">${s.slice(1).map(k=>`<span class="kbd">${k}</span>`).join('')}</div></div>`).join('');
   document.addEventListener('keydown',e=>{
@@ -2525,7 +2936,7 @@ function markPal(){
 function initApp(){
   applyTheme();
   buildInsert();
-  initInspector();initLayers();initViewControls();initOutput();initPanels();initPages();initPalette();initModals();initKeys();initConfirm();initWorkspaceExtras();initWelcome();
+  initInspector();initLayers();initViewControls();initOutput();initPanels();initPages();initPalette();initModals();initKeys();initConfirm();initWorkspaceExtras();initWelcome();initTokens();initComponents();initLibrary();initFind();
   renderLayers();renderPages();syncPage();
   render();
   $('alignTools').classList.add('hide');
@@ -2541,6 +2952,7 @@ function initApp(){
   let ti=0;setInterval(()=>{ti=(ti+1)%tips.length;$('statusTip').textContent=tips[ti]},9000);
   window.addEventListener('beforeunload',()=>save(true));
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s')e.preventDefault()});
+  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='f'){e.preventDefault();openModal('m-find');setTimeout(()=>$('findQ').focus(),60)}});
   if(!state.els.length)commit();
   else commit();
 }
@@ -2550,18 +2962,20 @@ const DB_NAME='webforge.studio';
 const PROJ_KEY='webforge.projects.v2';
 const ACTIVE_KEY='webforge.active';
 let activeProjectId='',homeFilter='all';
-let db=null,storeMode='local',projectsCache=[],settingsCache={},persistTimer=0;
+let db=null,storeMode='local',projectsCache=[],settingsCache={},persistTimer=0,componentsCache=[],assetsCache=[];
 function openDB(){
   return new Promise(resolve=>{
     let settled=false;
     const done=ok=>{if(!settled){settled=true;resolve(ok)}};
     if(!('indexedDB' in window)){done(false);return}
     try{
-      const req=indexedDB.open(DB_NAME,1);
+      const req=indexedDB.open(DB_NAME,2);
       req.onupgradeneeded=()=>{
         const d=req.result;
         if(!d.objectStoreNames.contains('projects'))d.createObjectStore('projects',{keyPath:'id'});
         if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'key'});
+        if(!d.objectStoreNames.contains('components'))d.createObjectStore('components',{keyPath:'id'});
+        if(!d.objectStoreNames.contains('assets'))d.createObjectStore('assets',{keyPath:'id'});
       };
       req.onsuccess=()=>{db=req.result;storeMode='indexeddb';done(true)};
       req.onerror=()=>done(false);
@@ -2579,6 +2993,12 @@ function dbAll(store){
 function dbPut(store,value){
   return new Promise((res,rej)=>{
     try{const t=db.transaction(store,'readwrite');t.objectStore(store).put(value);
+      t.oncomplete=()=>res(true);t.onerror=()=>rej(t.error)}catch(e){rej(e)}
+  });
+}
+function dbDel(store,key){
+  return new Promise((res,rej)=>{
+    try{const t=db.transaction(store,'readwrite');t.objectStore(store).delete(key);
       t.oncomplete=()=>res(true);t.onerror=()=>rej(t.error)}catch(e){rej(e)}
   });
 }
@@ -2621,6 +3041,8 @@ async function initStorage(){
       let a='';try{a=localStorage.getItem(ACTIVE_KEY)||''}catch(e){}
       if(a)saveSetting('active',a);
     }
+    try{componentsCache=await dbAll('components')}catch(e){componentsCache=[]}
+    try{assetsCache=await dbAll('assets')}catch(e){assetsCache=[]}
     if(!settingsCache.presets){
       try{const pr=JSON.parse(localStorage.getItem(PRESET_KEY)||'null');
         if(Array.isArray(pr)&&pr.length)saveSetting('presets',pr)}catch(e){}
@@ -2630,6 +3052,32 @@ async function initStorage(){
     projectsCache=legacyProjects();
     try{settingsCache.active=localStorage.getItem(ACTIVE_KEY)||''}catch(e){}
   }
+}
+function persistComponent(m){
+  if(!m)return;
+  m.updated=Date.now();
+  const i=componentsCache.findIndex(c=>c.id===m.id);
+  if(i<0)componentsCache.unshift(m);else componentsCache[i]=m;
+  if(storeMode==='indexeddb')dbPut('components',JSON.parse(JSON.stringify(m))).catch(()=>{});
+  renderComponents();
+  render();
+  save();
+}
+function persistAsset(a){
+  if(!a)return;
+  const i=assetsCache.findIndex(c=>c.id===a.id);
+  if(i<0)assetsCache.unshift(a);else assetsCache[i]=a;
+  if(storeMode==='indexeddb')dbPut('assets',a).catch(()=>{});
+}
+function dropComponent(id){
+  componentsCache=componentsCache.filter(c=>c.id!==id);
+  if(storeMode==='indexeddb')dbDel('components',id).catch(()=>{});
+  renderComponents();
+}
+function dropAsset(id){
+  assetsCache=assetsCache.filter(a=>a.id!==id);
+  if(storeMode==='indexeddb')dbDel('assets',id).catch(()=>{});
+  renderLibrary();
 }
 function projectList(){return projectsCache}
 function writeProjects(l){projectsCache=l;schedulePersist()}
@@ -2996,6 +3444,21 @@ function runAudit(){
     if(dead.length>2)add('warn',dead.length+' links point nowhere','Replace placeholder links with a real address or a page.',dead[0]?.id);
     if(state.pages.length>1&&!p.els.some(e=>e.type==='pagenav'))add('warn',p.name+' has no page menu','A menu makes it easy to move between pages.',null);
   });
+  state.pages.forEach(p=>{
+    const heads=p.els.filter(e=>['h1','h2','h3','display','academicTitle'].includes(e.type));
+    if(heads.length&&!['h1','display','academicTitle'].includes(heads[0].type))add('info',p.name+' starts with a lower level heading','A screen reader meets the page through its first heading. Make that heading the main one.',heads[0].id);
+    p.els.forEach(e=>{
+      const fg=typeof e.col==='string'?e.col:'';
+      const bg=typeof e.bg==='string'?e.bg:'';
+      if(/^#[0-9a-f]{6}$/i.test(fg)&&/^#[0-9a-f]{6}$/i.test(bg)){
+        const cr=contrastRatio(fg,bg);
+        if(cr<4.5&&['p','lead','h1','h2','h3','quote','caption','label','faqItem','abstractBlock'].includes(e.type))add('warn','Low text contrast on '+p.name,'This text sits at '+cr.toFixed(1)+' to 1 against its background. Aim for 4.5 to 1 or higher.',e.id);
+      }
+      if(typeof e.text==='string'&&/^(click here|read more|learn more|more|here|link)$/i.test(e.text.trim()))add('info','Vague link text on '+p.name,'Name the destination so the link still makes sense out of context.',e.id);
+    });
+    const forms=p.els.filter(e=>/^form/.test(e.type));
+    if(forms.length)add('info',forms.length+' form block'+(forms.length===1?'':'s')+' on '+p.name,'Every field needs a visible label and a clear error message before the form goes live.',forms[0].id);
+  });
   const ratio=contrastRatio(state.theme.accent,'#ffffff');
   if(ratio<3)add('warn','Accent contrast is low','The accent colour is hard to read on white. Try a deeper colour.',null);
   if(state.theme.body==='Georgia,serif'&&state.pages.some(p=>p.els.some(e=>e.type==='formContact')))add('info','Serif body with forms','Consider a sans serif body for small form labels.',null);
@@ -3089,6 +3552,19 @@ let hadDraft=false;
   templateFromQuery();
   if(location.hash==='#guide')$('welcome').classList.add('open');
 })();
+updateNet();
+if(document.getElementById('homeInstall')){
+  document.getElementById('homeInstall').addEventListener('click',async()=>{
+    if(!installPrompt)return toast('Use the browser menu to install this page');
+    installPrompt.prompt();
+    const choice=await installPrompt.userChoice.catch(()=>({}));
+    installPrompt=null;
+    if(choice&&choice.outcome==='accepted')toast('Installing, it will open offline');
+  });
+}
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
 </script>
 </body>
 </html>

@@ -1,0 +1,13 @@
+{
+  "name": "WebForge Studio",
+  "short_name": "WebForge",
+  "description": "A manual website builder that runs in the browser. No account, no server, export a plain folder of HTML.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2f5bea",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
