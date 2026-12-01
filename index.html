@@ -230,7 +230,7 @@ select.fin{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 .sb-dot{width:4px;height:4px;border-radius:50%;background:var(--ok)}
 
 /* modals */
-.overlay{position:fixed;inset:0;background:rgba(16,19,24,.44);backdrop-filter:blur(3px);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:56px 18px 24px;overflow-y:auto}
+.overlay{position:fixed;inset:0;background:rgba(16,19,24,.44);backdrop-filter:blur(3px);z-index:400;display:none;align-items:flex-start;justify-content:center;padding:56px 18px 24px;overflow-y:auto}
 .overlay.open{display:flex}
 .modal{background:var(--sf);border-radius:var(--rl);width:100%;max-width:560px;box-shadow:var(--sh3);border:1px solid var(--line);position:relative;animation:pop .18s ease}
 .modal.wide{max-width:900px}
@@ -290,7 +290,7 @@ select.fin{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 .pv-bar .t{font-size:12px;font-weight:600;display:flex;align-items:center;gap:7px}
 .pv-bar .t span{font-family:var(--mo);font-size:9px;color:var(--li);font-weight:400}
 #pvFrame{flex:1;width:100%;border:0;background:#fff}
-#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:9px 15px;border-radius:7px;font-size:12px;font-weight:500;z-index:300;opacity:0;pointer-events:none;transition:.22s;box-shadow:var(--sh2);display:flex;align-items:center;gap:8px;max-width:85vw}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:9px 15px;border-radius:7px;font-size:12px;font-weight:500;z-index:500;opacity:0;pointer-events:none;transition:.22s;box-shadow:var(--sh2);display:flex;align-items:center;gap:8px;max-width:85vw}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #toast b{width:5px;height:5px;border-radius:50%;background:#5ee0a0;flex-shrink:0}
 /* compact layout */
@@ -544,7 +544,9 @@ body.editing #home{display:none}
 .pcard .pbody .pmeta i{font-style:normal;color:var(--li)}
 .pcard .pfoot{display:flex;align-items:center;gap:6px;padding:0 13px 12px}
 .pcard .pfoot .btn{height:27px;padding:0 9px;font-size:11px}
-.pcard .pmenu-btn{width:26px;height:26px;border-radius:5px;border:1px solid var(--line);background:var(--sf);color:var(--mu);display:grid;place-items:center;margin-left:auto}
+.pcard .pfoot .pdel{width:27px;height:27px;margin-left:auto;border-radius:5px;border:1px solid var(--line);background:var(--sf);color:var(--mu);display:grid;place-items:center}
+.pcard .pfoot .pdel:hover{background:var(--dgs);border-color:#f3c9c9;color:var(--dg)}
+.pcard .pmenu-btn{width:26px;height:26px;border-radius:5px;border:1px solid var(--line);background:var(--sf);color:var(--mu);display:grid;place-items:center}
 .pcard .pmenu-btn:hover{background:var(--sf2);color:var(--ink)}
 .pcard .pmenu{position:absolute;right:8px;bottom:44px;width:186px;background:var(--sf);border:1px solid var(--line);border-radius:8px;box-shadow:0 18px 40px rgba(16,24,40,.18);padding:5px;z-index:6;display:none}
 .pcard .pmenu.open{display:block}
@@ -641,7 +643,8 @@ body.editing #home{display:none}
         </div>
         <aside class="home-side">
           <h3>Studio status</h3>
-          <div class="side-row"><span>Storage</span><b>This browser only</b></div>
+          <div class="side-row"><span>Storage</span><b id="sideStore">IndexedDB, this browser</b></div>
+          <div class="side-row"><span>Saved data</span><b id="sideSize">calculating</b></div>
           <div class="side-row"><span>Backend</span><b>None</b></div>
           <div class="side-row"><span>Export</span><b>ZIP or HTML</b></div>
           <div class="side-row"><span>Devices</span><b>Desktop, tablet, mobile</b></div>
@@ -2311,12 +2314,12 @@ function initPanels(){
     askConfirm({title:'Save a style preset',msg:'Give this combination of accent, type, radius and surface a name so it can be applied again.',label:'Preset name',value:'My style',ok:'Save preset',onOk:(name)=>{
       if(!name)return;
       const list=getPresets();list.push({name,theme:JSON.parse(JSON.stringify(state.theme))});
-      localStorage.setItem(PRESET_KEY,JSON.stringify(list));renderPresets();toast('Preset saved');
+      saveSetting('presets',list);renderPresets();toast('Preset saved');
     }});
   });
 }
 function getPresets(){
-  try{const l=JSON.parse(localStorage.getItem(PRESET_KEY)||'[]');if(l.length)return l}catch(e){}
+  if(Array.isArray(settingsCache.presets)&&settingsCache.presets.length)return settingsCache.presets;
   return [
     {name:'Forge blue',theme:{accent:'#2f5bea',head:"'Bricolage Grotesque',Georgia,serif",body:'Inter,system-ui,sans-serif',radius:10,bg:'#ffffff'}},
     {name:'Ink and cream',theme:{accent:'#101318',head:'Georgia,serif',body:'Inter,system-ui,sans-serif',radius:2,bg:'#fbf9f4'}},
@@ -2543,13 +2546,118 @@ function initApp(){
 }
 
 /* ---------- Website registry ---------- */
+const DB_NAME='webforge.studio';
 const PROJ_KEY='webforge.projects.v2';
 const ACTIVE_KEY='webforge.active';
 let activeProjectId='',homeFilter='all';
-function projectList(){try{const l=JSON.parse(localStorage.getItem(PROJ_KEY)||'[]');return Array.isArray(l)?l:[]}catch(e){return[]}}
-function writeProjects(l){try{localStorage.setItem(PROJ_KEY,JSON.stringify(l))}catch(e){toast('This browser could not store another website')}}
+let db=null,storeMode='local',projectsCache=[],settingsCache={},persistTimer=0;
+function openDB(){
+  return new Promise(resolve=>{
+    let settled=false;
+    const done=ok=>{if(!settled){settled=true;resolve(ok)}};
+    if(!('indexedDB' in window)){done(false);return}
+    try{
+      const req=indexedDB.open(DB_NAME,1);
+      req.onupgradeneeded=()=>{
+        const d=req.result;
+        if(!d.objectStoreNames.contains('projects'))d.createObjectStore('projects',{keyPath:'id'});
+        if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'key'});
+      };
+      req.onsuccess=()=>{db=req.result;storeMode='indexeddb';done(true)};
+      req.onerror=()=>done(false);
+      req.onblocked=()=>done(false);
+      setTimeout(()=>done(false),4000);
+    }catch(e){done(false)}
+  });
+}
+function dbAll(store){
+  return new Promise((res,rej)=>{
+    try{const t=db.transaction(store,'readonly'),r=t.objectStore(store).getAll();
+      r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)}catch(e){rej(e)}
+  });
+}
+function dbPut(store,value){
+  return new Promise((res,rej)=>{
+    try{const t=db.transaction(store,'readwrite');t.objectStore(store).put(value);
+      t.oncomplete=()=>res(true);t.onerror=()=>rej(t.error)}catch(e){rej(e)}
+  });
+}
+function dbReplace(store,rows){
+  return new Promise((res,rej)=>{
+    try{const t=db.transaction(store,'readwrite'),st=t.objectStore(store);
+      st.clear();rows.forEach(r=>st.put(r));
+      t.oncomplete=()=>res(true);t.onerror=()=>rej(t.error)}catch(e){rej(e)}
+  });
+}
+function saveSetting(key,value){
+  settingsCache[key]=value;
+  if(storeMode==='indexeddb')dbPut('settings',{key,value}).catch(()=>{});
+}
+function legacyProjects(){
+  try{const l=JSON.parse(localStorage.getItem(PROJ_KEY)||'[]');return Array.isArray(l)?l:[]}catch(e){return[]}
+}
+async function initStorage(){
+  const ok=await openDB();
+  if(!ok){
+    storeMode='local';
+    projectsCache=legacyProjects();
+    try{settingsCache.active=localStorage.getItem(ACTIVE_KEY)||''}catch(e){}
+    return;
+  }
+  try{
+    const rows=await dbAll('projects');
+    (await dbAll('settings')).forEach(x=>{if(x&&x.key)settingsCache[x.key]=x.value});
+    if(rows.length){
+      projectsCache=rows;
+    }else{
+      const legacy=legacyProjects();
+      projectsCache=legacy;
+      if(legacy.length){
+        await dbReplace('projects',legacy);
+        try{localStorage.removeItem(PROJ_KEY)}catch(e){}
+      }
+    }
+    if(!settingsCache.active){
+      let a='';try{a=localStorage.getItem(ACTIVE_KEY)||''}catch(e){}
+      if(a)saveSetting('active',a);
+    }
+    if(!settingsCache.presets){
+      try{const pr=JSON.parse(localStorage.getItem(PRESET_KEY)||'null');
+        if(Array.isArray(pr)&&pr.length)saveSetting('presets',pr)}catch(e){}
+    }
+  }catch(e){
+    storeMode='local';
+    projectsCache=legacyProjects();
+    try{settingsCache.active=localStorage.getItem(ACTIVE_KEY)||''}catch(e){}
+  }
+}
+function projectList(){return projectsCache}
+function writeProjects(l){projectsCache=l;schedulePersist()}
+function schedulePersist(){
+  clearTimeout(persistTimer);
+  persistTimer=setTimeout(persistNow,220);
+}
+async function persistNow(){
+  clearTimeout(persistTimer);persistTimer=0;
+  if(storeMode!=='indexeddb'){
+    try{localStorage.setItem(PROJ_KEY,JSON.stringify(projectsCache))}
+    catch(e){toast('This browser could not store another website')}
+    return;
+  }
+  try{
+    await dbReplace('projects',projectsCache);
+  }catch(e){
+    storeMode='local';
+    try{localStorage.setItem(PROJ_KEY,JSON.stringify(projectsCache))}catch(err){}
+    toast('The browser database refused the save, so this session falls back to local storage. Export a project file to keep it safe.');
+  }
+}
+window.addEventListener('pagehide',()=>{if(persistTimer)persistNow()});
 function makeId(){return 'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
-function rememberActive(){try{localStorage.setItem(ACTIVE_KEY,activeProjectId)}catch(e){}}
+function rememberActive(){
+  saveSetting('active',activeProjectId);
+  try{localStorage.setItem(ACTIVE_KEY,activeProjectId)}catch(e){}
+}
 function fmtWhen(ts){
   if(!ts)return 'not saved yet';
   const d=Date.now()-ts;
@@ -2559,15 +2667,21 @@ function fmtWhen(ts){
   if(d<604800000)return Math.round(d/86400000)+' days ago';
   return new Date(ts).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 }
+function fmtBytes(n){
+  if(!n)return '0 KB';
+  if(n<1048576)return Math.max(1,Math.round(n/1024))+' KB';
+  return (n/1048576).toFixed(1)+' MB';
+}
 function statsOf(p){const pages=(p&&p.pages)||[];return {pages:pages.length,els:pages.reduce((n,pg)=>n+((pg.els||[]).length),0)}}
 function syncRegistry(){
-  if(!activeProjectId)activeProjectId=makeId();
+  if(!activeProjectId)return;
   const list=projectList();
   const i=list.findIndex(p=>p.id===activeProjectId);
   const d=projectData();
   const base={id:activeProjectId,name:state.name,status:(i>=0?list[i].status:'draft'),created:(i>=0?list[i].created:Date.now()),updated:Date.now(),theme:d.theme,meta:d.meta,pages:d.pages,pageId:d.pageId};
   if(i<0)list.unshift(base);else list[i]=Object.assign(list[i],base);
   writeProjects(list);rememberActive();
+  if(!settingsCache.initialized)saveSetting('initialized',true);
 }
 function loadProject(id){
   const p=projectList().find(x=>x.id===id);
@@ -2616,6 +2730,11 @@ function renderHome(){
   $('factPages').textContent=totals.pages;
   $('factBlocks').textContent=totals.els;
   $('sideTpl').textContent=TPL.length+' templates';
+  $('factSaved').textContent=storeMode==='indexeddb'?'IndexedDB':'Local';
+  if($('sideStore'))$('sideStore').textContent=storeMode==='indexeddb'?'IndexedDB, this browser':'Local storage, this browser';
+  if(navigator.storage&&navigator.storage.estimate){
+    navigator.storage.estimate().then(e=>{if($('sideSize')&&e&&e.usage)$('sideSize').textContent=fmtBytes(e.usage)}).catch(()=>{});
+  }
   $('homeCount').textContent=filtered.length+' of '+list.length+' websites';
   $('homeTpl').innerHTML=quickTemplates().map(({t,i})=>`<a href="#" data-qtpl="${i}"><span class="htp" data-qthumb="${i}" style="background:${tplTheme(t).bg}"></span><b>${esc(t.name)}</b><span>${esc(t.cat)}, ${tplCounts(t).pages} page${tplCounts(t).pages===1?'':'s'}</span></a>`).join('');
   qa('#homeTpl [data-qthumb]').forEach(box=>{
@@ -2628,7 +2747,7 @@ function renderHome(){
   if(!filtered.length){
     $('projGrid').innerHTML=`<div class="home-empty" style="grid-column:1/-1">
       <h3>${list.length?'No websites match that filter':'No websites yet'}</h3>
-      <p>${list.length?'Try another status or clear the search.':'Start a blank website, or pick a finished template and make it yours. Every project is stored in this browser and exports as a plain folder of HTML files.'}</p>
+      <p>${list.length?'Try another status or clear the search.':'Start a blank website, or pick a finished template and make it yours. Every project is stored in this browser database and exports as a plain folder of HTML files.'}</p>
       <div class="home-actions" style="justify-content:center"><button class="btn primary" id="emptyNew">New website</button><button class="btn" id="emptyTpl">Browse templates</button></div></div>`;
     const a=$('emptyNew'),b=$('emptyTpl');
     if(a)a.addEventListener('click',newBlankProject);
@@ -2659,6 +2778,7 @@ function cardHTML(p){
     <div class="pfoot">
       <button class="btn primary" type="button" data-popen="${id}">Open</button>
       <button class="btn" type="button" data-pexport="${id}">Export</button>
+      <button class="pdel" type="button" data-pdel="${id}" title="Delete ${esc(p.name)}" aria-label="Delete ${esc(p.name)}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
       <button class="pmenu-btn" type="button" data-pmenu="${id}" aria-label="More actions for ${esc(p.name)}">···</button>
       <div class="pmenu" data-pmenubox="${id}">
         <button type="button" data-popen="${id}">Open in the studio</button>
@@ -2787,13 +2907,15 @@ function initHome(){
     const del=ev.target.closest('[data-pdel]');
     if(del){
       const p=projectList().find(x=>x.id===del.dataset.pdel);if(!p)return;
-      askConfirm({title:'Delete '+p.name,msg:'The website and every page in it are removed from this browser. An exported ZIP or project file stays yours. This cannot be undone.',ok:'Delete website',onOk:()=>{
-        const list=projectList().filter(x=>x.id!==p.id);writeProjects(list);
-        if(p.id===activeProjectId){
-          if(list.length)openProjectById(list[0].id);else newBlankProject();
-          if(list.length)showHome();
-        }
-        renderHome();toast('Website deleted');
+      askConfirm({title:'Delete '+p.name,msg:'The website and every page in it are removed from this browser database. An exported ZIP or project file stays yours. This cannot be undone.',ok:'Delete website',onOk:()=>{
+        const list=projectList().filter(x=>x.id!==p.id);
+        const wasActive=p.id===activeProjectId;
+        writeProjects(list);
+        if(wasActive)activeProjectId='';
+        if(wasActive&&list.length){openProjectById(list[0].id)}
+        if(wasActive&&!list.length){state.name='Untitled website';rememberActive()}
+        showHome();renderHome();
+        toast(list.length?'Website deleted, the rest are untouched':'Website deleted, the studio is empty');
       }});
       return;
     }
@@ -2944,23 +3066,29 @@ function initWelcome(){
 
 SD.bind({state,pageHref,curPage});
 let hadDraft=false;
-(function boot(){
+(async function boot(){
+  await initStorage();
   const list=projectList();
   if(!list.length){
-    activeProjectId=makeId();
-    if(!load())state.name='Untitled website';
-    syncRegistry();
+    if(settingsCache.initialized){
+      activeProjectId='';
+      state.name='Untitled website';
+    }else{
+      activeProjectId=makeId();
+      if(!load())state.name='Untitled website';
+      syncRegistry();
+    }
   }else{
-    let id='';try{id=localStorage.getItem(ACTIVE_KEY)||''}catch(e){}
+    let id=settingsCache.active||'';
     if(!list.some(p=>p.id===id))id=list[0].id;
     loadProject(id);
   }
   hadDraft=state.els.length>0;
   rememberActive();
+  initApp();
+  templateFromQuery();
+  if(location.hash==='#guide')$('welcome').classList.add('open');
 })();
-initApp();
-templateFromQuery();
-if(location.hash==='#guide')$('welcome').classList.add('open');
 </script>
 </body>
 </html>
