@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Template store, WebForge Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101318'/%3E%3Cpath d='M8 10l4 13 4-9 4 9 4-13' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="description" content="Seventy two finished websites for WebForge Studio. Every card is the real template rendered live, ready to edit and export.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#101318;--ink2:#3d444f;--mu:#6d7480;--li:#9aa1ad;--line:#e4e7ec;--line2:#d3d8e0;
+  --bg:#f5f6f8;--sf:#fff;--sf2:#f8f9fb;--sf3:#eff1f5;
+  --ac:#2f5bea;--ac2:#2447c8;--acs:#edf1fe;--ab:#cfdbfb;
+  --ok:#0b7a4b;--oks:#eaf7f0;
+  --ui:'Inter',system-ui,-apple-system,sans-serif;--dp:'Bricolage Grotesque',Georgia,serif;--mo:'JetBrains Mono',monospace;
+  --r:8px;--sh1:0 1px 2px rgba(16,24,40,.05);--sh2:0 8px 24px rgba(16,24,40,.10);--sh3:0 30px 70px rgba(16,24,40,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100%}
+body{font-family:var(--ui);background:var(--bg);color:var(--ink);font-size:13px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+img{display:block;max-width:100%}
+.svg{display:block}
+.wrap{max-width:1400px;margin:0 auto;padding:0 24px}
+.kbd{font-family:var(--mo);font-size:9px;color:var(--mu);background:var(--sf3);border:1px solid var(--line);border-radius:4px;padding:2px 5px}
+.btn{height:34px;padding:0 13px;border:1px solid var(--line);border-radius:7px;background:var(--sf);font-size:12px;font-weight:600;color:var(--ink);display:inline-flex;align-items:center;gap:7px;transition:.15s;white-space:nowrap;text-decoration:none}
+.btn:hover{border-color:var(--line2);background:var(--sf2)}
+.btn.primary{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.primary:hover{background:var(--ac2);border-color:var(--ac2)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink2)}
+.btn.ghost:hover{background:var(--sf3);color:var(--ink)}
+.btn.sm{height:28px;padding:0 10px;font-size:11px}
+.btn[disabled]{opacity:.5;cursor:progress}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{height:62px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none}
+.brandmark{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center;color:#fff;flex-shrink:0}
+.brandname{font-family:var(--dp);font-size:16px;font-weight:800;letter-spacing:-.02em}
+.brandtag{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);background:var(--acs);padding:3px 6px;border-radius:4px}
+.topnav{display:flex;gap:2px;margin-left:8px}
+.topnav a{height:30px;padding:0 10px;border-radius:6px;font-size:12px;font-weight:600;color:var(--mu);display:inline-flex;align-items:center;text-decoration:none}
+.topnav a:hover{background:var(--sf2);color:var(--ink)}
+.topnav a.on{background:var(--sf3);color:var(--ink)}
+.spacer{flex:1}
+.searchbox{position:relative;width:300px}
+.searchbox input{width:100%;height:34px;border:1px solid var(--line);border-radius:7px;background:var(--sf2);padding:0 34px 0 32px;font-size:12px;transition:.15s}
+.searchbox input:focus{outline:0;border-color:var(--ac);background:#fff;box-shadow:0 0 0 3px var(--acs)}
+.searchbox svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--li)}
+.searchbox .kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(1100px 420px at 12% -10%,#3863ef,#141922 68%);color:#fff;border-radius:16px;margin:22px 0 16px;padding:34px 34px 30px}
+.hero::after{content:"";position:absolute;right:-120px;top:-160px;width:440px;height:440px;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
+.hero::before{content:"";position:absolute;right:40px;bottom:-180px;width:340px;height:340px;border-radius:50%;border:1px solid rgba(255,255,255,.08)}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#a9c0ff}
+.hero h1{font-family:var(--dp);font-size:38px;font-weight:800;letter-spacing:-.035em;line-height:1.06;margin:10px 0 9px;max-width:880px}
+.hero p{font-size:13px;line-height:1.7;color:#c3ccdd;max-width:640px}
+.facts{display:flex;gap:30px;margin-top:22px;flex-wrap:wrap}
+.facts div{display:flex;flex-direction:column;gap:2px}
+.facts b{font-family:var(--dp);font-size:24px;font-weight:800;letter-spacing:-.02em}
+.facts span{font-size:9px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#98a3b6}
+.hero-note{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:10.5px;color:#9fabc0;flex-wrap:wrap}
+.hero-note i{width:5px;height:5px;border-radius:50%;background:#5ee0a0;display:inline-block}
+
+/* tools */
+.tools{display:flex;align-items:center;gap:10px;padding:8px 0 6px;flex-wrap:wrap;position:sticky;top:62px;z-index:20;background:linear-gradient(180deg,var(--bg) 72%,rgba(245,246,248,.65))}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{height:28px;padding:0 11px;border-radius:99px;border:1px solid var(--line);background:var(--sf);font-size:11px;font-weight:600;color:var(--mu);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:.15s}
+.chip:hover{border-color:var(--line2);color:var(--ink)}
+.chip b{font-family:var(--mo);font-size:9px;color:var(--li);font-weight:500}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.on b{color:#a9b4c6}
+.sortsel{height:32px;border:1px solid var(--line);border-radius:7px;background:var(--sf);font-size:11px;font-weight:600;padding:0 8px;color:var(--ink2)}
+.count{font-family:var(--mo);font-size:10px;color:var(--li);white-space:nowrap}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;padding:6px 0 30px}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--sf);overflow:hidden;display:flex;flex-direction:column;transition:.18s;text-align:left;position:relative}
+.card:hover{border-color:var(--ab);box-shadow:var(--sh2);transform:translateY(-2px)}
+.shot{height:208px;position:relative;overflow:hidden;background:var(--sf3);border-bottom:1px solid var(--line);cursor:pointer}
+.shot iframe{position:absolute;z-index:1;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
+.shot .loading{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mo);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#aab1bd}
+.shot .ftag{position:absolute;z-index:2;top:9px;left:9px;background:rgba(16,19,24,.84);color:#fff;font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;border-radius:4px;backdrop-filter:blur(4px)}
+.shot .fpages{position:absolute;z-index:2;top:9px;right:9px;background:rgba(255,255,255,.94);color:var(--ink2);font-size:8.5px;font-weight:700;padding:3px 6px;border-radius:4px}
+.shot .fnew{position:absolute;z-index:2;bottom:9px;left:9px;background:var(--ac);color:#fff;font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;border-radius:4px}
+.card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card-body h3{font-size:13.5px;font-weight:700;line-height:1.3}
+.card-body p{font-size:10.5px;color:var(--mu);line-height:1.55;flex:1}
+.meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:4px}
+.meta span{font-family:var(--mo);font-size:8.5px;color:var(--li)}
+.card-foot{display:flex;gap:6px;padding:0 14px 14px}
+.card-foot .btn{flex:1;justify-content:center}
+.empty{border:1px dashed var(--line2);border-radius:12px;padding:44px 20px;text-align:center;background:var(--sf);grid-column:1/-1}
+.empty h3{font-family:var(--dp);font-size:16px;font-weight:800;margin-bottom:4px}
+.empty p{font-size:11.5px;color:var(--mu);line-height:1.6}
+
+/* how it works */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:8px 0 26px}
+.step{border:1px solid var(--line);border-radius:11px;background:var(--sf);padding:16px 18px}
+.step b{font-family:var(--mo);font-size:9px;color:var(--ac);letter-spacing:.1em}
+.step h4{font-size:13px;font-weight:700;margin:6px 0 4px}
+.step p{font-size:11px;color:var(--mu);line-height:1.65}
+
+/* detail */
+.detail{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;flex-direction:column}
+.detail.open{display:flex}
+.dtop{height:60px;background:var(--sf);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 18px;flex-shrink:0}
+.dtop .dt-name{font-family:var(--dp);font-size:16px;font-weight:800;letter-spacing:-.02em}
+.dtop .dt-cat{font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);background:var(--acs);border:1px solid var(--ab);padding:2px 6px;border-radius:4px}
+.dbody{flex:1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,.7fr);min-height:0}
+.dleft{display:flex;flex-direction:column;min-width:0;background:#e9ecf2;border-right:1px solid var(--line)}
+.dbar{height:44px;background:var(--sf);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 12px;flex-shrink:0;flex-wrap:wrap}
+.seg{display:flex;background:var(--sf2);border:1px solid var(--line);border-radius:7px;padding:2px}
+.seg button{height:24px;padding:0 9px;border-radius:5px;font-size:10.5px;font-weight:600;color:var(--mu)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:var(--sh1)}
+.dpages{display:flex;gap:5px;overflow-x:auto;max-width:100%}
+.dpages button{height:26px;padding:0 9px;border-radius:6px;border:1px solid var(--line);background:var(--sf);font-size:10.5px;font-weight:600;color:var(--mu);white-space:nowrap}
+.dpages button.on{background:var(--acs);border-color:var(--ab);color:var(--ac)}
+.dstage{flex:1;overflow:auto;padding:16px;display:flex;justify-content:center;align-items:flex-start}
+.dframe{border-radius:10px;overflow:hidden;background:#fff;box-shadow:var(--sh3);transform-origin:top left;position:relative;flex-shrink:0}
+.dframe iframe{border:0;display:block;background:#fff;transform-origin:top left}
+.dside{background:var(--sf);overflow:auto;padding:22px}
+.dside h2{font-family:var(--dp);font-size:23px;font-weight:800;letter-spacing:-.025em;line-height:1.15;margin:4px 0 6px}
+.dside .lead{font-size:12px;color:var(--mu);line-height:1.7}
+.dside h4{font-size:9px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--li);margin:18px 0 7px}
+.statrow{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px}
+.statrow div{display:flex;flex-direction:column;gap:1px}
+.statrow b{font-family:var(--dp);font-size:21px;font-weight:800}
+.statrow span{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--li);font-weight:700}
+.pal{display:flex;gap:6px}
+.pal i{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.list{display:flex;flex-direction:column;gap:6px}
+.list span{font-size:11px;color:var(--ink2);display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.list span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--ac);margin-top:6px;flex-shrink:0}
+.plist{display:flex;flex-direction:column;gap:4px}
+.plist div{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:7px 9px;background:var(--sf2)}
+.plist b{font-family:var(--mo);font-size:8px;color:var(--mu);background:#fff;border:1px solid var(--line);padding:2px 3px;border-radius:3px}
+.plist span:last-child{margin-left:auto;color:var(--li);font-family:var(--mo);font-size:8px}
+.tagrow{display:flex;gap:5px;flex-wrap:wrap}
+.tagrow span{font-size:10px;padding:4px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mu);background:var(--sf2)}
+.dactions{display:flex;flex-direction:column;gap:7px;margin-top:18px}
+.dactions .btn{justify-content:center;height:38px;font-size:12.5px}
+.dnote{font-size:10px;color:var(--li);line-height:1.6;margin-top:10px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--li);font-size:10.5px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:var(--mu);text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media (max-width:1080px){.hero h1{font-size:31px}.dbody{grid-template-columns:1fr;grid-template-rows:minmax(320px,1fr) auto}.dside{border-top:1px solid var(--line);max-height:46vh}}
+@media (max-width:820px){.searchbox{width:190px}.how{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.top .wrap{height:auto;min-height:58px;padding:9px 14px;flex-wrap:wrap}.searchbox{width:100%;order:5}.tools{top:0;position:relative}}
+@media (max-width:620px){.hero{padding:24px 20px;border-radius:12px}.hero h1{font-size:26px}.dtop{height:auto;min-height:56px;padding:8px 12px;flex-wrap:wrap}.dstage{padding:8px}.wrap{padding:0 14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brandmark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="12" r="2"/></svg></span>
+      <span class="brandname">WebForge</span>
+      <span class="brandtag">Store</span>
+    </a>
+    <nav class="topnav">
+      <a href="index.html">All websites</a>
+      <a class="on" href="store.html">Templates</a>
+      <a href="index.html?view=studio" id="studioLink">Studio</a>
+      <a href="index.html#guide" id="guideLink">Guide</a>
+    </nav>
+    <span class="spacer"></span>
+    <div class="searchbox">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" placeholder="Search by name, use, style or block" aria-label="Search templates" autocomplete="off">
+      <span class="kbd">/</span>
+    </div>
+    <button class="btn primary" id="newSite">New blank website</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Template store</div>
+    <h1>Seventy two finished websites, ready to become yours.</h1>
+    <p>Every card below is the real template rendered live from the same blocks you edit in the studio. Nothing here is a screenshot. Pick a design, change the words, colours and images, then export a plain folder of HTML files.</p>
+    <div class="facts">
+      <div><b id="fTpl">0</b><span>Templates</span></div>
+      <div><b id="fCat">0</b><span>Categories</span></div>
+      <div><b id="fPage">0</b><span>Finished pages</span></div>
+      <div><b id="fBlock">0</b><span>Blocks in use</span></div>
+      <div><b>100%</b><span>Editable</span></div>
+    </div>
+    <div class="hero-note"><i></i><span>No account, no watermark, no license key. A template becomes a new website in your studio, and your other projects are left alone.</span></div>
+  </section>
+
+  <div class="tools">
+    <span class="count" id="count"></span>
+    <span class="spacer"></span>
+    <label class="count" for="sort">Sort</label>
+    <select class="sortsel" id="sort">
+      <option value="curated">Curated</option>
+      <option value="name">Name, A to Z</option>
+      <option value="pages">Most pages</option>
+      <option value="blocks">Richest layout</option>
+      <option value="new">Newest first</option>
+    </select>
+  </div>
+  <div class="chips" id="cats"></div>
+  <div class="grid" id="grid"></div>
+
+  <section class="how">
+    <div class="step"><b>01</b><h4>Pick a finished site</h4><p>Each template is a complete set of pages with real copy, real hierarchy and a colour and type system already applied.</p></div>
+    <div class="step"><b>02</b><h4>Make it yours in the studio</h4><p>Edit every block, set separate tablet and mobile versions, then check the site before it leaves your browser.</p></div>
+    <div class="step"><b>03</b><h4>Export and own it</h4><p>A ZIP with HTML pages, a sitemap, a robots file and your editable project file. No backend and no hosting lock in.</p></div>
+  </section>
+
+  <footer>
+    <span>WebForge Studio template store. Previews are rendered live at 1280 pixels and scaled to fit each card.</span>
+    <span><a href="index.html">Your websites</a> &nbsp; <a href="index.html?view=studio">Open the studio</a></span>
+  </footer>
+</main>
+
+<div class="detail" id="detail">
+  <div class="dtop">
+    <button class="btn sm" id="back">Back to store</button>
+    <span class="dt-name" id="dname"></span>
+    <span class="dt-cat" id="dcat"></span>
+    <span class="spacer"></span>
+    <span class="count" id="dmeta"></span>
+    <button class="btn primary" id="duse">Use this template</button>
+  </div>
+  <div class="dbody">
+    <div class="dleft">
+      <div class="dbar">
+        <div class="seg" id="ddevices">
+          <button class="on" data-dv="1280">Desktop</button>
+          <button data-dv="834">Tablet</button>
+          <button data-dv="390">Phone</button>
+        </div>
+        <div class="dpages" id="dpages"></div>
+        <span class="spacer"></span>
+        <button class="btn sm" id="dopen">Open full size</button>
+      </div>
+      <div class="dstage" id="dstage"><div class="dframe" id="dframe"></div></div>
+    </div>
+    <aside class="dside" id="dside"></aside>
+  </div>
+</div>
+
+<script src="studio-data.js"></script>
+<script>
+'use strict';
+var SD=window.StudioData, TPL=SD.TPL;
+var $=function(id){return document.getElementById(id)};
+var qa=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var esc=SD.esc, tplTheme=SD.tplTheme, tplPages=SD.tplPages, tplCounts=SD.tplCounts;
+
+var cat='All', sort='curated', current=-1, detailDev=1280, detailPage=0;
+var docCache={};
+var CARD_W=1280;
+
+function docFor(i,page){
+  var key=i+':'+page;
+  if(!docCache[key]) docCache[key]=SD.previewDoc(TPL[i],page);
+  return docCache[key];
+}
+function filtered(){
+  var q=($('q').value||'').toLowerCase().trim();
+  var list=TPL.map(function(t,i){return {t:t,i:i}}).filter(function(o){
+    var t=o.t;
+    if(cat!=='All'&&t.cat!==cat)return false;
+    if(!q)return true;
+    var hay=[t.name,t.desc,t.cat,(t.tags||[]).join(' '),t.blurb||'',(t.includes||[]).join(' ')].join(' ').toLowerCase();
+    return hay.indexOf(q)>=0;
+  });
+  if(sort==='name')list.sort(function(a,b){return a.t.name.localeCompare(b.t.name)});
+  if(sort==='pages')list.sort(function(a,b){return tplCounts(b.t).pages-tplCounts(a.t).pages||a.t.name.localeCompare(b.t.name)});
+  if(sort==='blocks')list.sort(function(a,b){return tplCounts(b.t).els-tplCounts(a.t).els});
+  if(sort==='new')list.sort(function(a,b){return (b.t['new']?1:0)-(a.t['new']?1:0)});
+  return list;
+}
+
+function renderFacts(){
+  var pages=0,blocks=0,cats={};
+  TPL.forEach(function(t){var c=tplCounts(t);pages+=c.pages;blocks+=c.els;cats[t.cat]=1});
+  $('fTpl').textContent=TPL.length;
+  $('fCat').textContent=Object.keys(cats).length;
+  $('fPage').textContent=pages;
+  $('fBlock').textContent=blocks;
+}
+function renderCats(){
+  var counts={};
+  TPL.forEach(function(t){counts[t.cat]=(counts[t.cat]||0)+1});
+  var names=['All'].concat(Object.keys(counts));
+  $('cats').innerHTML=names.map(function(c){
+    var n=c==='All'?TPL.length:counts[c];
+    return '<button class="chip '+(c===cat?'on':'')+'" data-cat="'+esc(c)+'" type="button">'+esc(c)+'<b>'+n+'</b></button>';
+  }).join('');
+}
+function renderGrid(){
+  var list=filtered();
+  $('count').textContent=list.length+' of '+TPL.length+' templates';
+  if(!list.length){
+    $('grid').innerHTML='<div class="empty"><h3>Nothing matches that search</h3><p>Try a shorter word, another category, or clear the search field.</p></div>';
+    return;
+  }
+  $('grid').innerHTML=list.map(function(o){
+    var t=o.t,c=tplCounts(t),th=tplTheme(t);
+    return '<article class="card" data-i="'+o.i+'">'+
+      '<div class="shot" data-shot="'+o.i+'" style="background:'+th.bg+'">'+
+        '<span class="loading">Live preview</span>'+
+        '<span class="ftag">'+esc(t.cat)+'</span>'+
+        '<span class="fpages">'+c.pages+(c.pages===1?' page':' pages')+'</span>'+
+        (t['new']?'<span class="fnew">New</span>':'')+
+      '</div>'+
+      '<div class="card-body"><h3>'+esc(t.name)+'</h3><p>'+esc(t.desc)+'</p>'+
+        '<div class="meta"><span>'+c.els+' blocks</span><span>'+esc((t.tags||[])[0]||t.cat)+'</span><span>'+(th.radius<4?'Crisp corners':'Soft corners')+'</span></div>'+
+      '</div>'+
+      '<div class="card-foot"><button class="btn sm" type="button" data-preview="'+o.i+'">Preview</button><button class="btn sm primary" type="button" data-use="'+o.i+'">Use</button></div>'+
+    '</article>';
+  }).join('');
+  hydrate();
+}
+var obs=null;
+function hydrate(){
+  var shots=qa('[data-shot]');
+  if(!shots.length)return;
+  if(obs)obs.disconnect();
+  var fill=function(box){
+    if(!box||box.dataset.done)return;
+    box.dataset.done='1';
+    var i=+box.dataset.shot,t=TPL[i];if(!t)return;
+    var w=box.clientWidth||300;
+    var f=document.createElement('iframe');
+    f.title=t.name+' live preview';
+    f.setAttribute('loading','lazy');
+    f.srcdoc=docFor(i,0);
+    f.style.width=CARD_W+'px';
+    f.style.height=Math.round(208*(CARD_W/w))+'px';
+    f.style.transform='scale('+(w/CARD_W)+')';
+    box.appendChild(f);
+    var load=box.querySelector('.loading');if(load)load.remove();
+  };
+  if(!('IntersectionObserver' in window)){shots.slice(0,12).forEach(fill);return}
+  obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){fill(en.target);obs.unobserve(en.target)}});
+  },{rootMargin:'400px'});
+  shots.forEach(function(b){obs.observe(b)});
+}
+
+function openDetail(i){
+  var t=TPL[i];if(!t)return;
+  current=i;detailPage=0;detailDev=1280;
+  $('detail').classList.add('open');
+  $('dname').textContent=t.name;
+  $('dcat').textContent=t.cat;
+  var c=tplCounts(t);
+  $('dmeta').textContent=c.pages+(c.pages===1?' page, ':' pages, ')+c.els+' blocks';
+  qa('#ddevices button').forEach(function(b){b.classList.toggle('on',+b.dataset.dv===1280)});
+  renderDetailPages();
+  renderDetailSide();
+  renderDetailFrame();
+  document.body.style.overflow='hidden';
+}
+function renderDetailPages(){
+  var t=TPL[current];
+  var pages=tplPages(t);
+  $('dpages').innerHTML=pages.map(function(p,ix){
+    return '<button type="button" data-page="'+ix+'" class="'+(ix===detailPage?'on':'')+'">'+(ix+1)+'. '+esc(p.name||('Page '+(ix+1)))+'</button>';
+  }).join('');
+}
+function renderDetailSide(){
+  var t=TPL[current],th=tplTheme(t),c=tplCounts(t),pages=tplPages(t);
+  var palette=[th.accent,th.ink,th.mu,th.line,th.tint,th.bg];
+  var includes=t.includes&&t.includes.length?t.includes:derivedIncludes(t,pages);
+  $('dside').innerHTML='<div class="dt-cat">'+esc(t.cat)+'</div>'+
+    '<h2>'+esc(t.name)+'</h2>'+
+    '<p class="lead">'+esc(t.blurb||t.desc)+'</p>'+
+    '<div class="tagrow" style="margin-top:10px">'+(t.tags||[]).map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>'+
+    '<div class="statrow"><div><b>'+c.pages+'</b><span>'+(c.pages===1?'Page':'Pages')+'</span></div><div><b>'+c.els+'</b><span>Blocks</span></div><div><b>'+(th.radius<4?'Crisp':'Soft')+'</b><span>Corners</span></div></div>'+
+    '<h4>Pages in this site</h4><div class="plist">'+pages.map(function(p,ix){
+      return '<div><b>'+String(ix+1).padStart(2,'0')+'</b><span>'+esc(p.name||('Page '+(ix+1)))+'</span><span>'+((p.els||[]).length)+' blocks</span></div>';
+    }).join('')+'</div>'+
+    '<h4>What is included</h4><div class="list">'+includes.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>'+
+    '<h4>Palette</h4><div class="pal">'+palette.map(function(x){return '<i style="background:'+x+'"></i>'}).join('')+'</div>'+
+    '<h4>Typography</h4><p class="lead">'+esc(th.head.split(',')[0].replace(/'/g,''))+' for headings. '+esc(th.body.split(',')[0].replace(/'/g,''))+' for text.</p>'+
+    '<div class="dactions"><button class="btn primary" type="button" data-use="'+current+'">Use this template</button><button class="btn" type="button" id="dback2">Keep browsing</button></div>'+
+    '<p class="dnote">Using a template creates a new website in your studio. Your current project is not touched.</p>';
+}
+function derivedIncludes(t,pages){
+  var cats=[];
+  (pages[0].els||[]).forEach(function(pair){var c=SD.REG[pair[0]]&&SD.REG[pair[0]].cat;if(c&&cats.indexOf(c)<0)cats.push(c)});
+  var out=[pages.length+(pages.length===1?' complete page':' complete pages')];
+  cats.slice(0,4).forEach(function(c){out.push(c+' blocks, ready to edit')});
+  out.push('Theme palette and font pairing');
+  out.push('Tablet and mobile versions');
+  out.push('ZIP with sitemap and project file');
+  return out;
+}
+function renderDetailFrame(){
+  var t=TPL[current];if(!t)return;
+  var frame=$('dframe'),stage=$('dstage');
+  var w=detailDev;
+  var avail=Math.max(280,stage.clientWidth-32);
+  var scale=Math.min(1,avail/w);
+  var h=Math.max(420,Math.round((stage.clientHeight-32)/scale));
+  frame.style.width=Math.round(w*scale)+'px';
+  frame.style.height=Math.round(h*scale)+'px';
+  frame.innerHTML='';
+  var f=document.createElement('iframe');
+  f.title=t.name+' preview';
+  f.style.width=w+'px';
+  f.style.height=h+'px';
+  f.style.transform='scale('+scale+')';
+  f.srcdoc=docFor(current,detailPage);
+  frame.appendChild(f);
+}
+function applyTemplate(i){
+  var t=TPL[i];if(!t)return;
+  var btns=qa('[data-use]');
+  btns.forEach(function(b){b.setAttribute('disabled','disabled')});
+  var go=function(){location.href='index.html?tpl='+i};
+  setTimeout(go,120);
+}
+function openFullSize(){
+  var t=TPL[current];if(!t)return;
+  try{
+    var blob=new Blob([docFor(current,detailPage)],{type:'text/html'});
+    var url=URL.createObjectURL(blob);
+    window.open(url,'_blank','noopener');
+    setTimeout(function(){URL.revokeObjectURL(url)},60000);
+  }catch(e){}
+}
+function closeDetail(){
+  $('detail').classList.remove('open');
+  document.body.style.overflow='';
+  current=-1;
+}
+
+$('grid').addEventListener('click',function(ev){
+  var use=ev.target.closest('[data-use]');
+  if(use){ev.stopPropagation();applyTemplate(+use.dataset.use);return}
+  var prev=ev.target.closest('[data-preview]');
+  if(prev){openDetail(+prev.dataset.preview);return}
+  var card=ev.target.closest('[data-i]');
+  if(card)openDetail(+card.dataset.i);
+});
+$('cats').addEventListener('click',function(ev){
+  var b=ev.target.closest('[data-cat]');if(!b)return;
+  cat=b.dataset.cat;renderCats();renderGrid();
+});
+$('q').addEventListener('input',renderGrid);
+$('sort').addEventListener('change',function(e){sort=e.target.value;renderGrid()});
+$('back').addEventListener('click',closeDetail);
+$('duse').addEventListener('click',function(){applyTemplate(current)});
+$('dopen').addEventListener('click',openFullSize);
+$('ddevices').addEventListener('click',function(ev){
+  var b=ev.target.closest('[data-dv]');if(!b)return;
+  detailDev=+b.dataset.dv;
+  qa('#ddevices button').forEach(function(x){x.classList.toggle('on',x===b)});
+  renderDetailFrame();
+});
+$('dpages').addEventListener('click',function(ev){
+  var b=ev.target.closest('[data-page]');if(!b)return;
+  detailPage=+b.dataset.page;
+  renderDetailPages();renderDetailFrame();
+});
+$('dside').addEventListener('click',function(ev){
+  var use=ev.target.closest('[data-use]');
+  if(use){applyTemplate(+use.dataset.use);return}
+  if(ev.target.closest('#dback2'))closeDetail();
+});
+$('newSite').addEventListener('click',function(){location.href='index.html?new=1'});
+window.addEventListener('resize',function(){if(current>=0)renderDetailFrame()});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){if(current>=0)closeDetail();return}
+  if(e.key==='/'&&document.activeElement!==$('q')){e.preventDefault();$('q').focus();return}
+  if(e.key==='ArrowRight'&&current>=0){detailPage=Math.min(detailPage,(tplPages(TPL[current]).length)-1);renderDetailPages();renderDetailFrame()}
+  if(e.key==='ArrowLeft'&&current>=0){detailPage=Math.max(0,detailPage-1);renderDetailPages();renderDetailFrame()}
+});
+// return link: keep the studio origin when the store was opened from there
+(function(){
+  try{
+    var from=new URLSearchParams(location.search).get('from');
+    if(from&&/^index\.html/.test(from))$('studioLink').href=from;
+  }catch(e){}
+})();
+renderFacts();renderCats();renderGrid();
+</script>
+</body>
+</html>

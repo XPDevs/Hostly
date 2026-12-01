@@ -1,0 +1,34 @@
+WebForge Studio
+================
+
+A manual visual website builder that runs entirely in the browser.
+No account. No backend. No hosting. Export a ZIP or a single HTML file.
+
+Files in this package
+  index.html       the studio, including the website dashboard, editor,
+                   tablet and mobile versions, site check, history and export
+  store.html       the standalone template store, 72 complete websites
+  studio-data.js   the shared block registry, template library, theme tokens
+                   and the renderer used by the editor, the store and exports
+
+Open index.html in a browser to begin. It works from a folder, from a static
+host, or from a USB stick. The store needs studio-data.js next to it, so keep
+the three files together.
+
+Where projects are saved
+  Projects, style presets and the last opened website live in IndexedDB, the
+  browser database, so long sites are not limited by the small local storage
+  quota. The studio falls back to local storage automatically when a browser
+  blocks the database, and the dashboard tells you which one is in use.
+  Deleting a website from its card removes it from the database right away.
+
+What the export contains
+  One HTML file per page with its own styles inline
+  Tablet rules below 1024 pixels and mobile rules below 640 pixels
+  robots.txt, sitemap.xml, a README with the site settings
+  Your editable project file, so the work can be reopened later
+
+Privacy
+  Nothing is uploaded, there is no analytics script and there are no third
+  party requests beyond the public Google Fonts stylesheet and any image URLs
+  you add yourself.
