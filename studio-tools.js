@@ -39,6 +39,7 @@
 
   /* ---------- the hub ---------- */
   var TOOLS = [
+    ['packs', 'Content packs', 'Ready written sections that drop into the current page.'],
     ['content', 'Content collections', 'Write structured content once and place it on any page.'],
     ['code', 'Code editor', 'Site CSS, head tags, page CSS and a body script.'],
     ['import', 'Import a site', 'Bring an existing HTML file in as editable pages.'],
@@ -53,7 +54,7 @@
   var OPENERS = {};
 
   function openHub() {
-    var o = sheet('wfTools', 'Studio tools', 'Ten local tools for content, code, motion, media and publishing. Nothing is uploaded.', true);
+    var o = sheet('wfTools', 'Studio tools', 'Eleven local tools for content, code, motion, media and publishing. Nothing is uploaded.', true);
     bodyOf(o).innerHTML = '<div class="tool-grid">' + TOOLS.map(function (t) {
       return '<button type="button" class="tool-card" data-tool="' + t[0] + '"><b>' + esc(t[1]) + '</b><span>' + esc(t[2]) + '</span></button>';
     }).join('') + '</div>' +
@@ -63,6 +64,90 @@
       if (b && OPENERS[b.dataset.tool]) OPENERS[b.dataset.tool]();
     });
   }
+
+  /* ---------- content packs ---------- */
+  var PACKS = [
+    { id: 'home', name: 'Homepage starter', desc: 'A clear hero, three features, proof and one closing action.', els: [
+      ['navbarLight', { text: 'Your site|Work|About|Contact' }],
+      ['heroSplit', { text: 'Say the clearest thing first\nThen let the page earn the next scroll with proof, detail and one obvious next step.', src: 'https://picsum.photos/seed/packHero/1200/900' }],
+      ['logoCloud', {}], ['featureGrid3', {}], ['testimonialGrid', {}], ['ctaSection', {}], ['footer', {}]
+    ] },
+    { id: 'launch', name: 'Product launch', desc: 'Announcement, split hero, features, plans and answers.', els: [
+      ['announcement', { text: 'Now in public beta. No account needed to try it.' }],
+      ['heroSplit', { text: 'A launch page that gets to the point\nWhat it is, who it is for and what happens when you click the button.', src: 'https://picsum.photos/seed/packLaunch/1200/900' }],
+      ['featureTabs', {}], ['statsRow', {}], ['pricing3', {}], ['faqBlock', {}], ['footerMinimal', {}]
+    ] },
+    { id: 'about', name: 'About page', desc: 'A short story, a point of view, the team and a quote.', els: [
+      ['heroMinimal', { text: 'We make one thing, properly.\nA small studio with a narrow brief and a long attention span.' }],
+      ['textColumns', {}], ['statsRow', {}], ['teamGrid', {}], ['quoteSection', {}], ['contactCard', {}], ['footerMinimal', {}]
+    ] },
+    { id: 'pricing', name: 'Pricing page', desc: 'Three plans, a comparison table and answers.', els: [
+      ['heroCenter', { text: 'Simple pricing, no surprises\nStart free and move up only when the work asks for it.', bg: '#f8f9fb' }],
+      ['pricing3', {}], ['tableCompare', {}], ['faqBlock', {}], ['footerMinimal', {}]
+    ] },
+    { id: 'faq', name: 'FAQ page', desc: 'A short introduction, grouped answers and a contact route.', els: [
+      ['heroMinimal', { text: 'Questions, answered plainly.\nIf the answer is not here, write to us and we will add it.' }],
+      ['accordionGroup', {}], ['faqTwoCol', {}], ['alert', { text: 'Answers are written by the people who build the thing, not by a marketing team.' }], ['contactCard', {}], ['footerMinimal', {}]
+    ] },
+    { id: 'contact', name: 'Contact page', desc: 'A split contact form, a map and the details.', els: [
+      ['heroMinimal', { text: 'Tell us what you are making.\nOne working day is the usual reply time.' }],
+      ['contactSplit', {}], ['map', {}], ['footerMinimal', {}]
+    ] },
+    { id: 'blog', name: 'Blog index', desc: 'A lead story, a grid and a newsletter block.', els: [
+      ['pagenav', { text: 'The Journal' }], ['blogHero', {}], ['blogGrid', {}], ['newsletterSignup', {}], ['footerMinimal', {}]
+    ] },
+    { id: 'event', name: 'Event page', desc: 'A dark hero, a schedule, tickets and directions.', els: [
+      ['heroDark', { text: 'One day, one room, four good talks\nA small conference for people who make things on the web.' }],
+      ['tableSchedule', {}], ['eventCard', {}], ['pricing3', {}], ['map', {}], ['faqBlock', {}], ['footerBig', {}]
+    ] },
+    { id: 'menu', name: 'Restaurant menu', desc: 'A warm hero, the menu, opening hours and photographs.', els: [
+      ['heroImage', { text: 'Cooked plainly, served slowly\nA short menu that changes with the season and the market.', src: 'https://picsum.photos/seed/packMenu/1600/900' }],
+      ['menuList', {}], ['openingHours', {}], ['gallery3', {}], ['footerMinimal', {}]
+    ] },
+    { id: 'portfolio', name: 'Portfolio grid', desc: 'A split introduction, a masonry gallery and two paired images.', els: [
+      ['heroSplit', { text: 'Selected work, 2022 to 2026\nBrand, product and the odd piece of furniture.', src: 'https://picsum.photos/seed/packWork/1200/900' }],
+      ['galleryMasonry', {}], ['imagePair', {}], ['contactCard', {}], ['footerMinimal', {}]
+    ] },
+    { id: 'case', name: 'Case study', desc: 'A header, the numbers, the work and a result.', els: [
+      ['articleHeader', { text: 'How Northwind cut checkout time by a third\nA three month project, one shared component and a lot of careful deleting.' }],
+      ['trendList', {}], ['caseStudyGrid', {}], ['imagePair', {}], ['quoteSection', {}], ['footerMinimal', {}]
+    ] },
+    { id: 'help', name: 'Help centre', desc: 'A search style header, contents, answers and specs.', els: [
+      ['heroMinimal', { text: 'How can we help?\nSearch the guides, or read the four questions everyone asks first.' }],
+      ['toc', {}], ['accordionGroup', {}], ['tableSpecs', {}], ['contactCard', {}], ['footerMinimal', {}]
+    ] },
+    { id: 'team', name: 'Team page', desc: 'An introduction, a roster and open roles.', els: [
+      ['heroMinimal', { text: 'Nine people, two time zones.\nEveryone here does the work, including the people who run the place.' }],
+      ['teamGrid', {}], ['quoteSection', {}], ['jobCard', {}], ['footerMinimal', {}]
+    ] },
+    { id: 'newsletter', name: 'Newsletter landing', desc: 'A short promise, a form and the last three issues.', els: [
+      ['heroCenter', { text: 'One good letter each month\nNo growth hacks, no round ups and no second email.', bg: '#ffffff' }],
+      ['newsletterBox', {}], ['blogList', {}], ['testimonialGrid', {}], ['footerMinimal', {}]
+    ] }
+  ];
+  function openPacks() {
+    var o = sheet('wfPacks', 'Content packs', 'Ready written sections for a homepage, a launch, a menu and more. Choose one and its blocks land at the end of the current page.', true);
+    bodyOf(o).innerHTML = '<div class="tool-grid two">' + PACKS.map(function (p) {
+      return '<button type="button" class="tool-card" data-pack="' + p.id + '"><b>' + esc(p.name) + '</b><span>' + esc(p.desc) + '</span><span class="tiny" style="margin-top:4px;color:var(--li)">' + p.els.length + ' blocks</span></button>';
+    }).join('') + '</div>' +
+      '<div class="tool-note">A pack is made of ordinary blocks. Edit, restyle or delete any of them and nothing else changes. Nothing is fetched and nothing is uploaded.</div>';
+    bodyOf(o).addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-pack]');
+      if (!b) return;
+      var pack = PACKS.filter(function (p) { return p.id === b.dataset.pack; })[0];
+      if (!pack) return;
+      var els = pack.els.map(function (pair) { return newEl(pair[0], pair[1]); });
+      state.els = state.els.concat(els);
+      flowStack(true);
+      render();
+      renderLayers();
+      commit();
+      save();
+      notify(pack.name + ' added to ' + curPage().name);
+      o.classList.remove('open');
+    });
+  }
+  OPENERS.packs = openPacks;
 
   /* ---------- collections ---------- */
   function ensureCollections() {
@@ -1072,6 +1157,7 @@
     if (typeof ACTIONS !== 'undefined' && Array.isArray(ACTIONS)) {
       ACTIONS.push(
         { g: 'Tools', l: 'Open the studio tools', k: '', r: openHub },
+        { g: 'Tools', l: 'Content packs', k: '', r: openPacks },
         { g: 'Tools', l: 'Content collections', k: '', r: openContent },
         { g: 'Tools', l: 'Code editor', k: '', r: openCode },
         { g: 'Tools', l: 'Import an existing site', k: '', r: openImport },
