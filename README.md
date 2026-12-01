@@ -7,9 +7,11 @@ No account. No backend. No hosting. Export a ZIP or a single HTML file.
 Files in this package
   index.html       the studio, including the website dashboard, editor,
                    tablet and mobile versions, site check, history and export
-  store.html       the standalone template store, 72 complete websites
+  store.html       the standalone template store, 96 complete websites
   studio-data.js   the shared block registry, template library, theme tokens
                    and the renderer used by the editor, the store and exports
+  studio-content.js the extra blocks, templates and colour themes, loaded
+                   after studio-data.js by both the studio and the store
   studio-more.js   folders, tags and bulk actions, named versions, the export
                    size report, the weight panel and the publish checklist
   studio-tools.js  collections, the code editor, site import, motion, the SVG
@@ -17,8 +19,9 @@ Files in this package
                    and the deployment assistant
 
 Open index.html in a browser to begin. It works from a folder, from a static
-host, or from a USB stick. The store needs studio-data.js next to it, and the
-studio also loads studio-more.js, so keep the files together.
+host, or from a USB stick. The store needs studio-data.js and studio-content.js
+next to it, and the studio also loads studio-more.js and studio-tools.js, so
+keep the files together.
 
 Finding your work again
   Group websites into folders, add your own tags and click a card to select it.
@@ -26,8 +29,21 @@ Finding your work again
   moves them into a folder, tags them or deletes them together. Named versions
   keep a restorable copy of a website, and the comparison lists what changed.
 
+More blocks and templates
+  The registry now holds 336 blocks and 96 complete websites. The newest blocks
+  cover radar, waterfall, cohort and trend charts, text in columns, signatures,
+  pros and cons, track lists, image pairs and photo mosaics, segmented controls,
+  step navigation, copy fields, video heroes, heroes with stats, feature tabs,
+  bundles, gift cards, stock meters, multi step forms, quote requests, case
+  studies, recipes, itineraries and dataset tables. The template library adds
+  Food, Fitness, Finance, Music, Gaming and Photography categories, each with
+  its own colour theme, and more Travel pages.
+
 Studio tools
-  The Studio tools button on the canvas bar opens ten local tools. Content
+  The Studio tools button on the canvas bar opens eleven local tools. Content
+  packs drop a fully written homepage, launch page, pricing page, FAQ, contact
+  page, blog index, event page, menu, portfolio, case study, help centre, team
+  page or newsletter landing into the current page. Content
   collections hold structured items that a collection list block renders on any
   page. The code editor writes site and page CSS, head tags and a body script.
   Import brings an existing HTML file in as pages. The motion timeline sets a

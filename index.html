@@ -897,7 +897,7 @@ body.drawer-open .panel-backdrop{display:block}
           <p>Open a project, read its status, check the page count and export when it is ready. Everything lives in this browser, so nothing is uploaded and no account is needed.</p>
           <div class="home-actions">
             <button class="btn primary" id="homeNew2">Start a blank website</button>
-            <button class="btn" id="homeBrowse">Browse 72 templates</button>
+            <button class="btn" id="homeBrowse">Browse 96 templates</button>
             <button class="btn ghost" id="homeShortcuts">Keyboard shortcuts</button>
           </div>
           <div class="home-facts">
@@ -1486,6 +1486,7 @@ body.drawer-open .panel-backdrop{display:block}
 
 <div id="toast"><b></b><span id="toastMsg">Ready</span></div>
 <script src="studio-data.js"></script>
+<script src="studio-content.js"></script>
 <script>
 'use strict';
 const SD = window.StudioData;
@@ -2007,6 +2008,7 @@ function addEl(type,extra){
   state.els.push(el);
   select(el.id);
   render();renderLayers();commit();
+  noteRecent(type);refreshInsert();
   if(window.innerWidth<=1080)closePanels();
   const node=qa('.cel').find(n=>n.dataset.id===el.id);
   if(node)node.scrollIntoView({block:'center',behavior:'smooth'});
@@ -2337,12 +2339,17 @@ function buildInsert(){
   $('elSearch').addEventListener('input',eb=>renderInsert((qa('.chip.on')[0]||{}).dataset?.cat||'All',eb.target.value));
   renderInsert('All','');
 }
+function recentTypes(){try{const l=JSON.parse(localStorage.getItem('webforge.recent')||'[]');return Array.isArray(l)?l.filter(k=>REG[k]).slice(0,8):[]}catch(e){return[]}}
+function noteRecent(type){const l=recentTypes().filter(k=>k!==type);l.unshift(type);try{localStorage.setItem('webforge.recent',JSON.stringify(l.slice(0,8)))}catch(e){}}
+function refreshInsert(){const pane=$('pane-insert');if(!pane||pane.hidden)return;const top=pane.scrollTop;renderInsert((qa('.chip.on')[0]||{}).dataset?.cat||'All',$('elSearch').value);pane.scrollTop=top}
 function renderInsert(cat,q){
   q=(q||'').toLowerCase().trim();
   const wrap=$('elList'), chips=qa('.chip');
   const groups=CATS.map(c=>({c,items:Object.entries(REG).filter(([k,v])=>v.cat===c&&(cat==='All'||cat===c)&&(!q||v.lb.toLowerCase().includes(q)||k.toLowerCase().includes(q)))})).filter(g=>g.items.length);
   if(!groups.length){wrap.innerHTML='<div class="el-empty">Nothing matches that search.<br>Try a shorter word, or clear the filter.</div>';return}
-  wrap.innerHTML=groups.map(g=>`<div class="el-group"><div class="el-head">${g.c}<span>${g.items.length}</span></div><div class="el-grid">${g.items.map(([k,v])=>`<button type="button" class="el-card" draggable="true" data-type="${k}" title="${esc(v.lb)}, ${esc(g.c)}"><span class="mono">${esc(v.ic)}</span><span class="lb">${esc(v.lb)}</span></button>`).join('')}</div></div>`).join('');
+  const recent=!q&&cat==='All'?recentTypes():[];
+  const recentHTML=recent.length?`<div class="el-group"><div class="el-head">Recent<span>${recent.length}</span></div><div class="el-grid">${recent.map(k=>{const v=REG[k];return `<button type="button" class="el-card" draggable="true" data-type="${k}" title="${esc(v.lb)}, ${esc(v.cat)}"><span class="mono">${esc(v.ic)}</span><span class="lb">${esc(v.lb)}</span></button>`}).join('')}</div></div>`:'';
+  wrap.innerHTML=recentHTML+groups.map(g=>`<div class="el-group"><div class="el-head">${g.c}<span>${g.items.length}</span></div><div class="el-grid">${g.items.map(([k,v])=>`<button type="button" class="el-card" draggable="true" data-type="${k}" title="${esc(v.lb)}, ${esc(g.c)}"><span class="mono">${esc(v.ic)}</span><span class="lb">${esc(v.lb)}</span></button>`).join('')}</div></div>`).join('');
   let dragType=null;
   qa('.el-card').forEach(c=>{
     c.addEventListener('dragstart',ev=>{dragType=c.dataset.type;ev.dataTransfer.effectAllowed='copy';ev.dataTransfer.setData('text/plain',dragType)});
