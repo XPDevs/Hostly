@@ -37,6 +37,15 @@ Studio tools
   your own service. Layout presets reflow a page, and the deployment assistant
   adds the small config files a static host expects.
 
+On a small screen
+  The studio follows the window instead of assuming one wide layout. Below
+  1080 pixels the inspector and the insert panel become drawers over the
+  canvas, with a dimmed backdrop, a close button and Escape to dismiss. The
+  top bar keeps the project name, page switch, undo, export and a More menu,
+  and the canvas bar moves its secondary tools into the canvas menu. The
+  canvas refits itself, dialogs fill the screen, tables scroll sideways, and
+  every panel button closes the drawer after a block is placed.
+
 Before you publish
   The export dialog has a checks page and a size report. Turn on the reduce
   option to strip comments and extra whitespace from exported pages. The
