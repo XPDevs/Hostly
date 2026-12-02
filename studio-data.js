@@ -197,6 +197,93 @@ REG.collectionDetail={cat:'Data',tag:'article',ic:'CDT',lb:'Collection item',d:{
   if(e.layout==='stack')return S(e,'section',`<div class="narrow">${head}${media?`<div style="margin:18px 0;border-radius:var(--wf-r);overflow:hidden">${media}</div>`:''}${prose}${back?`<div style="margin-top:18px">${back}</div>`:''}</div>`);
   return S(e,'',`<div class="split" style="display:grid;grid-template-columns:${img?'1.15fr .85fr':'1fr'};gap:0"><div class="pad" style="padding:52px 40px;display:flex;flex-direction:column;justify-content:center">${head}${prose}${back?`<div style="margin-top:18px">${back}</div>`:''}</div>${img?`<div style="min-height:340px;overflow:hidden"><img src="${esc(img)}" alt="" style="width:100%;height:100%;min-height:340px;object-fit:cover"></div>`:''}</div>`);
 }};
+
+/* ---------- Site search ----------
+   The index is written into each exported page, so search works from a folder,
+   a USB stick or a static host with no server and no network call. */
+function plainText(v){return String(v==null?'':v).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()}
+function relPath(target,self){
+  const from=String(self||'index.html').split('/').slice(0,-1);
+  const to=String(target).split('/');
+  let i=0;
+  while(i<from.length&&i<to.length-1&&from[i]===to[i])i++;
+  return '../'.repeat(from.length-i)+to.slice(i).join('/');
+}
+function pageText(p){
+  const bits=[p.title||'',p.desc||''];
+  (p.els||[]).forEach(el=>{
+    if(!el||el.visible===false||el.type==='siteSearch')return;
+    [el.text,el.alt,el.ph].forEach(v=>{const t=plainText(v);if(t)bits.push(t)});
+  });
+  return plainText(bits.join(' ')).slice(0,320);
+}
+function itemText(c,it){
+  const bits=[];
+  (c.fields||[]).forEach(f=>{const t=plainText(it[f.key]);if(t)bits.push(t)});
+  return plainText(bits.join(' ')).slice(0,320);
+}
+function buildSearchEntries(docPath,pages,collections){
+  const out=[],fileMode=LINKMODE==='file';
+  const home=HOMESLUG||((pages[0]||{}).slug||'');
+  (pages||[]).forEach(p=>{
+    if(!p)return;
+    const path=(p.slug===home)?'index.html':((p.slug||'page')+'.html');
+    out.push({t:p.title||p.name||'Page',d:plainText(p.desc||'').slice(0,120),u:fileMode?relPath(path,docPath):'#'+(p.slug||''),k:'Page',x:pageText(p)});
+  });
+  (collections||[]).forEach(c=>{
+    if(!c||!Array.isArray(c.items)||!c.items.length)return;
+    const tpl=(pages||[]).filter(p=>p.id===(c.pages&&c.pages.page))[0];
+    const slugs=itemSlugList(c),folder=itemFolder(c);
+    c.items.forEach((it,i)=>{
+      const path=folder+'/'+slugs[i]+'.html';
+      out.push({t:itemTitle(c,it),d:plainText(itemSummary(c,it)).slice(0,120),u:fileMode?relPath(path,docPath):(tpl?'#'+tpl.slug:'#'),k:c.name||'Post',x:itemText(c,it)});
+    });
+  });
+  return out;
+}
+function searchDataScript(o,pages){
+  const list=(o&&o.searchPages)||pages||[];
+  if(!list.some(p=>(p.els||[]).some(e=>e.type==='siteSearch')))return '';
+  const cols=(o&&Array.isArray(o.collections))?o.collections:(COLLECTIONS||[]);
+  const entries=buildSearchEntries((o&&o.docPath)||'index.html',list,cols);
+  if(!entries.length)return '';
+  return `<script>window.WF_SEARCH=${JSON.stringify(entries).replace(/</g,'\\u003c')};<\/script>`;
+}
+
+REG.siteSearch={cat:'Interactive',tag:'section',ic:'SCH',lb:'Site search',d:{w:820,h:'auto',text:'Search this site|Pages, posts and notes in one place.',ph:'Type a word'},html:e=>{
+  const p=split(e,'Search this site|Pages, posts and notes in one place.');
+  const rid='wfs'+(e.id||'search');
+  const js=`(function(){
+  var r=document.getElementById(${JSON.stringify(rid)});
+  if(!r)return;
+  var i=r.querySelector('[data-wfs-input]'),b=r.querySelector('[data-wfs-go]'),o=r.querySelector('[data-wfs-results]'),d=window.WF_SEARCH;
+  if(!d||!d.length)return;
+  var n=r.querySelector('[data-wfs-note]');if(n&&n.parentNode)n.parentNode.removeChild(n);
+  function hit(it){
+    var a=document.createElement('a');
+    a.href=it.u;a.style.cssText='display:block;padding:12px 14px;border:1px solid var(--wf-line);border-radius:10px;text-decoration:none;color:inherit;margin-top:8px;background:#fff';
+    var t=document.createElement('div');t.style.cssText='font-weight:700;font-size:15px';t.textContent=it.t;a.appendChild(t);
+    if(it.d){var s=document.createElement('div');s.className='tiny';s.style.marginTop='3px';s.textContent=it.d;a.appendChild(s)}
+    var k=document.createElement('div');k.className='tiny';k.style.marginTop='3px';k.textContent=it.k||'';a.appendChild(k);
+    return a;
+  }
+  function run(){
+    var q=(i.value||'').trim().toLowerCase();o.innerHTML='';
+    if(q.length<2){o.innerHTML='<div class="tiny">Type at least two letters.</div>';return}
+    var w=q.split(/[\\s]+/),hits=d.filter(function(it){var s=(it.t+' '+(it.d||'')+' '+(it.x||'')).toLowerCase();return w.every(function(x){return s.indexOf(x)>=0})}).slice(0,8);
+    if(!hits.length){o.innerHTML='<div class="tiny">Nothing matches that word.</div>';return}
+    hits.forEach(function(it){o.appendChild(hit(it))});
+  }
+  i.addEventListener('input',run);
+  b.addEventListener('click',run);
+  i.addEventListener('keydown',function(ev){if(ev.key==='Enter'){var f=o.querySelector('a');if(f)f.click()}else if(ev.key==='Escape'){i.value='';run()}});
+  document.addEventListener('keydown',function(ev){
+    var a=document.activeElement;
+    if(ev.key==='/'&&a!==i&&!/^(INPUT|TEXTAREA|SELECT)$/.test((a&&a.tagName)||'')){ev.preventDefault();i.focus()}
+  });
+})();`;
+  return S(e,'section',`<div class="narrow" id="${rid}"><div class="eyebrow mb8">Search</div><h2 style="font-size:32px;margin-bottom:6px">${p[0]}</h2><p class="lead" style="margin-bottom:14px">${p[1]||''}</p><div class="row gap8" style="margin-bottom:12px"><input type="search" data-wfs-input placeholder="${esc(e.ph||'Type a word')}" aria-label="Search this site" style="flex:1;height:44px;padding:0 14px;border:1px solid var(--wf-line);border-radius:999px;background:#fff;font:inherit"><button type="button" class="btn" data-wfs-go>Search</button></div><div data-wfs-results aria-live="polite"><div class="tiny">Type at least two letters.</div></div><div class="tiny" data-wfs-note>Search is built into the exported site. This preview shows the panel.</div><script>${js}<\/script></div>`);
+}};
 REG.band={cat:'Layout',tag:'div',ic:'BND',lb:'Full band',d:{w:1180,h:'auto',text:'A full width band\nUse bands to separate chapters of the page.'},html:e=>S(e,'',`<div style="padding:56px 40px;background:var(--wf-tint)"><div class="narrow center"><h2 style="font-size:30px;margin-bottom:10px">${(e.text||'A full width band').split('\n')[0]}</h2><p class="lead">${(e.text||'').split('\n')[1]||'Use bands to separate chapters of the page.'}</p></div></div>`)};
 
 /* Text */
@@ -1315,11 +1402,13 @@ function buildDocNow(o) {
   const pageCss = pages.map(p => p.css || '').filter(Boolean).join('\n');
   const pageHead = (page && page.head) || '';
   const bodyScript = (meta && meta.script) ? `<script>${meta.script}</script>` : '';
+  const searchScript = searchDataScript(o, pages);
   if (mode === 'site') {
     return `<!DOCTYPE html>
 <html lang="${esc(lang)}">
 <head>
 ${headBlock(theme, meta, title, desc, pageCss, rules)}
+${searchScript}
 ${pageHead}
 </head>
 <body data-start="${esc(page.slug)}">
@@ -1344,6 +1433,7 @@ ${pageSection(page, { layout: 'flow', active: true })}
 <html lang="${esc(lang)}">
 <head>
 ${headBlock(theme, meta, title, desc, pageCss, rules)}
+${searchScript}
 ${pageHead}
 </head>
 <body>

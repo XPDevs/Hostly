@@ -30,9 +30,11 @@ Finding your work again
   keep a restorable copy of a website, and the comparison lists what changed.
 
 More blocks and templates
-  The registry now holds 337 blocks and 96 complete websites. The newest
-  block, Collection item, renders one collection item as a full page, with a
-  picture, a title, a date, a tag and article text. Other recent blocks cover
+    The registry now holds 338 blocks and 96 complete websites. The newest blocks
+  are Collection item, which renders one collection item as a full page, and
+  Site search, which searches the whole site on the exported pages. Collection
+  item shows a picture, a title, a date, a tag and article text. Other recent
+  blocks cover
   radar, waterfall, cohort and trend charts, text in columns, signatures,
   pros and cons, track lists, image pairs and photo mosaics, segmented controls,
   step navigation, copy fields, video heroes, heroes with stats, feature tabs,
@@ -67,6 +69,17 @@ Collection pages
   and sitemap entry. Links between pages stay relative, so the folder runs from
   any static host, a folder on a disk or a USB stick.
 
+Search without a server
+  Drop the Site search block on any page. Every export carries a small index of
+  all pages and all collection items, written into each HTML file, so the search
+  box works from a folder, a USB stick or a static host with no server and no
+  network call. Each result shows its title, a line of summary and the kind of
+  entry, and the links stay relative from page to page and from item to item.
+  The index is built from the visible text and the alternative text of every
+  block, so the words a reader can see are the words that match. Press Enter to
+  open the first result and Escape to clear the box. The studio shows the panel
+  with a short note, because the index only exists in the export.
+
 On a small screen
   The studio follows the window instead of assuming one wide layout. Below
   1080 pixels the inspector and the insert panel become drawers over the
@@ -90,6 +103,7 @@ Where projects are saved
 
 What the export contains
   One HTML file per page with its own styles inline
+  A site search index inside each page when the search block is used
   Tablet rules below 1024 pixels and mobile rules below 640 pixels
   robots.txt, sitemap.xml, a README with the site settings
   Your editable project file, so the work can be reopened later
