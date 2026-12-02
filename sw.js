@@ -1,4 +1,4 @@
-const CACHE = 'webforge-v7';
+const CACHE = 'webforge-v8';
 const CORE = ['./index.html', './store.html', './studio-data.js', './studio-more.js', './studio-tools.js', './studio-content.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
