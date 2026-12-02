@@ -710,13 +710,14 @@ body.editing #home{display:none}
 .cms-field button{border:0;background:none;color:var(--li);font-size:11px;line-height:1}
 .cms-field button:hover{color:var(--dg)}
 .cms-table{border:1px solid var(--line);border-radius:7px;overflow:hidden}
-.cms-row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr auto;gap:0;border-bottom:1px solid var(--line)}
+.cms-row{display:flex;gap:0;border-bottom:1px solid var(--line)}
+.cms-head span{flex:1 1 0;min-width:96px;padding:0 8px}
 .cms-row:last-child{border-bottom:0}
 .cms-head{background:var(--sf2);font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--li)}
 .cms-head span{padding:6px 8px}
-.cms-input{border:0;border-right:1px solid var(--line);background:#fff;height:30px;padding:0 8px;font-size:11.5px;min-width:0}
+.cms-input{border:0;border-right:1px solid var(--line);background:#fff;height:30px;padding:0 8px;font-size:11.5px;min-width:0;flex:1 1 0;min-width:96px}
 .cms-input:focus{background:var(--acs)}
-.cms-del{border:0;background:#fff;color:var(--li);width:26px}
+.cms-del{border:0;background:#fff;color:var(--li);width:26px;flex:0 0 26px}
 .cms-del:hover{color:var(--dg);background:var(--dgs)}
 .code-wrap{border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--sf2)}
 .code-input{width:100%;min-height:230px;border:0;background:var(--sf2);padding:10px 12px;font-family:var(--mo);font-size:11.5px;line-height:1.7;resize:vertical;color:var(--ink)}
@@ -1134,6 +1135,7 @@ body.drawer-open .panel-backdrop{display:block}
           <button class="btn sm" id="duplicatePage" style="flex:1">Duplicate</button>
         </div>
         <div class="layers-list" id="pagesList" style="padding:0"></div>
+        <div class="theme-note" id="itemPageNote" hidden></div>
         <button class="btn sm" id="openFind" style="width:100%;margin-top:8px">Find and replace</button>
         <div style="display:flex;gap:6px;margin-top:8px">
           <button class="btn sm" id="pageUp" style="flex:1" title="Move this page earlier in the menu">Move up</button>
@@ -1747,6 +1749,7 @@ function removePage(id){
   askConfirm({title:'Delete '+p.name,msg:'The page and its layers are removed. Undo remains available in this session.',ok:'Delete page',onOk:()=>{
     const i=state.pages.findIndex(x=>x.id===id);
     state.pages=state.pages.filter(x=>x.id!==id);
+    (state.collections||[]).forEach(c=>{if(c&&c.pages&&c.pages.page===id)delete c.pages});
     state.pages.forEach(pg=>pg.els.forEach(e=>{if(e.href==='#/'+p.slug)e.href='#/'}));
     if(state.pageId===id){state.pageId=state.pages[Math.max(0,i-1)].id;state.sel=null}
     render();renderLayers();renderPages();syncPage();commit();toast('Page deleted');
@@ -1771,6 +1774,15 @@ function renderPages(){
   const up=$('pageUp'),down=$('pageDown');
   if(up)up.disabled=pageIdx()<=0;
   if(down)down.disabled=pageIdx()>=state.pages.length-1;
+  const note=$('itemPageNote');
+  if(note){
+    const c=templateCollection(state.pages.find(x=>x.id===state.pageId),state.pages,state.collections||[]);
+    note.hidden=!c;
+    if(c){
+      const n=(c.items||[]).length;
+      note.textContent=n?'This page is the item template for '+c.name+'. The canvas shows the first item, and the export writes one page per item, '+n+' in total, into the '+SD.itemFolder(c)+' folder.':'This page is the item template for '+c.name+'. Add items in Content collections and each one gets its own page.';
+    }
+  }
 }
 function printSite(){
   const f=document.createElement('iframe');
@@ -2437,17 +2449,57 @@ function buildHtml(){
   return SD.buildDoc({mode:'site',theme:state.theme,meta:state.meta,pages:pages,page:resolveEl(start),
     title:start.title||state.name||'Untitled project',desc:start.desc||''});
 }
-function buildPageDoc(page){
+function buildPageDoc(page,opt){
+  opt=opt||{};
   const prevSlug=ACTIVE_PREVIEW_SLUG;
   ACTIVE_PREVIEW_SLUG=page.slug;SD.setActiveSlug(page.slug);EXPORT_MODE='file';
   try{
     return SD.buildDoc({mode:'page',theme:state.theme,meta:state.meta,pages:[resolveEl(page)],page:resolveEl(page),
-      title:page.title||page.name,desc:page.desc||''});
+      title:opt.title||page.title||page.name,desc:opt.desc!==undefined?opt.desc:(page.desc||''),
+      linkMode:'file',homeSlug:(state.pages[0]||{}).slug,
+      linkBase:opt.linkBase||'',item:opt.item||null,collections:state.collections||[]});
   }finally{ACTIVE_PREVIEW_SLUG=prevSlug;SD.setActiveSlug(prevSlug||'');EXPORT_MODE='hash'}
 }
 let ACTIVE_PREVIEW_SLUG='';
 function pageFileName(page){return isHomePage(page)?'index.html':page.slug+'.html'}
-function pageFiles(){return state.pages.map(p=>({name:pageFileName(p),text:buildPageDoc(p)}))}
+/* Collection item pages, one file per item inside a folder. */
+function templateCollection(page,pages,collections){
+  if(!page)return null;
+  return (collections||[]).filter(c=>c&&c.pages&&c.pages.page===page.id)[0]||null;
+}
+function collectionPlans(pages,collections){
+  const out=[];
+  (collections||[]).forEach(c=>{
+    if(!c||!c.pages||!c.pages.page)return;
+    const page=(pages||[]).filter(p=>p.id===c.pages.page)[0];
+    if(!page)return;
+    const items=c.items||[];
+    if(!items.length)return;
+    const slugs=SD.itemSlugList(c),prefix=SD.itemFolder(c);
+    out.push({c,page,prefix,items:items.map((it,i)=>({item:it,name:prefix+'/'+slugs[i]+'.html',slug:slugs[i],title:SD.itemTitle(c,it),desc:SD.itemSummary(c,it)}))});
+  });
+  return out;
+}
+function planFolders(plans){const m={};plans.forEach(p=>{m[p.page.id]=p});return m}
+function pageFiles(){
+  const plans=collectionPlans(state.pages,state.collections),byPage=planFolders(plans),files=[];
+  state.pages.forEach(p=>{
+    const pl=byPage[p.id];
+    if(!pl){files.push({name:pageFileName(p),text:buildPageDoc(p)});return}
+    const base='../'.repeat(pl.prefix.split('/').length);
+    pl.items.forEach(it=>files.push({name:it.name,text:buildPageDoc(p,{item:it.item,title:it.title,desc:it.desc,linkBase:base})}));
+  });
+  return files;
+}
+function sitemapPages(pages,collections){
+  const plans=collectionPlans(pages||[],collections||[]),byPage=planFolders(plans),out=[];
+  (pages||[]).forEach(p=>{
+    const pl=byPage[p.id];
+    if(!pl){out.push(p);return}
+    pl.items.forEach(it=>out.push({slug:it.name.replace(/\.html$/,'')}));
+  });
+  return out;
+}
 const CRC_TABLE=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 function crc32(bytes){let c=0xFFFFFFFF;for(let i=0;i<bytes.length;i++)c=CRC_TABLE[(c^bytes[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
 function zipStore(files){
@@ -2580,7 +2632,7 @@ function exportZipFiles(){
   const files=single?[{name:'index.html',text:buildHtml()}]:pageFiles();
   if(!single){
     files.push({name:'robots.txt',text:'User-agent: *\nAllow: /\nSitemap: sitemap.xml\n'});
-    files.push({name:'sitemap.xml',text:sitemapText(state.pages,state.meta.og||'https://example.com')});
+    files.push({name:'sitemap.xml',text:sitemapText(sitemapPages(state.pages,state.collections),state.meta.og||'https://example.com')});
   }
   if($('optReadme').checked)files.push({name:'README.txt',text:siteReadme()});
   if($('optProject').checked)files.push({name:exportName()+'.forge.json',text:projectJson()});
@@ -3546,10 +3598,21 @@ function projectDoc(p,pageIdx){
 function projectFiles(p){
   const pages=(p&&p.pages)||[];
   const theme=Object.assign(SD.freshTheme(),p.theme||{});
-  const out=pages.map((pg,i)=>({name:i===0?'index.html':(pg.slug||'page')+'.html',
-    text:SD.buildDoc({mode:'page',theme,meta:p.meta||{},pages:[pg],page:pg,title:pg.title||pg.name,desc:pg.desc||'',linkMode:'file',homeSlug:(pages[0]||{}).slug,collections:p.collections||[]})}));
+  const plans=collectionPlans(pages,p.collections||[]),byPage=planFolders(plans);
+  const out=[];
+  pages.forEach((pg,i)=>{
+    const pl=byPage[pg.id];
+    if(!pl){
+      out.push({name:i===0?'index.html':(pg.slug||'page')+'.html',
+        text:SD.buildDoc({mode:'page',theme,meta:p.meta||{},pages:[pg],page:pg,title:pg.title||pg.name,desc:pg.desc||'',linkMode:'file',homeSlug:(pages[0]||{}).slug,collections:p.collections||[]})});
+      return;
+    }
+    const base='../'.repeat(pl.prefix.split('/').length);
+    pl.items.forEach(it=>out.push({name:it.name,
+      text:SD.buildDoc({mode:'page',theme,meta:p.meta||{},pages:[pg],page:pg,title:it.title,desc:it.desc,linkMode:'file',linkBase:base,homeSlug:(pages[0]||{}).slug,collections:p.collections||[],item:it.item})}));
+  });
   out.push({name:'robots.txt',text:'User-agent: *\nAllow: /\nSitemap: sitemap.xml\n'});
-  out.push({name:'sitemap.xml',text:sitemapText(pages,'https://example.com')});
+  out.push({name:'sitemap.xml',text:sitemapText(sitemapPages(pages,p.collections||[]),'https://example.com')});
   if(!optimiseOn())return out;
   return out.map(f=>/\.html$/i.test(f.name)?{name:f.name,text:optimiseDoc(f.text)}:f);
 }

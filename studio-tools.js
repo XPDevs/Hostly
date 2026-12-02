@@ -40,7 +40,7 @@
   /* ---------- the hub ---------- */
   var TOOLS = [
     ['packs', 'Content packs', 'Ready written sections that drop into the current page.'],
-    ['content', 'Content collections', 'Write structured content once and place it on any page.'],
+    ['content', 'Content collections', 'Write items once, list them anywhere and give each one its own page.'],
     ['code', 'Code editor', 'Site CSS, head tags, page CSS and a body script.'],
     ['import', 'Import a site', 'Bring an existing HTML file in as editable pages.'],
     ['motion', 'Motion timeline', 'Delay, duration and easing for every block.'],
@@ -163,12 +163,42 @@
     saveContent._t = setTimeout(function () { commit(); }, 800);
   }
 
+  /* The page that lists a collection, used for the back link on each item page. */
+  function listingSlug(c) {
+    var p = (state.pages || []).filter(function (pg) {
+      return (pg.els || []).some(function (x) { return x.type === 'collectionList' && x.cms === c.slug; });
+    })[0];
+    return p ? p.slug : '';
+  }
+
+  /* A page built for one collection item, written out once per item on export. */
+  function makeItemPage(c) {
+    if (!Array.isArray(state.pages)) return;
+    var name = txt(c.name || 'Collection').replace(/s$/i, '') + ' page';
+    var prefix = (c.pages && c.pages.prefix) || 'posts';
+    var brand = state.name || 'Site';
+    var page = newPage(name, uniqueSlug(name), []);
+    page.title = name;
+    state.pages.push(page);
+    state.pageId = page.id;
+    state.sel = null;
+    page.els = [
+      newEl('navbarMinimal', { text: brand + '|Home', x: 0, y: 0 }),
+      newEl('collectionDetail', { cms: c.slug, x: 0, y: 180 }),
+      newEl('footerMinimal', { text: brand + ' 2026|Home|Contact', x: 0, y: 480 })
+    ];
+    c.pages = { page: page.id, prefix: prefix, listSlug: listingSlug(c) };
+    flowStack(true);
+    render(); renderLayers(); renderPages(); syncPage(); syncStyle(); commit(); save();
+    notify('Item page created for ' + c.name);
+  }
+
   function openContent() {
     var list = ensureCollections();
     var current = list[0] ? list[0].id : '';
-    var o = sheet('wfContent', 'Content collections', 'Write structured content once, then place a collection list block on any page. The export carries the items as plain HTML.', true);
+    var o = sheet('wfContent', 'Content collections', 'Write items once, then list them on any page. Give each item its own page and the export writes the whole set.', true);
     bodyOf(o).innerHTML = '<div class="tool-split"><div class="tool-side" id="cmsSide"></div><div class="tool-main" id="cmsMain"></div></div>';
-    footOf(o).innerHTML = '<button type="button" class="btn" id="cmsInsert">Insert a list block</button>';
+    footOf(o).innerHTML = '<button type="button" class="btn" id="cmsInsert">Insert a list block</button> <button type="button" class="btn" id="cmsDetail">Insert an item block</button>';
 
     function renderSide() {
       var side = id('cmsSide');
@@ -185,6 +215,14 @@
         return;
       }
       var fields = c.fields || [];
+      var pages = Array.isArray(state.pages) ? state.pages : [];
+      var dp = c.pages && c.pages.page ? pages.filter(function (p) { return p.id === c.pages.page; })[0] : null;
+      var prefix = (c.pages && c.pages.prefix) || 'posts';
+      var count = (c.items || []).length;
+      if (dp && c.pages && !c.pages.listSlug) { var ls = listingSlug(c); if (ls) c.pages.listSlug = ls; }
+      var pageHint = !dp ? 'Pick a page to use as the item template, or create one here. Each item then gets its own page, linked from the list block and listed in the sitemap.'
+        : count ? count + (count === 1 ? ' page is written into ' : ' pages are written into ') + prefix + '/, linked from the list block and listed in the sitemap.'
+        : 'No items yet. Add one below and its page appears in ' + prefix + '/.';
       main.innerHTML =
         '<div class="frow"><div class="fg" style="flex:1"><label class="fl">Collection name</label><input class="fin" id="cmsName" value="' + esc(c.name) + '"></div>' +
         '<div class="fg"><label class="fl">Address</label><input class="fin" value="' + esc(c.slug) + '" disabled></div>' +
@@ -193,11 +231,17 @@
         (fields.length ? '<div class="cms-fields">' + fields.map(function (f) {
           return '<span class="cms-field">' + esc(f.label) + '<button type="button" data-cmsfield="' + esc(f.key) + '" aria-label="Remove field">x</button></span>';
         }).join('') + '</div>' : '<div class="hintline">A field is one column of the item, for example a title or a price.</div>') + '</div>' +
+        '<div class="tool-sec"><div class="tool-sec-h">Item pages<button type="button" class="btn sm" id="cmsMakePage">' + (dp ? 'Open the page' : 'Create an item page') + '</button></div>' +
+        '<div class="frow"><div class="fg" style="flex:1"><label class="fl">Item template</label><select class="fin" id="cmsPage"><option value="">None</option>' + pages.map(function (p) { return '<option value="' + esc(p.id) + '"' + (dp && dp.id === p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</select></div>' +
+        '<div class="fg"><label class="fl">Folder</label><input class="fin" id="cmsPrefix" value="' + esc(prefix) + '" placeholder="posts" aria-label="Item page folder"></div></div>' +
+        '<div class="hintline">' + esc(pageHint) + '</div></div>' +
         '<div class="tool-sec"><div class="tool-sec-h">Items<button type="button" class="btn sm" id="cmsAddItem">Add item</button></div>' +
         (fields.length ? '<div class="cms-table"><div class="cms-row cms-head">' + fields.map(function (f) { return '<span>' + esc(f.label) + '</span>'; }).join('') + '<span></span></div>' +
           (c.items || []).map(function (it, i) {
             return '<div class="cms-row">' + fields.map(function (f) {
-              return '<input class="cms-input" data-cmsi="' + i + '" data-cmsk="' + esc(f.key) + '" value="' + esc(it[f.key] || '') + '">';
+              var long = /^(body|content|text|story|article|summary|excerpt)$/.test(String(f.key).toLowerCase());
+              if (long) return '<textarea class="cms-input" rows="1" style="height:54px;min-height:54px;resize:vertical;padding-top:6px;font-family:inherit;line-height:1.4" data-cmsi="' + i + '" data-cmsk="' + esc(f.key) + '" aria-label="' + esc(f.label) + '">' + esc(it[f.key] || '') + '</textarea>';
+              return '<input class="cms-input" data-cmsi="' + i + '" data-cmsk="' + esc(f.key) + '" value="' + esc(it[f.key] || '') + '" aria-label="' + esc(f.label) + '">';
             }).join('') + '<button type="button" class="cms-del" data-cmsdel="' + i + '" aria-label="Delete item">x</button></div>';
           }).join('') + '</div>' : '<div class="hintline">Add a field first, then items.</div>') + '</div>';
       main.querySelector('#cmsName').addEventListener('input', function () {
@@ -250,6 +294,15 @@
     }
 
     bodyOf(o).addEventListener('input', function (ev) {
+      if (ev.target.id === 'cmsPrefix') {
+        var pc = col();
+        if (!pc) return;
+        var folder = txt(ev.target.value).toLowerCase().replace(/[^a-z0-9\/-]+/g, '').replace(/^\/+|\/+$/g, '');
+        pc.pages = pc.pages || { page: '' };
+        pc.pages.prefix = folder || 'posts';
+        saveContent();
+        return;
+      }
       var i = ev.target.closest('[data-cmsi]');
       if (!i) return;
       var c = col();
@@ -259,9 +312,28 @@
       item[i.dataset.cmsk] = i.value;
       render(); saveContent();
     });
+    bodyOf(o).addEventListener('change', function (ev) {
+      if (ev.target.id !== 'cmsPage') return;
+      var pc = col();
+      if (!pc) return;
+      var v = ev.target.value;
+      if (!v) { if (pc.pages) delete pc.pages.page; }
+      else pc.pages = { page: v, prefix: (pc.pages && pc.pages.prefix) || 'posts', listSlug: (pc.pages && pc.pages.listSlug) || listingSlug(pc) };
+      renderMain(); render(); renderPages(); saveContent();
+      notify(v ? 'Every item now gets its own page' : 'Item pages turned off');
+    });
     bodyOf(o).addEventListener('click', function (ev) {
       var s = ev.target.closest('[data-cms]');
       if (s) { current = s.dataset.cms; renderSide(); renderMain(); return; }
+      if (ev.target.closest('#cmsMakePage')) {
+        var mc = col();
+        if (!mc) return;
+        var existing = mc.pages && mc.pages.page ? state.pages.filter(function (p) { return p.id === mc.pages.page; })[0] : null;
+        if (existing) { o.classList.remove('open'); switchPage(existing.id); notify('Opened ' + existing.name); return; }
+        makeItemPage(mc);
+        renderSide(); renderMain();
+        return;
+      }
       if (ev.target.closest('#cmsNew')) {
         askConfirm({
           title: 'New collection', msg: 'Name the collection, for example Posts or Products.', label: 'Collection name', value: '', ok: 'Create',
@@ -276,14 +348,16 @@
     });
 
     footOf(o).addEventListener('click', function (ev) {
-      if (!ev.target.closest('#cmsInsert')) return;
+      var isList = ev.target.closest('#cmsInsert'), isItem = ev.target.closest('#cmsDetail');
+      if (!isList && !isItem) return;
       var c = col();
       if (!c) return notify('Create a collection first');
       var y = state.els.reduce(function (m, e) { return Math.max(m, (e.y || 0) + (typeof e.h === 'number' ? e.h : 240)); }, 0) + 24;
-      var block = newEl('collectionList', { cms: c.slug, limit: 6, layout: 'cards', x: 0, y: y });
+      var block = isList ? newEl('collectionList', { cms: c.slug, limit: 6, layout: 'cards', x: 0, y: y }) : newEl('collectionDetail', { cms: c.slug, x: 0, y: y });
       state.els.push(block);
+      if (isList) { c.pages = c.pages || { page: '', prefix: 'posts' }; c.pages.listSlug = curPage().slug; }
       select(block.id); render(); renderLayers(); syncStyle(); commit(); save();
-      notify('Collection list added');
+      notify(isList ? 'Collection list added' : 'Item block added');
       o.classList.remove('open');
     });
 

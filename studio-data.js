@@ -10,10 +10,11 @@
   var ACTIVE_SLUG = '';
   var PAGEFN = function (s) { return '#' + (s || ''); };
   var CURPAGE = function () { return null; };
-  var LINKMODE = '', HOMESLUG = '';
+  var LINKMODE = '', HOMESLUG = '', LINKBASE = '';
   var COLLECTIONS = null;
+  var BOUND_ITEM = null;
   function pageHref(slug) {
-    if (LINKMODE === 'file') return (HOMESLUG && slug === HOMESLUG) ? 'index.html' : (slug || 'page') + '.html';
+    if (LINKMODE === 'file') return LINKBASE + ((HOMESLUG && slug === HOMESLUG) ? 'index.html' : (slug || 'page') + '.html');
     return PAGEFN(slug);
   }
   function curPage() { return CURPAGE(); }
@@ -110,17 +111,91 @@ REG.spacer={cat:'Layout',tag:'div',ic:'SPC',lb:'Spacer',d:{w:900,h:48},html:e=>D
 REG.divider={cat:'Layout',tag:'hr',ic:'HR',lb:'Divider',d:{w:900,h:20},html:e=>D(e,'',`<hr class="hr" style="${e.bd?'border-top:'+e.bd:''}">`)};
 REG.dividerText={cat:'Layout',tag:'div',ic:'HRT',lb:'Divider with label',d:{w:600,h:'auto',text:'or continue with'},html:e=>D(e,'divider-text',e.text||'or continue with')};
 
+/* Collections, used by the list block and the item page block */
+function liveCollections() { return (COLLECTIONS || state.collections || []); }
+function collectionBySlug(slug) {
+  const all = liveCollections();
+  return all.filter(c => c && c.slug === slug)[0] || all[0] || null;
+}
+function fieldBy(c, names) {
+  const fields = (c && c.fields) || [];
+  for (let i = 0; i < fields.length; i++) {
+    const k = String(fields[i].key || '').toLowerCase(), l = String(fields[i].label || '').toLowerCase();
+    if (names.indexOf(k) >= 0 || names.indexOf(l) >= 0) return fields[i];
+  }
+  return null;
+}
+function itemTitle(c, it) {
+  const f = fieldBy(c, ['title', 'name', 'heading', 'headline']) || ((c && c.fields) || [])[0];
+  const v = f && it ? it[f.key] : '';
+  return String(v || '').trim() || 'Untitled item';
+}
+function itemSummary(c, it) {
+  const f = fieldBy(c, ['summary', 'excerpt', 'description', 'body', 'content', 'text']) || ((c && c.fields) || [])[1];
+  return f && it ? String(it[f.key] || '').split('\n')[0] : '';
+}
+function itemSlugList(c) {
+  const seen = {}, out = [];
+  ((c && c.items) || []).forEach(it => {
+    let base = String(itemTitle(c, it)).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^[-\d]+/, '').replace(/-+$/, '');
+    if (!base) base = 'item';
+    let s = base, n = 2;
+    while (seen[s]) { s = base + '-' + n++; }
+    seen[s] = true;
+    out.push(s);
+  });
+  return out;
+}
+function itemFolder(c) {
+  return String((c && c.pages && c.pages.prefix) || 'posts').toLowerCase().replace(/[^a-z0-9\/-]+/g, '').replace(/^\/+|\/+$/g, '').replace(/\/{2,}/g, '') || 'posts';
+}
+function itemHref(c, slug) {
+  const path = itemFolder(c) + '/' + slug + '.html';
+  return LINKMODE === 'file' ? LINKBASE + path : '#' + path;
+}
+
 /* Imported markup and local collections */
 REG.rawHtml={cat:'Layout',tag:'div',ic:'RAW',lb:'Imported HTML',d:{w:1100,h:'auto',text:'<p style="font-size:15px;line-height:1.7">Imported markup appears here. Edit it with the code editor or replace it with blocks.</p>',html:''},html:e=>`<div class="wfc"><div class="wf-raw">${e.html||e.text||''}</div></div>`};
 REG.collectionList={cat:'Data',tag:'div',ic:'CMS',lb:'Collection list',d:{w:900,h:'auto',cms:'',layout:'cards',limit:6},html:e=>{
-  const all=(COLLECTIONS||state.collections||[]);
-  const c=all.filter(x=>x&&x.slug===e.cms)[0]||all[0];
+  const c=collectionBySlug(e.cms);
   if(!c)return D(e,'card',`<p class="muted fs13">No collection yet. Open Studio tools, then Content collections, to create one.</p>`);
-  const fields=c.fields||[],items=(c.items||[]).slice(0,Math.max(1,parseInt(e.limit,10)||6));
+  const fields=c.fields||[],slugs=itemSlugList(c),linked=!!(c.pages&&c.pages.page);
+  const items=(c.items||[]).map((it,i)=>({it,i})).slice(0,Math.max(1,parseInt(e.limit,10)||6));
   const cell=(it,f)=>f?esc(it[f.key]||''):'';
-  if(e.layout==='list')return D(e,'card',`<div class="up muted mb8">${esc(c.name)}</div>`+items.map(it=>`<div class="row between" style="padding:10px 0;border-bottom:1px solid var(--wf-line)"><b class="fs13">${cell(it,fields[0])||'Item'}</b><span class="muted tiny">${cell(it,fields[1])}</span></div>`).join(''));
-  if(e.layout==='plain')return D(e,'',`<div class="col gap16">`+items.map(it=>`<div><h3 style="font-size:19px;margin-bottom:4px">${cell(it,fields[0])||'Item'}</h3><p class="muted fs13">${cell(it,fields[1])}</p><div class="tiny" style="margin-top:6px">${cell(it,fields[2])}</div></div>`).join('')+'</div>');
-  return D(e,'g3',items.map(it=>`<div class="tile"><div class="mono up muted mb8">${esc(c.name)}</div><h4 style="font-size:15px;margin-bottom:4px">${cell(it,fields[0])||'Item'}</h4>${cell(it,fields[1])?`<p class="muted fs13">${cell(it,fields[1])}</p>`:''}${cell(it,fields[2])?`<p class="tiny" style="margin-top:8px">${cell(it,fields[2])}</p>`:''}</div>`).join(''));
+  const imgField=fieldBy(c,['image','photo','cover','picture']);
+  const thumb=it=>imgField&&it[imgField.key]?`<img src="${esc(it[imgField.key])}" alt="" style="width:100%;height:150px;object-fit:cover;border-radius:6px;margin-bottom:10px">`:'';
+  const href=i=>linked?itemHref(c,slugs[i]):'';
+  const wrap=(i,inner,cls,style)=>linked?`<a class="${cls}" href="${esc(href(i))}" style="text-decoration:none;color:inherit;display:block;${style||''}">${inner}</a>`:`<div class="${cls}" style="${style||''}">${inner}</div>`;
+  const readMore=linked?'<div class="tiny" style="margin-top:8px">Read the full page</div>':'';
+  if(e.layout==='list')return D(e,'card',`<div class="up muted mb8">${esc(c.name)}</div>`+items.map(({it,i})=>wrap(i,`<b class="fs13">${cell(it,fields[0])||'Item'}</b><span class="muted tiny">${cell(it,fields[1])}</span>`,'row between','padding:10px 0;border-bottom:1px solid var(--wf-line)')).join(''));
+  if(e.layout==='plain')return D(e,'',`<div class="col gap16">`+items.map(({it,i})=>wrap(i,`<div><h3 style="font-size:19px;margin-bottom:4px">${cell(it,fields[0])||'Item'}</h3><p class="muted fs13">${cell(it,fields[1])}</p><div class="tiny" style="margin-top:6px">${cell(it,fields[2])}</div></div>`,'','')).join('')+'</div>');
+  return D(e,'g3',items.map(({it,i})=>wrap(i,`${thumb(it)}<div class="mono up muted mb8">${esc(c.name)}</div><h4 style="font-size:15px;margin-bottom:4px">${cell(it,fields[0])||'Item'}</h4>${cell(it,fields[1])?`<p class="muted fs13">${cell(it,fields[1])}</p>`:''}${cell(it,fields[2])?`<p class="tiny" style="margin-top:8px">${cell(it,fields[2])}</p>`:''}${readMore}`,'tile','')).join(''));
+}};
+
+REG.collectionDetail={cat:'Data',tag:'article',ic:'CDT',lb:'Collection item',d:{w:960,h:'auto',cms:'',layout:'feature'},html:e=>{
+  const c=collectionBySlug(e.cms);
+  if(!c)return D(e,'card',`<p class="muted fs13">No collection yet. Open Studio tools, then Content collections, to create one.</p>`);
+  const items=c.items||[];
+  if(!items.length)return D(e,'card',`<p class="muted fs13">${esc(c.name)} has no items yet. Add one in Content collections and this page fills in.</p>`);
+  const it=BOUND_ITEM||items[0];
+  const tf=fieldBy(c,['title','name','heading','headline'])||(c.fields||[])[0];
+  const bf=fieldBy(c,['body','content','text','story','article']);
+  const imf=fieldBy(c,['image','photo','cover','picture']);
+  const df=fieldBy(c,['date','published','when','day']);
+  const gf=fieldBy(c,['tag','category','topic','type','place','author']);
+  const val=x=>x?esc(it[x.key]||''):'';
+  const title=val(tf)||'Untitled item';
+  const body=(bf?String(it[bf.key]||''):'').split('\n').map(t=>t.trim()).filter(Boolean);
+  const img=imf?String(it[imf.key]||'').trim():'';
+  const meta=[val(df),val(gf)].filter(Boolean).join(', ');
+  const listPage=(state.pages||[]).filter(p=>(p.els||[]).some(x=>x.type==='collectionList'&&x.cms===c.slug))[0];
+  const listSlug=(c.pages&&c.pages.listSlug)||(listPage&&listPage.slug)||'';
+  const back=listSlug?`<a href="${pageHref(listSlug)}" class="tiny" style="text-decoration:none">All ${esc(c.name.toLowerCase())}</a>`:'';
+  const head=`<div class="eyebrow mb8">${esc(c.name)}</div><h1 style="font-size:44px;line-height:1.05;margin-bottom:10px">${title}</h1>${meta?`<div class="tiny" style="margin-bottom:16px">${meta}</div>`:''}`;
+  const prose=body.length?body.map(t=>`<p class="lead" style="margin-bottom:14px">${esc(t)}</p>`).join(''):'<p class="lead muted">This item has no body text yet. Add a field called body or content in Content collections.</p>';
+  const media=img?`<div class="media"><img src="${esc(img)}" alt=""></div>`:'';
+  if(e.layout==='stack')return S(e,'section',`<div class="narrow">${head}${media?`<div style="margin:18px 0;border-radius:var(--wf-r);overflow:hidden">${media}</div>`:''}${prose}${back?`<div style="margin-top:18px">${back}</div>`:''}</div>`);
+  return S(e,'',`<div class="split" style="display:grid;grid-template-columns:${img?'1.15fr .85fr':'1fr'};gap:0"><div class="pad" style="padding:52px 40px;display:flex;flex-direction:column;justify-content:center">${head}${prose}${back?`<div style="margin-top:18px">${back}</div>`:''}</div>${img?`<div style="min-height:340px;overflow:hidden"><img src="${esc(img)}" alt="" style="width:100%;height:100%;min-height:340px;object-fit:cover"></div>`:''}</div>`);
 }};
 REG.band={cat:'Layout',tag:'div',ic:'BND',lb:'Full band',d:{w:1180,h:'auto',text:'A full width band\nUse bands to separate chapters of the page.'},html:e=>S(e,'',`<div style="padding:56px 40px;background:var(--wf-tint)"><div class="narrow center"><h2 style="font-size:30px;margin-bottom:10px">${(e.text||'A full width band').split('\n')[0]}</h2><p class="lead">${(e.text||'').split('\n')[1]||'Use bands to separate chapters of the page.'}</p></div></div>`)};
 
@@ -1213,14 +1288,16 @@ function routerScript(startSlug) {
 
 /* Link mode: hash routes in the studio, real file names in an exported folder. */
 function buildDoc(o) {
-  const prevL = LINKMODE, prevH = HOMESLUG, prevC = COLLECTIONS;
+  const prevL = LINKMODE, prevH = HOMESLUG, prevC = COLLECTIONS, prevB = LINKBASE, prevI = BOUND_ITEM;
   if (o && o.linkMode === 'file') {
     LINKMODE = 'file';
     HOMESLUG = o.homeSlug || ((o.pages && o.pages[0] && o.pages[0].slug) || 'home');
   }
   if (o && Array.isArray(o.collections)) COLLECTIONS = o.collections;
+  if (o && o.linkBase) LINKBASE = String(o.linkBase);
+  if (o && o.item) BOUND_ITEM = o.item;
   try { return buildDocNow(o); }
-  finally { LINKMODE = prevL; HOMESLUG = prevH; COLLECTIONS = prevC; }
+  finally { LINKMODE = prevL; HOMESLUG = prevH; COLLECTIONS = prevC; LINKBASE = prevB; BOUND_ITEM = prevI; }
 }
 
 /* Build a full document. mode: site (all pages, hash routing), page (one page), flow (stacked preview). */
@@ -1319,6 +1396,7 @@ window.StudioData = {
   cs, S, D, T, esc, split, mix, hexToRgb, normalizeHex, clamp, elHeight,
   BLOCK_CSS, RESPONSIVE_CSS, ANIM_CSS, FONT_LINK, canvasDeviceCSS, deviceRules,
   buildDoc, previewDoc, pageSection, elMarkup,
+  collectionBySlug, itemSlugList, itemTitle, itemSummary, itemFolder, itemHref, fieldBy,
   bind: function (o) {
     if (o.state) state = o.state;
     if (o.pageHref) PAGEFN = o.pageHref;

@@ -30,8 +30,10 @@ Finding your work again
   keep a restorable copy of a website, and the comparison lists what changed.
 
 More blocks and templates
-  The registry now holds 336 blocks and 96 complete websites. The newest blocks
-  cover radar, waterfall, cohort and trend charts, text in columns, signatures,
+  The registry now holds 337 blocks and 96 complete websites. The newest
+  block, Collection item, renders one collection item as a full page, with a
+  picture, a title, a date, a tag and article text. Other recent blocks cover
+  radar, waterfall, cohort and trend charts, text in columns, signatures,
   pros and cons, track lists, image pairs and photo mosaics, segmented controls,
   step navigation, copy fields, video heroes, heroes with stats, feature tabs,
   bundles, gift cards, stock meters, multi step forms, quote requests, case
@@ -45,13 +47,25 @@ Studio tools
   page, blog index, event page, menu, portfolio, case study, help centre, team
   page or newsletter landing into the current page. Content
   collections hold structured items that a collection list block renders on any
-  page. The code editor writes site and page CSS, head tags and a body script.
+  page, and every item can get a page of its own. The code editor writes site
+  and page CSS, head tags and a body script.
   Import brings an existing HTML file in as pages. The motion timeline sets a
   delay, duration and easing for each block. The SVG and image studios build
   artwork and save it to the asset library. Languages keep a translation per
   block and export a folder per language. Form endpoints make a form post to
   your own service. Layout presets reflow a page, and the deployment assistant
   adds the small config files a static host expects.
+
+Collection pages
+  A collection can become a small blog or catalogue. Add a field called body
+  for the article text and one called image for a picture, then open Studio
+  tools, Content collections and press Create an item page. That page holds the
+  layout every item shares. Pick it as the item template and give it a folder,
+  for example posts. The list block then links each card to its page, the
+  canvas previews the first item while you design, and the ZIP export writes
+  one HTML file per item into the folder, each with its own title, description
+  and sitemap entry. Links between pages stay relative, so the folder runs from
+  any static host, a folder on a disk or a USB stick.
 
 On a small screen
   The studio follows the window instead of assuming one wide layout. Below
