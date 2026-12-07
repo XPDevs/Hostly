@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="wf-version" content="3.1.0">
 <title>WebForge Studio</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101318'/%3E%3Cpath d='M8 10l4 13 4-9 4 9 4-13' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="description" content="A manual visual website builder with full design control. Compose sections, style every layer, and export a standalone ZIP or HTML file. No account, no backend, no hosting.">
@@ -227,7 +228,7 @@ select.fin{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 #stagebar:has(#alignTools:not(.hide)) .seg button{font-size:9.5px;padding:0 6px}
 .sb-space{flex:1}
 .sb-item{display:flex;align-items:center;gap:5px;font-family:var(--mo);font-size:9px}
-.sb-dot{width:4px;height:4px;border-radius:50%;background:var(--ok)}
+
 
 /* modals */
 .overlay{position:fixed;inset:0;background:rgba(16,19,24,.44);backdrop-filter:blur(3px);z-index:400;display:none;align-items:flex-start;justify-content:center;padding:56px 18px 24px;overflow-y:auto}
@@ -292,7 +293,7 @@ select.fin{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 #pvFrame{flex:1;width:100%;border:0;background:#fff}
 #toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:9px 15px;border-radius:7px;font-size:12px;font-weight:500;z-index:500;opacity:0;pointer-events:none;transition:.22s;box-shadow:var(--sh2);display:flex;align-items:center;gap:8px;max-width:85vw}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-#toast b{width:5px;height:5px;border-radius:50%;background:#5ee0a0;flex-shrink:0}
+#toast b{width:3px;height:11px;border-radius:2px;background:var(--ac);flex-shrink:0}
 /* compact layout */
 .panel-toggle{display:none}
 @media (max-width:1180px){
@@ -461,7 +462,7 @@ select.fin{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 .wopt .wtag{font-family:var(--mo);font-size:8px;color:var(--ac);background:var(--acs);border:1px solid var(--ab);padding:2px 4px;border-radius:3px;width:fit-content;margin-bottom:3px}
 .wtrust{display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
 .wtrust span{font-size:9.5px;color:var(--mu);display:flex;gap:5px;align-items:center}
-.wtrust i{width:5px;height:5px;border-radius:50%;background:var(--ok);display:inline-block}
+.wtrust span::before{content:"\2713";color:var(--ac);font-weight:800;font-size:10px;margin-right:5px}
 
 /* export options */
 .exp-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
@@ -515,9 +516,9 @@ body.editing #home{display:none}
 .home-lede h1{font-family:var(--dp);font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1.08;margin-bottom:8px}
 .home-lede p{font-size:13px;color:var(--mu);line-height:1.7;max-width:560px}
 .home-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.home-facts{display:flex;gap:22px;margin-top:22px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.home-facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
 .home-facts div{display:flex;flex-direction:column;gap:2px}
-.home-facts b{font-family:var(--dp);font-size:22px;font-weight:800}
+.home-facts b{font-family:var(--dp);font-size:19px;font-weight:800;white-space:nowrap}
 .home-facts span{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--li)}
 .home-side{border:1px solid var(--line);border-radius:12px;background:var(--sf);padding:16px 18px}
 .home-side h3{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--li);margin-bottom:10px}
@@ -586,7 +587,33 @@ body.editing #home{display:none}
 .home-tpl b{font-size:12px}
 .home-tpl span{font-size:10px;color:var(--li)}
 .home-foot{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:10px;color:var(--li)}
-@media (max-width:900px){.home-hero{grid-template-columns:1fr}.home-search{width:170px}.home-lede h1{font-size:26px}}
+.home-kicker{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--mu);margin-bottom:10px}
+.home-kicker .home-version{font-family:var(--mo);font-size:9px;color:var(--ac);background:var(--acs);border:1px solid var(--ab);border-radius:4px;padding:2px 6px;letter-spacing:.06em}
+.home-lede h1{max-width:720px}
+.home-side .side-meter{height:5px;border-radius:99px;background:var(--sf3);overflow:hidden;margin:2px 0 6px}
+.home-side .side-meter i{display:block;height:100%;width:0;background:var(--ac);border-radius:99px;transition:width .4s}
+.home-side .side-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+.home-side .side-actions .btn{height:27px;font-size:10.5px;padding:0 9px}
+.home-belt{margin-top:28px}
+.home-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px}
+.home-tool{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:12px 13px;border:1px solid var(--line);border-radius:9px;background:var(--sf);transition:.14s;min-height:72px}
+.home-tool:hover{border-color:var(--ab);background:var(--acs);transform:translateY(-1px);box-shadow:var(--sh2)}
+.home-tool .ht-ic{width:28px;height:28px;border-radius:7px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--mo);font-size:9px;font-weight:700;flex-shrink:0;letter-spacing:.03em}
+.home-tool b{display:block;font-size:12px;margin-bottom:2px}
+.home-tool span{display:block;font-size:10.5px;color:var(--mu);line-height:1.5}
+.home-cats{display:flex;flex-wrap:wrap;gap:6px}
+.home-cat{display:inline-flex;align-items:center;gap:6px;height:29px;padding:0 11px;border:1px solid var(--line);border-radius:99px;background:var(--sf);font-size:11px;font-weight:600;color:var(--ink2);transition:.14s}
+.home-cat b{font-family:var(--mo);font-size:9px;color:var(--li);font-weight:500}
+.home-cat:hover{border-color:var(--ab);background:var(--acs);color:var(--ac)}
+.home-cat:hover b{color:var(--ac)}
+.home-whatsnew{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);gap:22px;align-items:start;margin-top:28px;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(120deg,#f8f9fb,#fff 55%);}
+.home-whatsnew h2{font-family:var(--dp);font-size:21px;font-weight:800;letter-spacing:-.025em;margin:3px 0 6px}
+.home-whatsnew p{font-size:12px;line-height:1.7;color:var(--mu);max-width:520px}
+.wn-list{display:flex;flex-direction:column;gap:6px}
+.wn-list button{display:flex;gap:8px;align-items:flex-start;text-align:left;padding:8px 9px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.75);font-size:11px;line-height:1.5;color:var(--ink2)}
+.wn-list button:hover{border-color:var(--ab);background:#fff}
+.wn-list b{font-family:var(--mo);font-size:8.5px;font-weight:600;color:var(--ac);text-transform:uppercase;letter-spacing:.06em;flex-shrink:0;margin-top:1px}
+@media (max-width:900px){.home-hero{grid-template-columns:1fr}.home-search{width:170px}.home-lede h1{font-size:26px}.home-facts{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.home-whatsnew{grid-template-columns:1fr;padding:18px}}
 @media (max-width:700px){.home-top{height:auto;min-height:56px;padding:8px 12px;flex-wrap:wrap}.home-search{width:100%}.home-scroll{padding:16px 12px 44px}.home-top .ht-nav{margin-left:0}}
 
 #homeFilters button{height:25px;padding:0 10px;border-radius:5px;font-size:11px;font-weight:600;color:var(--mu)}
@@ -892,18 +919,20 @@ body.drawer-open .panel-backdrop{display:block}
     <div class="home-wrap">
       <section class="home-hero">
         <div class="home-lede">
-          <div class="eyebrow" style="font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)">Your studio</div>
-          <h1>Every website you are building, in one place.</h1>
-          <p>Open a project, read its status, check the page count and export when it is ready. Everything lives in this browser, so nothing is uploaded and no account is needed.</p>
+          <div class="home-kicker"><span class="home-version">Version 3.1</span><span id="homeKickerFacts">A visual studio that runs entirely in this browser</span></div>
+          <h1>Build the site. Keep the files. Skip the platform.</h1>
+          <p>Compose sections, import an HTML site block by block, resize content that actually reflows, and export a folder you own. No account, no backend, no AI guesswork and no monthly bill.</p>
           <div class="home-actions">
             <button class="btn primary" id="homeNew2">Start a blank website</button>
-            <button class="btn" id="homeBrowse">Browse 96 templates</button>
-            <button class="btn ghost" id="homeShortcuts">Keyboard shortcuts</button>
+            <button class="btn" id="homeBrowse">Browse <span id="homeTplCount">0</span> templates</button>
+            <button class="btn" id="homeImport">Import project</button>
+            <button class="btn ghost" id="homeImportHtml">Import an HTML site</button>
           </div>
           <div class="home-facts">
             <div><b id="factSites">0</b><span>Websites</span></div>
             <div><b id="factPages">0</b><span>Pages</span></div>
             <div><b id="factBlocks">0</b><span>Blocks placed</span></div>
+            <div><b id="factTemplates">0</b><span>Templates</span></div>
             <div><b id="factSaved">Local</b><span>Where it lives</span></div>
           </div>
         </div>
@@ -911,11 +940,16 @@ body.drawer-open .panel-backdrop{display:block}
           <h3>Studio status</h3>
           <div class="side-row"><span>Storage</span><b id="sideStore">IndexedDB, this browser</b></div>
           <div class="side-row"><span>Saved data</span><b id="sideSize">calculating</b></div>
+          <div class="side-meter"><i id="sideMeter"></i></div>
           <div class="side-row"><span>Connection</span><b id="netPill">Online</b></div>
-          <div class="side-row"><span>Backend</span><b>None</b></div>
-          <div class="side-row"><span>Export</span><b>ZIP or HTML</b></div>
-          <div class="side-row"><span>Devices</span><b>Desktop, tablet, mobile</b></div>
           <div class="side-row"><span>Template library</span><b id="sideTpl">0 templates</b></div>
+          <div class="side-row"><span>Elements and blocks</span><b id="sideBlocks">0</b></div>
+          <div class="side-row"><span>Studio+ tools</span><b id="sideTools">0</b></div>
+          <div class="side-row"><span>Version</span><b id="sideVersion">3.1.0</b></div>
+          <div class="side-actions">
+            <button class="btn sm" id="homeUpdates">Check for updates</button>
+            <button class="btn sm" id="homeShortcuts">Shortcuts</button>
+          </div>
           <p class="side-trust">A project export is a plain folder of HTML files. There is no build step, no lock in and no script that phones home.</p>
         </aside>
       </section>
@@ -931,8 +965,29 @@ body.drawer-open .panel-backdrop{display:block}
         </div>
       </div>
       <div id="projGrid" class="proj-grid"></div>
-      <div class="home-sec-h" style="margin-top:28px"><h2>Quick start</h2><span class="hs-note">Four finished sites, fully editable</span></div>
+
+      <section class="home-belt" id="homeToolbelt">
+        <div class="home-sec-h"><h2>Everything in the studio</h2><span class="hs-note">Open a tool without starting a project</span></div>
+        <div class="home-tools" id="homeTools"></div>
+      </section>
+
+      <section class="home-belt">
+        <div class="home-sec-h"><h2>Browse by sector</h2><span class="hs-note" id="homeCatNote"></span><div class="home-space"></div><button class="btn sm" id="homeAllTpl">All templates</button></div>
+        <div class="home-cats" id="homeCats"></div>
+      </section>
+
+      <div class="home-sec-h" style="margin-top:28px"><h2>Featured templates</h2><span class="hs-note" id="homeTplNote">Live, editable versions of complete sites</span><div class="home-space"></div><button class="btn sm" id="homeFeaturedAll">See every template</button></div>
       <div class="home-tpl" id="homeTpl"></div>
+
+      <section class="home-whatsnew" id="homeUpdatesCard">
+        <div>
+          <div class="eyebrow" style="font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)">Just shipped</div>
+          <h2>Version 3.1, a much larger studio</h2>
+          <p>Studio+ adds dedicated actions for layout, type, colour, content, SEO, accessibility and export. The template library has grown, HTML files import element by element, project JSON is checked before it loads, and the app can now tell you when a newer build is online.</p>
+        </div>
+        <div class="wn-list" id="homeWhatsNew"></div>
+      </section>
+
       <div class="home-foot">
         <span>WebForge Studio, a manual website builder. No account, no tracking, no server.</span>
         <span id="footVersion">Local draft storage</span>
@@ -1018,7 +1073,7 @@ body.drawer-open .panel-backdrop{display:block}
     </div>
     <div class="pane" id="pane-style" hidden>
       <div class="style-empty" id="styleEmpty">
-        <div class="ring"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg></div>
+        <div class="ring"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 9h8M8 13h5"/></svg></div>
         <h4>Nothing selected</h4>
         <p>Select an element on the canvas to edit content, typography, spacing, colour, borders and effects. Every change is saved to local history.</p>
       </div>
@@ -1208,6 +1263,7 @@ body.drawer-open .panel-backdrop{display:block}
         <h4>Advanced</h4>
         <div class="field"><label>Custom head tags</label><textarea class="fin" id="pgHead" rows="3" placeholder="Meta tags, fonts, analytics"></textarea></div>
         <div class="field"><label>Custom site CSS</label><textarea class="fin" id="pgCss" rows="4" placeholder="body { background: #fff }"></textarea></div>
+        <div class="field"><label>CSS for this page only</label><textarea class="fin" id="pgPageCss" rows="4" placeholder="Imported page styles land here so they travel with the export"></textarea><small style="display:block;font-size:9.5px;color:var(--li);margin-top:4px">Scoped to this page in the canvas, exported as part of the site stylesheet.</small></div>
       </div>
     </div>
     <div class="pane" id="pane-assets" hidden>
@@ -1305,7 +1361,7 @@ body.drawer-open .panel-backdrop{display:block}
   <span class="sb-space"></span>
   <span class="sb-item" id="sbSel">No selection</span>
   <span class="sb-item" id="sbHist">History 1</span>
-  <span class="sb-item"><i class="sb-dot"></i>Local draft</span>
+  <span class="sb-item">Local draft, this browser</span>
 </footer>
 
 <div class="overlay" id="m-export">
@@ -1423,10 +1479,10 @@ body.drawer-open .panel-backdrop{display:block}
         <button class="wopt" id="welImport"><b>Import a project file</b><span>Continue from a saved WebForge project on this device.</span></button>
       </div>
       <div class="wtrust">
-        <span><i></i>Saved locally in this browser</span>
-        <span><i></i>No account or sign in</span>
-        <span><i></i>No server or database</span>
-        <span><i></i>Exports as HTML and ZIP</span>
+        <span>Saved locally in this browser</span>
+        <span>No account or sign in</span>
+        <span>No server or database</span>
+        <span>Exports as HTML and ZIP</span>
       </div>
     </div>
   </div>
@@ -1487,6 +1543,7 @@ body.drawer-open .panel-backdrop{display:block}
 <div id="toast"><b></b><span id="toastMsg">Ready</span></div>
 <script src="studio-data.js"></script>
 <script src="studio-content.js"></script>
+<script src="studio-templates.js"></script>
 <script>
 'use strict';
 const SD = window.StudioData;
@@ -1634,16 +1691,16 @@ function save(now){
 function applyProject(d){
   if(!d)return false;
   if(Array.isArray(d.pages)&&d.pages.length){
-    state.pages=d.pages.map(p=>({id:p.id||('p'+(pidc++)),name:p.name||'Page',slug:slugify(p.slug||p.name||'page','page'),title:p.title||'',desc:p.desc||'',els:Array.isArray(p.els)?p.els:[]}));
+    state.pages=d.pages.map(p=>({id:p.id||('p'+(pidc++)),name:p.name||'Page',slug:slugify(p.slug||p.name||'page','page'),title:p.title||'',desc:p.desc||'',css:String(p.css||''),head:String(p.head||''),els:(Array.isArray(p.els)?p.els:[]).filter(e=>e&&REG[e.type])}));
     state.pageId=state.pages.some(p=>p.id===d.pageId)?d.pageId:state.pages[0].id;
   }else if(Array.isArray(d.els)){
     const page=newPage('Home','home',d.els);
     page.title=(d.meta&&d.meta.title)||'';page.desc=(d.meta&&d.meta.desc)||'';
     state.pages=[page];state.pageId=page.id;
   }else return false;
-  state.name=d.name||'Untitled project';state.theme=Object.assign(state.theme,d.theme||{});
+  state.name=d.name||'Untitled project';state.theme=Object.assign(freshTheme(),d.theme||{});
   state.collections=Array.isArray(d.collections)?d.collections:[];
-  state.meta=Object.assign(state.meta,d.meta||{});delete state.meta.title;delete state.meta.desc;
+  state.meta=Object.assign(freshMeta(),d.meta||{});delete state.meta.title;delete state.meta.desc;
   if(Array.isArray(d.components)&&d.components.length){
     d.components.forEach(c=>{if(c&&c.id&&c.el){const i=componentsCache.findIndex(x=>x.id===c.id);if(i<0)componentsCache.push(c);else componentsCache[i]=c}});
     if(storeMode==='indexeddb')componentsCache.forEach(c=>dbPut('components',c).catch(()=>{}));
@@ -1797,6 +1854,10 @@ function initPages(){
   });
   $('pgName').addEventListener('input',e=>{curPage().name=e.target.value||'Page';renderPages();save()});
   $('pgName').addEventListener('change',()=>commit());
+  if($('pgPageCss')){
+    $('pgPageCss').addEventListener('input',e=>{curPage().css=e.target.value;render();save()});
+    $('pgPageCss').addEventListener('change',()=>commit());
+  }
   $('pgSlug').addEventListener('change',e=>setPageSlug(e.target.value));
   $('collegeBtn').addEventListener('click',()=>{const t=TPL.find(x=>x.name==='College project');t?loadTemplate(t):toast('Template not found')});
   $('pagesPrint').addEventListener('click',printSite);
@@ -1819,6 +1880,12 @@ function devOrder(el,i){const r=devOf(el);return r&&r.order!==undefined&&r.order
 function elVisibleHere(el){const r=devOf(el);return el.visible!==false&&!(r&&r.hide)}
 function render(){
   const cv=$('canvas');
+  let pageCssTag=document.getElementById('wfPageScopeCss');
+  const pageCss=(curPage()&&curPage().css)||'';
+  if(pageCss&&window.WFImport&&WFImport.scopeCss){
+    if(!pageCssTag){pageCssTag=document.createElement('style');pageCssTag.id='wfPageScopeCss';document.head.appendChild(pageCssTag)}
+    pageCssTag.textContent=WFImport.scopeCss(pageCss,'#canvas');
+  }else if(pageCssTag){pageCssTag.remove()}
   qa('.cel,.guide,#gridLayer,.flow,.dev-note').forEach(n=>n.remove());
   const flow=devMode();
   cv.classList.toggle('dev-t',state.vp==='t');
@@ -1868,7 +1935,11 @@ function render(){
     wrap.appendChild(bar);
 
     const content=document.createElement('div');
-    content.style.cssText='width:100%;height:100%;overflow:hidden;pointer-events:none;';
+    content.className='cel-content';
+    const scPct=(el.fit!=='reflow'&&el.scPct)?clamp(+el.scPct,35,300):100;
+    const sc=scPct/100;
+    content.style.cssText='width:'+(sc!==1?(100/sc)+'%':'100%')+';height:'+(typeof el.h==='number'&&!flow&&sc!==1?(100/sc)+'%':'100%')+';overflow:hidden;pointer-events:none;'+(sc!==1?'zoom:'+sc:'');
+    content.dataset.fit=el.fit||'scale';
     try{content.innerHTML=(REG[el.type]?.html||(x=>`<div class="wfc">${esc(x.text||'')}</div>`))(el);}
     catch(err){content.innerHTML='<div class="wfc" style="padding:10px;color:#c02b2b;font-size:12px">This element needs a value.</div>';}
     wrap.appendChild(content);
@@ -1930,7 +2001,8 @@ function startDrag(ev,id){
 function startResize(ev,id,dir){
   ev.preventDefault();ev.stopPropagation();
   const el=state.els.find(e=>e.id===id);if(!el||el.locked)return;
-  resize={id,dir,x0:ev.clientX,y0:ev.clientY,w0:el.w||320,h0:elHeight(el),x:el.x,y:el.y};
+  const TEXTY=/^(h1|h2|h3|h4|h5|h6|p|lead|quote|pullquote|display|academicTitle|sectionIntro|eyebrow|overline|caption|smallText|gradientTitle|dropcap|markText|abstractBlock|articleBody)$/.test(el.type);
+  resize={id,dir,x0:ev.clientX,y0:ev.clientY,w0:el.w||320,h0:elHeight(el),x:el.x,y:el.y,pct:el.scPct||100,fs0:parseFloat(el.fs)||parseFloat(REG[el.type]?.d?.fs)||16,texty:TEXTY,fit:el.fit||'scale'};
   select(id);
 }
 function onMove(ev){
@@ -1979,9 +2051,29 @@ function onMove(ev){
     if(resize.dir.includes('b'))h=Math.max(32,resize.h0+dy);
     if(resize.dir.includes('t')){h=Math.max(32,resize.h0-dy);y=resize.y+dy;}
     if(ev.shiftKey&&resize.w0&&resize.h0){h=Math.round(w*(resize.h0/resize.w0));}
-    el.w=Math.round(w);el.h=Math.round(h);el.x=Math.round(Math.max(0,x));el.y=Math.round(Math.max(0,y));
+    el.w=Math.round(w);el.x=Math.round(Math.max(0,x));el.y=Math.round(Math.max(0,y));
+    const vertical=resize.dir.includes('t')||resize.dir.includes('b')||ev.shiftKey;
+    if(vertical||typeof el.h==='number')el.h=Math.round(h);
+    const ratio=w/Math.max(40,resize.w0);
+    if(vertical&&!resize.texty&&resize.fit!=='reflow'&&el.h!=='auto'){
+      el.scPct=clamp(Math.round((resize.pct||100)*Math.min(ratio,1.6)),35,300);
+    }else if(resize.texty){
+      el.fs=clamp(Math.round((resize.fs0||16)*ratio),8,160);
+    }else if(resize.fit!=='reflow'){
+      el.scPct=clamp(Math.round((resize.pct||100)*ratio),35,300);
+    }
+    if(el.fit===undefined)el.fit=resize.fit;
     const node=qa('.cel').find(n=>n.dataset.id===el.id);
-    if(node){node.style.width=el.w+'px';node.style.height=el.h+'px';node.style.left=el.x+'px';node.style.top=el.y+'px';}
+    if(node){
+      node.style.width=el.w+'px';node.style.height=typeof el.h==='number'?el.h+'px':'';node.style.left=el.x+'px';node.style.top=el.y+'px';
+      const c=node.querySelector('.cel-content');
+      if(c){
+        const s=(el.scPct||100)/100;
+        if(el.fit!=='reflow'&&s!==1){c.style.width=(100/s)+'%';c.style.height=typeof el.h==='number'?(100/s)+'%':'100%';c.style.zoom=s}
+        else{c.style.width='100%';c.style.height='100%';c.style.zoom=''}
+      }
+    }
+    if(resize.texty){clearTimeout(resize.t);resize.t=setTimeout(()=>{if(resize)render()},60)}
     syncPositionFields();
   }
 }
@@ -2001,7 +2093,7 @@ function addEl(type,extra){
   const el={id:'e'+(idc++),type,x:40,y:Math.round(stackBottom()+24),w:d.w||600,h:d.h===undefined?'auto':d.h,zidx:1,
     visible:true,locked:false,name:'',text:d.text||'',src:d.src||'',alt:'',href:'',ph:d.ph||'',
     ff:'inherit',fs:d.fs||'',fw:d.fw||'',lh:'',ls:'',ta:d.ta||'',col:d.col||'',bg:d.bg||'',gr:d.gr||'',op:100,br:d.br||'',bd:d.bd||'',bs:d.bs||'',pad:d.pad||'',mxw:'',ov:'visible',
-    tf:'',fi:'',tr:'',bm:'',an:'',css:'',fsi:false,tdu:false,tds:false};
+    tf:'',fi:'',tr:'',bm:'',an:'',css:'',fsi:false,tdu:false,tds:false,fit:'scale',scPct:100};
   Object.assign(el,extra||{});
   if(extra&&extra.x===undefined&&extra.y===undefined){el.x=40;el.y=Math.round(stackBottom()+24)}
   if(el.x===undefined||el.x===null)el.x=40;
@@ -2085,6 +2177,10 @@ const SECTIONS=[
   {t:'Position and size',open:true,f:[
     {k:'x',l:'X',ty:'num'},{k:'y',l:'Y',ty:'num'},{k:'w',l:'Width',ty:'num'},{k:'h',l:'Height',ty:'text',ph:'auto or 320'},{k:'zidx',l:'Stack order',ty:'num'}
   ]},
+  {t:'Element sizing',open:true,f:[
+    {k:'fit',l:'When the box is resized',ty:'select',opts:[['scale','Scale the content with the box'],['reflow','Reflow the content inside'],['crop','Crop the content']]},
+    {k:'scPct',l:'Content scale',ty:'range',min:35,max:300,step:5,suf:'%'}
+  ]},
   {t:'Layer',open:false,f:[
     {k:'name',l:'Layer name',ty:'text',ph:'Optional label'},{k:'visible',l:'Visible',ty:'tog'},{k:'locked',l:'Locked',ty:'tog'}
   ]},
@@ -2129,7 +2225,7 @@ const SECTIONS=[
   {t:'Custom CSS',open:false,f:[{k:'css',l:'Declarations',ty:'area',ph:'letter-spacing:.02em;\ntext-wrap:balance;'}]}
 ];
 let styleClip=null;
-const STYLE_KEYS=['ff','fs','fw','col','gr','bg','pad','br','bd','bs','mxw','lh','ls','ta','op','tf','fi','tr','bm','an','ov','fsi','tdu','tds','css','m','pt','pr','pb','pl','minh','maxh','miw','dis','gap','ai','jc','fdir','gcols','pos','top','right','bottom','left','bt','bright','bb','bleft','brc','obf','obp','asp','cur','tsh','bf','cp','tt','ws','wb','cols','lst','ppe','usel'];
+const STYLE_KEYS=['ff','fs','fw','col','gr','bg','pad','br','bd','bs','mxw','lh','ls','ta','op','tf','fi','tr','bm','an','ov','fsi','tdu','tds','css','m','pt','pr','pb','pl','minh','maxh','miw','dis','gap','ai','jc','fdir','gcols','pos','top','right','bottom','left','bt','bright','bb','bleft','brc','obf','obp','asp','cur','tsh','bf','cp','tt','ws','wb','cols','lst','ppe','usel','fit','scPct'];
 function elementStyleSet(el){const o={};STYLE_KEYS.forEach(k=>{if(el[k]!==undefined&&el[k]!=='')o[k]=el[k]});return o}
 function copyElementStyle(){const el=selected();if(!el)return toast('Select an element first');styleClip=elementStyleSet(el);toast('Style copied')}
 function pasteElementStyle(){
@@ -2163,7 +2259,7 @@ function fieldHTML(f,el){
   if(f.ty==='area')return `<div class="fg"><label class="fl">${f.l}</label><textarea class="fin" data-k="${f.k}" data-ty="text" placeholder="${f.ph||''}" rows="3">${esc(v)}</textarea></div>`;
   if(f.ty==='select')return `<div class="fg"><label class="fl">${f.l}</label><select class="fin" data-k="${f.k}" data-ty="text">${f.opts.map(o=>`<option value="${esc(o[0])}" ${String(v||'')===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>`;
   if(f.ty==='color')return `<div class="fg"><label class="fl">${f.l}</label><div class="color-row"><div class="sw"><input type="color" data-k="${f.k}" data-ty="text" value="${normalizeHex(v,'#ffffff')}"></div><input class="fin" type="text" data-k="${f.k}" data-ty="text" value="${esc(v||'')}" placeholder="transparent"></div></div>`;
-  if(f.ty==='range')return `<div class="fg"><label class="fl">${f.l}<em data-out="${f.k}">${v===undefined||v===''?'':v+(f.suf||'')}</em></label><div class="rng"><input type="range" data-k="${f.k}" data-ty="num" min="${f.min}" max="${f.max}" step="${f.step||1}" value="${v===undefined||v===''?f.min:v}"></div></div>`;
+  if(f.ty==='range'){const rv=v===undefined||v===''?(f.k==='scPct'?100:f.min):v;return `<div class="fg"><label class="fl">${f.l}<em data-out="${f.k}">${rv+(f.suf||'')}</em></label><div class="rng"><input type="range" data-k="${f.k}" data-ty="num" min="${f.min}" max="${f.max}" step="${f.step||1}" value="${rv}"></div></div>`}
   if(f.ty==='btnset')return `<div class="fg"><label class="fl">${f.l}</label><div class="btn-set">${f.opts.map(o=>`<button type="button" class="bset ${String(v||'')===o[0]?'on':''}" data-k="${f.k}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div></div>`;
   if(f.ty==='tog')return `<div class="toggler"><span>${f.l}</span><button type="button" class="tg ${v?'on':''}" data-k="${f.k}" data-ty="tog" aria-label="${f.l}"></button></div>`;
   return '';
@@ -2236,7 +2332,7 @@ function applyProp(k,val,node){
     }
   }
   if(k==='h'){el.h=val===''||val==='auto'?'auto':(parseInt(val)||'auto')}
-  else if(['x','y','w','zidx','fs','op','br'].includes(k)){el[k]=parseInt(val);if(isNaN(el[k]))el[k]=0}
+  else if(['x','y','w','zidx','fs','op','br','scPct'].includes(k)){el[k]=parseInt(val);if(isNaN(el[k]))el[k]=0}
   else if(['visible','locked','fsi','tdu','tds'].includes(k)){el[k]=!!val}
   else if(k==='name'){el.name=val}
   else el[k]=val;
@@ -2644,16 +2740,16 @@ function initOutput(){
   }));
 }
 /* Template store lives in its own page: store.html. */
-function openStore(){
+function openStore(cat){
   const here=location.pathname.split('/').pop()||'index.html';
   const back=here+(location.hash||'');
-  location.href='store.html?from='+encodeURIComponent(back);
+  location.href='store.html?from='+encodeURIComponent(back)+(cat?'&cat='+encodeURIComponent(cat):'');
 }
 function newEl(type,extra){
   const d=REG[type]?.d||{};
   const el={id:'e'+(idc++),type,x:0,y:0,w:d.w||900,h:d.h===undefined?'auto':d.h,zidx:1,visible:true,locked:false,name:'',
     text:d.text||'',src:d.src||'',alt:'',href:'',ph:d.ph||'',ff:'inherit',fs:d.fs||'',fw:d.fw||'',lh:'',ls:'',ta:d.ta||'',col:d.col||'',bg:d.bg||'',gr:d.gr||'',op:100,
-    br:d.br||'',bd:d.bd||'',bs:d.bs||'',pad:d.pad||'',mxw:'',ov:'visible',tf:'',fi:'',tr:'',bm:'',an:'',css:'',fsi:false,tdu:false,tds:false};
+    br:d.br||'',bd:d.bd||'',bs:d.bs||'',pad:d.pad||'',mxw:'',ov:'visible',tf:'',fi:'',tr:'',bm:'',an:'',css:'',fsi:false,tdu:false,tds:false,fit:'scale',scPct:100};
   return Object.assign(el,extra||{});
 }
 function flowStack(silent){
@@ -2730,6 +2826,7 @@ function syncPage(){
   $('pgFav').value=m.favicon||'';
   $('pgHead').value=m.head||'';
   $('pgCss').value=m.css||'';
+  if($('pgPageCss'))$('pgPageCss').value=p.css||'';
   $('pgAuthor').value=m.author||'';
   $('pgOrg').value=m.org||'';
   $('pgVersion').value=m.version||'';
@@ -3160,7 +3257,8 @@ function initModals(){
 /* Palette */
 const ACTIONS=[
   {g:'Project',l:'New project',k:'',r:newProject},
-  {g:'Project',l:'Import project file',k:'',r:importProject},
+  {g:'Project',l:'Import project file',k:'',r:()=>window.WFImport?WFImport.openProject():importProject()},
+  {g:'Project',l:'Import an HTML website',k:'',r:()=>window.WFImport?WFImport.openHtml():importProject()},
   {g:'Project',l:'Download project file',k:'',r:()=>$('dlJson').click()},
   {g:'Project',l:'Stack layers into a page',k:'',r:stackAll},
   {g:'Edit',l:'Find and replace across the site',k:'Ctrl Shift F',r:()=>{openModal('m-find');setTimeout(()=>$('findQ').focus(),60)}},
@@ -3242,6 +3340,7 @@ function pasteSel(){
   state.els.push(copy);select(copy.id);render();renderLayers();commit();toast('Element pasted');
 }
 function importProject(){
+  if(window.WFImport&&typeof WFImport.openProject==='function'){WFImport.openProject();return}
   const input=document.createElement('input');
   input.type='file';input.accept='.json,application/json';
   input.addEventListener('change',()=>{
@@ -3553,6 +3652,76 @@ function projectFiles(p){
   if(!optimiseOn())return out;
   return out.map(f=>/\.html$/i.test(f.name)?{name:f.name,text:optimiseDoc(f.text)}:f);
 }
+const HOME_TOOLS=[
+  ['TPL','Templates','Every finished site in the library','store'],
+  ['IMP','Import HTML','Turn a whole page into editable blocks','html'],
+  ['JSON','Project backup','Open a saved project file again','project'],
+  ['PKS','Content packs','Ready written pages to drop in','content'],
+  ['CODE','Code editor','Site CSS, head tags and scripts','code'],
+  ['LANG','Languages','Translate blocks and export per locale','languages'],
+  ['DEP','Deployment','The config files a static host expects','deploy'],
+  ['PLUS','Studio+','Layout, type, colour and export actions','plus'],
+  ['UPD','Check for updates','See whether a newer build is online','updates'],
+  ['KEY','Shortcuts','Every key the studio listens for','shortcuts'],
+  ['HELP','Guide','What the studio can do, and its limits','guide'],
+  ['NEW','Blank website','A clear canvas and the full toolbox','blank']
+];
+function runHomeTool(k){
+  try{
+    if(k==='store')return openStore();
+    if(k==='html'&&window.WFImport)return WFImport.openHtml();
+    if(k==='project'&&window.WFImport)return WFImport.openProject();
+    if(k==='content'&&window.WFTools)return WFTools.content();
+    if(k==='code'&&window.WFTools)return WFTools.code();
+    if(k==='languages'&&window.WFTools)return WFTools.languages();
+    if(k==='deploy'&&window.WFTools)return WFTools.deploy();
+    if(k==='plus'&&window.WFPlus)return WFPlus.open();
+    if(k==='updates'){if(window.WFUpdate){WFUpdate.check(true);if(WFUpdate.open)WFUpdate.open()}else openModal('m-about');return}
+    if(k==='shortcuts')return openModal('m-shortcuts');
+    if(k==='guide')return $('welcome').classList.add('open');
+    if(k==='blank')return newBlankProject();
+  }catch(e){toast('That tool is still loading')}
+}
+function renderHomeTools(){
+  const box=$('homeTools');if(!box)return;
+  const tools=window.WFPlus&&WFPlus.count?HOME_TOOLS:['store','html','project','content','code','languages','deploy','updates','shortcuts'].map(k=>HOME_TOOLS.find(t=>t[3]===k));
+  box.innerHTML=tools.filter(Boolean).map(t=>`<button class="home-tool" type="button" data-htool="${t[3]}"><span class="ht-ic">${t[0]}</span><span><b>${esc(t[1])}</b><span>${esc(t[2])}</span></span></button>`).join('');
+}
+function renderHomeCats(){
+  const box=$('homeCats');if(!box)return;
+  const counts={};
+  TPL.forEach(t=>{counts[t.cat]=(counts[t.cat]||0)+1});
+  const rows=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]||a.localeCompare(b)).slice(0,24);
+  if($('homeCatNote'))$('homeCatNote').textContent=Object.keys(counts).length+' sectors in the library';
+  box.innerHTML=rows.map(c=>`<button class="home-cat" type="button" data-hcat="${esc(c)}">${esc(c)}<b>${counts[c]}</b></button>`).join('');
+}
+function renderHomeFeatured(){
+  const box=$('homeTpl');if(!box)return;
+  const picks=quickTemplates();
+  box.innerHTML=picks.map(({t,i})=>`<a href="#" data-qtpl="${i}"><span class="htp" data-qthumb="${i}" style="background:${tplTheme(t).bg}"></span><b>${esc(t.name)}</b><span>${esc(t.cat)}, ${tplCounts(t).pages} page${tplCounts(t).pages===1?'':'s'}, ${tplCounts(t).els} blocks</span></a>`).join('');
+  qa('#homeTpl [data-qthumb]').forEach(box=>{
+    const i=+box.dataset.qthumb,t=TPL[i];if(!t)return;
+    const f=document.createElement('iframe');f.title=t.name+' preview';f.setAttribute('loading','lazy');f.srcdoc=SD.previewDoc(t,0);
+    const w=box.clientWidth||220;
+    f.style.cssText='width:1280px;height:'+Math.round(118*(1280/w))+'px;transform:scale('+(w/1280)+')';
+    box.appendChild(f);
+  });
+  if($('homeTplNote'))$('homeTplNote').textContent=picks.length+' of '+TPL.length+' templates, all editable';
+}
+function renderWhatsNew(){
+  const box=$('homeWhatsNew');if(!box)return;
+  const rows=[
+    ['New','Studio+ actions',()=>window.WFPlus&&WFPlus.open()],
+    ['New','Template library, expanded',()=>openStore()],
+    ['New','HTML import, element by element',()=>window.WFImport&&WFImport.openHtml()],
+    ['Fixed','Project JSON is checked before it loads',()=>window.WFImport&&WFImport.openProject()],
+    ['New','Resizing scales the content, not just the box',()=>{try{const el=selected();if(!el)return toast('Select a block first');syncStyle();$('right').classList.add('open')}catch(e){}}],
+    ['New','Update detection and a changelog',()=>{if(window.WFUpdate){WFUpdate.check(true);if(WFUpdate.open)WFUpdate.open()}}],
+    ['Docs','What the studio keeps, and where',()=>openModal('m-about')]
+  ];
+  box.innerHTML=rows.map((r,i)=>`<button type="button" data-wn="${i}"><b>${r[0]}</b><span>${esc(r[1])}</span></button>`).join('');
+  box._rows=rows;
+}
 function renderHome(){
   const list=projectList().slice().sort((a,b)=>(b.updated||0)-(a.updated||0));
   const q=($('homeSearch').value||'').toLowerCase().trim();
@@ -3565,21 +3734,25 @@ function renderHome(){
   $('factSites').textContent=list.length;
   $('factPages').textContent=totals.pages;
   $('factBlocks').textContent=totals.els;
+  if($('factTemplates'))$('factTemplates').textContent=TPL.length;
+  if($('homeTplCount'))$('homeTplCount').textContent=TPL.length;
+  if($('tplCount'))$('tplCount').textContent=TPL.length;
   $('sideTpl').textContent=TPL.length+' templates';
-  $('factSaved').textContent=storeMode==='indexeddb'?'IndexedDB':'Local';
+  if($('sideBlocks'))$('sideBlocks').textContent=Object.keys(REG).length+' blocks';
+  if($('sideTools'))$('sideTools').textContent=(window.WFPlus&&WFPlus.count?WFPlus.count:'loading')+(window.WFPlus&&WFPlus.count?' actions':'');
+  if($('sideVersion'))$('sideVersion').textContent=(document.querySelector('meta[name="wf-version"]')||{}).content||'3.1.0';
+  if($('homeKickerFacts'))$('homeKickerFacts').textContent=TPL.length+' templates, '+Object.keys(REG).length+' blocks, '+((window.WFPlus&&WFPlus.count)||0)+' local tools';
+  $('factSaved').textContent=storeMode==='indexeddb'?'Browser':'Local';
   if($('sideStore'))$('sideStore').textContent=storeMode==='indexeddb'?'IndexedDB, this browser':'Local storage, this browser';
   if(navigator.storage&&navigator.storage.estimate){
-    navigator.storage.estimate().then(e=>{if($('sideSize')&&e&&e.usage)$('sideSize').textContent=fmtBytes(e.usage)}).catch(()=>{});
+    navigator.storage.estimate().then(e=>{
+      if(!e)return;
+      if($('sideSize')&&e.usage)$('sideSize').textContent=fmtBytes(e.usage);
+      if($('sideMeter')&&e.quota)$('sideMeter').style.width=Math.max(1,Math.min(100,Math.round((e.usage||0)/e.quota*100)))+'%';
+    }).catch(()=>{});
   }
   $('homeCount').textContent=filtered.length+' of '+list.length+' websites';
-  $('homeTpl').innerHTML=quickTemplates().map(({t,i})=>`<a href="#" data-qtpl="${i}"><span class="htp" data-qthumb="${i}" style="background:${tplTheme(t).bg}"></span><b>${esc(t.name)}</b><span>${esc(t.cat)}, ${tplCounts(t).pages} page${tplCounts(t).pages===1?'':'s'}</span></a>`).join('');
-  qa('#homeTpl [data-qthumb]').forEach(box=>{
-    const i=+box.dataset.qthumb,t=TPL[i];if(!t)return;
-    const f=document.createElement('iframe');f.title=t.name+' preview';f.setAttribute('loading','lazy');f.srcdoc=SD.previewDoc(t,0);
-    const w=box.clientWidth||220;
-    f.style.cssText='width:1280px;height:'+Math.round(104*(1280/w))+'px;transform:scale('+(w/1280)+')';
-    box.appendChild(f);
-  });
+  renderHomeTools();renderHomeCats();renderHomeFeatured();renderWhatsNew();
   if(!filtered.length){
     $('projGrid').innerHTML=`<div class="home-empty" style="grid-column:1/-1">
       <h3>${list.length?'No websites match that filter':'No websites yet'}</h3>
@@ -3627,9 +3800,19 @@ function cardHTML(p){
     </div></article>`;
 }
 function quickTemplates(){
-  const picks=[],want=['SaaS','Portfolio','Academic','Restaurant','Commerce'];
-  want.forEach(c=>{const i=TPL.findIndex(t=>t.cat===c);if(i>=0)picks.push({t:TPL[i],i})});
-  return picks.slice(0,4);
+  const picks=[];const seen={};
+  const want=['Trades & Home Services','Restaurants & Bars','Health & Dental','Property','Education & Tutoring','Software Products','Photography Studios','Travel & Stays','SaaS','Portfolio'];
+  want.forEach(c=>{
+    const i=TPL.findIndex(t=>t.cat===c&&!seen[t.name]);
+    if(i>=0){seen[TPL[i].name]=1;picks.push({t:TPL[i],i})}
+  });
+  if(picks.length<8){
+    for(let i=0;i<TPL.length&&picks.length<8;i++){
+      if(seen[TPL[i].name])continue;
+      seen[TPL[i].name]=1;picks.push({t:TPL[i],i});
+    }
+  }
+  return picks.slice(0,8);
 }
 function newBlankProject(){
   save(true);
@@ -3669,8 +3852,18 @@ function openProjectById(id){
 function initHome(){
   const go=newBlankProject;
   ['homeNew','homeNew2'].forEach(id=>{const b=$(id);if(b)b.addEventListener('click',go)});
-  $('homeBrowse').addEventListener('click',openStore);
+  $('homeBrowse').addEventListener('click',()=>openStore());
   $('homeImport').addEventListener('click',importProject);
+  ['homeAllTpl','homeFeaturedAll'].forEach(id=>{const b=$(id);if(b)b.addEventListener('click',()=>openStore())});
+  if($('homeUpdates'))$('homeUpdates').addEventListener('click',()=>{if(window.WFUpdate){WFUpdate.check(true);if(WFUpdate.open)WFUpdate.open()}else openModal('m-about')});
+  if($('homeCats'))$('homeCats').addEventListener('click',ev=>{const b=ev.target.closest('[data-hcat]');if(b)openStore(b.dataset.hcat)});
+  if($('homeTools'))$('homeTools').addEventListener('click',ev=>{const b=ev.target.closest('[data-htool]');if(b)runHomeTool(b.dataset.htool)});
+  if($('homeWhatsNew'))$('homeWhatsNew').addEventListener('click',ev=>{
+    const b=ev.target.closest('[data-wn]');if(!b)return;
+    const rows=$('homeWhatsNew')._rows;const row=rows&&rows[+b.dataset.wn];
+    if(row&&row[2])try{row[2]()}catch(e){toast('That tool is still loading')}
+  });
+  ['wfplus-ready','wfimport-ready','wfupdate'].forEach(ev=>window.addEventListener(ev,()=>{if(document.body.classList.contains('home-mode'))renderHome()}));
   $('homeShortcuts').addEventListener('click',()=>openModal('m-shortcuts'));
   $('homeHelp').addEventListener('click',()=>$('welcome').classList.add('open'));
   $('homeSearch').addEventListener('input',renderHome);
@@ -3957,5 +4150,8 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
 </script>
 <script src="studio-more.js"></script>
 <script src="studio-tools.js"></script>
+<script src="studio-import.js"></script>
+<script src="studio-plus.js"></script>
+<script src="studio-update.js"></script>
 </body>
 </html>
