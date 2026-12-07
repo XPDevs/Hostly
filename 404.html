@@ -1,114 +1,195 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Page not found · Hostly</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
-        
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: #ffffff;
-            color: #1a1d21;
-        }
-
-        .container {
-            max-width: 580px;
-            margin: 0 auto;
-            padding: 140px 24px;
-            text-align: center;
-        }
-
-        .error-code {
-            font-size: 64px;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            margin-bottom: 24px;
-            color: #0f172a;
-        }
-
-        .message-stack {
-            font-size: 16px;
-            line-height: 2;
-            color: #475569;
-            margin-bottom: 48px;
-        }
-
-        .message-stack p {
-            margin-bottom: 4px;
-        }
-
-        .action-group {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            align-items: center;
-        }
-
-        .btn-primary {
-            background-color: #0f172a;
-            color: white;
-            padding: 12px 28px;
-            border-radius: 8px;
-            font-weight: 500;
-            font-size: 15px;
-            transition: all 0.2s;
-        }
-
-        .btn-primary:hover {
-            background-color: #1e293b;
-            transform: translateY(-1px);
-        }
-
-        .secondary-links {
-            margin-top: 80px;
-            padding-top: 32px;
-            border-top: 1px solid #f1f5f9;
-            display: flex;
-            justify-content: center;
-            gap: 24px;
-            font-size: 13px;
-            color: #64748b;
-        }
-
-        .secondary-links a:hover {
-            color: #2563eb;
-            text-decoration: underline;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Page not found · WebForge Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101318'/%3E%3Cpath d='M8 10l4 13 4-9 4 9 4-13' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#101318;--ink2:#3d444f;--mu:#6d7480;--li:#9aa1ad;
+    --line:#e4e7ec;--line2:#d3d8e0;--bg:#f5f6f8;--sf:#fff;--sf2:#f8f9fb;
+    --ac:#2f5bea;--ac2:#2447c8;--acs:#edf1fe;--ab:#cfdbfb;
+    --ui:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --dp:"Bricolage Grotesque",Georgia,serif;
+    --mo:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sh:0 24px 70px rgba(16,24,40,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{min-height:100%}
+  body{
+    font-family:var(--ui);background:var(--bg);color:var(--ink);font-size:14px;
+    -webkit-font-smoothing:antialiased;display:flex;flex-direction:column;
+    background-image:radial-gradient(circle at 1px 1px,rgba(16,19,24,.055) 1px,transparent 0);
+    background-size:20px 20px;
+  }
+  a{color:inherit}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  .top{height:60px;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 22px;backdrop-filter:blur(10px);position:relative;z-index:2}
+  .brand{display:flex;align-items:center;gap:9px;text-decoration:none}
+  .brandmark{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center;color:#fff}
+  .brandname{font-family:var(--dp);font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .brandtag{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);background:var(--acs);padding:3px 6px;border-radius:4px}
+  .top .spacer{flex:1}
+  .topnav{display:flex;gap:2px}
+  .topnav a{height:30px;padding:0 10px;border-radius:6px;font-size:12px;font-weight:600;color:var(--mu);text-decoration:none;display:inline-flex;align-items:center}
+  .topnav a:hover{background:var(--sf2);color:var(--ink)}
+  .main{flex:1;display:flex;align-items:center;justify-content:center;padding:52px 22px}
+  .card{width:min(720px,100%);background:var(--sf);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
+  .card-top{padding:32px 34px 26px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#fff 0%,#f8f9fb 100%)}
+  .eyebrow{font-family:var(--mo);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin-bottom:10px}
+  .code{font-family:var(--dp);font-size:64px;font-weight:800;line-height:.9;letter-spacing:-.06em;color:var(--ink);margin-bottom:14px}
+  h1{font-family:var(--dp);font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.12;margin-bottom:8px}
+  .card-top p{font-size:13px;line-height:1.75;color:var(--mu);max-width:540px}
+  .card-body{padding:24px 34px 30px}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .btn{height:36px;padding:0 14px;border:1px solid var(--line);border-radius:8px;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:7px;text-decoration:none;transition:.15s}
+  .btn:hover{border-color:var(--line2);background:var(--sf2)}
+  .btn.primary{background:var(--ac);border-color:var(--ac);color:#fff}
+  .btn.primary:hover{background:var(--ac2);border-color:var(--ac2)}
+  .links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .link{border:1px solid var(--line);border-radius:9px;padding:10px 12px;text-decoration:none;background:var(--sf);transition:.15s}
+  .link:hover{border-color:var(--ab);background:var(--acs)}
+  .link b{display:block;font-size:12px;margin-bottom:2px}
+  .link span{display:block;font-size:10.5px;line-height:1.5;color:var(--mu)}
+  .status{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;font-size:10.5px;color:var(--li)}
+  .status i{width:6px;height:6px;border-radius:50%;background:var(--ac);display:block;flex:none}
+  .loading{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mu)}
+  .spinner{width:14px;height:14px;border:2px solid var(--ab);border-right-color:var(--ac);border-radius:50%;animation:spin .8s linear infinite;flex:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hide{display:none !important}
+  .foot{padding:0 22px 22px;text-align:center;font-size:10.5px;color:var(--li)}
+  .foot a{color:var(--mu);text-decoration:none;margin:0 6px}
+  .foot a:hover{color:var(--ink);text-decoration:underline}
+  @media (max-width:620px){
+    .top{padding:0 14px}.topnav{display:none}.card-top,.card-body{padding-left:20px;padding-right:20px}
+    .code{font-size:52px}.links{grid-template-columns:1fr}.main{padding:28px 12px}.foot{padding:0 12px 16px}
+  }
+  @media (prefers-reduced-motion:reduce){.spinner{animation:none}}
+</style>
 </head>
 <body>
 
-    <div class="container">
-        
-        <h1 class="error-code">404</h1>
-        
-        <div class="message-stack">
-            <p>The resource you are looking for isn't here.</p>
-            <p>This usually happens if a link is broken.</p>
-            <p>The content may have been moved elsewhere within Hostly.</p>
-        </div>
+<header class="top">
+  <a class="brand" href="index" data-app-link="index">
+    <span class="brandmark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="12" r="2"/></svg></span>
+    <span class="brandname">WebForge</span>
+    <span class="brandtag">Studio</span>
+  </a>
+  <span class="spacer"></span>
+  <nav class="topnav" aria-label="Primary">
+    <a href="index" data-app-link="index">Websites</a>
+    <a href="store" data-app-link="store">Templates</a>
+    <a href="guide" data-app-link="guide">Guide</a>
+  </nav>
+</header>
 
-        <div class="action-group">
-            <a href="/" class="btn-primary">Return to Dashboard</a>
-            <button onclick="window.history.back()" class="text-sm font-medium text-slate-400 hover:text-slate-800 transition-colors">
-                Go back to previous page
-            </button>
-        </div>
-
-        <nav class="secondary-links">
-            <a href="/status">Network Status</a>
-            <a href="/docs">Support Docs</a>
-            <a href="/contact">Get Help</a>
-        </nav>
-
-        <div class="mt-8 text-[11px] text-slate-300 font-medium tracking-tight flex justify-center gap-4">
-            <p>&copy; 2026 Hostly</p>
-            <p>&copy; 2026 XPDevs</p>
-        </div>
+<main class="main">
+  <section class="card" aria-live="polite">
+    <div class="card-top">
+      <div class="eyebrow" id="eyebrow">Page not found</div>
+      <div class="code" id="code">404</div>
+      <h1 id="headline">That page is not here.</h1>
+      <p id="copy">The address may be misspelled, moved, or from an older version of the studio. The three links below take you back to somewhere useful.</p>
     </div>
+    <div class="card-body">
+      <div id="loading" class="loading"><span class="spinner" aria-hidden="true"></span><span id="loadingText">Looking for this page…</span></div>
+      <div id="content" class="hide">
+        <div class="actions">
+          <a class="btn primary" href="index" data-app-link="index">Open the studio</a>
+          <a class="btn" href="store" data-app-link="store">Browse templates</a>
+          <a class="btn" href="guide" data-app-link="guide">Read the guide</a>
+        </div>
+        <div class="links">
+          <a class="link" href="index" data-app-link="index"><b>Your websites</b><span>Open saved projects, imports and exports.</span></a>
+          <a class="link" href="store" data-app-link="store"><b>Template store</b><span>Start from a finished, editable website.</span></a>
+          <a class="link" href="guide" data-app-link="guide"><b>Studio guide</b><span>Learn the editor from first page to publish.</span></a>
+        </div>
+        <div class="status"><i aria-hidden="true"></i><span>No account, no tracking, no server. Everything runs in this browser.</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>WebForge Studio by XPDevs</span>
+  <span><a href="index" data-app-link="index">Websites</a><a href="store" data-app-link="store">Templates</a><a href="guide" data-app-link="guide">Guide</a></span>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var pages = { index: 'index.html', store: 'store.html', guide: 'guide.html' };
+  var path = location.pathname.replace(/\/+$/, '');
+  var last = path.split('/').pop() || '';
+  var name = last.replace(/\.html?$/i, '');
+  var dir = path.slice(0, path.lastIndexOf('/') + 1) || '/';
+  var base = new URL(dir, location.origin);
+  var loading = document.getElementById('loading');
+  var content = document.getElementById('content');
+  var loadingText = document.getElementById('loadingText');
+  var eyebrow = document.getElementById('eyebrow');
+  var code = document.getElementById('code');
+  var headline = document.getElementById('headline');
+  var copy = document.getElementById('copy');
+
+  function setLinks() {
+    var links = document.querySelectorAll('[data-app-link]');
+    for (var i = 0; i < links.length; i++) {
+      var key = links[i].getAttribute('data-app-link');
+      if (!pages[key]) continue;
+      links[i].setAttribute('href', new URL(key, base).pathname);
+    }
+  }
+
+  function showNotFound(message) {
+    loading.classList.add('hide');
+    content.classList.remove('hide');
+    if (message) {
+      loadingText.textContent = message;
+      eyebrow.textContent = 'Page not found';
+      code.textContent = '404';
+      headline.textContent = 'That page is not here.';
+      copy.textContent = 'The address may be misspelled, moved, or from an older version of the studio. The links below take you back to somewhere useful.';
+    }
+  }
+
+  setLinks();
+
+  if (!pages[name]) {
+    showNotFound('');
+    return;
+  }
+
+  // Keep the address bar clean while the real .html file is loaded underneath.
+  try {
+    var cleanPath = new URL(name, base).pathname;
+    history.replaceState(null, '', cleanPath + location.search + location.hash);
+  } catch (e) { /* ignore */ }
+
+  var target = new URL(pages[name], base);
+  loadingText.textContent = 'Opening ' + name + '…';
+
+  fetch(target.href, { cache: 'no-store', credentials: 'same-origin' })
+    .then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.text();
+    })
+    .then(function (html) {
+      if (!html || !/<html[\s>]/i.test(html)) throw new Error('The page was empty.');
+      document.open();
+      document.write(html);
+      document.close();
+    })
+    .catch(function (error) {
+      // If a clean URL cannot be resolved, show the useful 404 instead of a blank page.
+      if (typeof window !== 'undefined' && window.console && console.warn) console.warn('WebForge clean URL fallback failed:', error);
+      showNotFound('This page could not be opened.');
+    });
+})();
+</script>
 
 </body>
 </html>

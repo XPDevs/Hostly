@@ -1,5 +1,5 @@
 /* WebForge Studio, production tools.
-   Collections, code, site import, motion, SVG and image studios, languages,
+   Collections, code, motion, SVG and image studios, languages,
    form endpoints, layout presets and the deployment assistant.
    Loaded after studio-more.js. Everything stays in this browser. */
 (function () {
@@ -42,7 +42,6 @@
     ['packs', 'Content packs', 'Ready written sections that drop into the current page.'],
     ['content', 'Content collections', 'Write structured content once and place it on any page.'],
     ['code', 'Code editor', 'Site CSS, head tags, page CSS and a body script.'],
-    ['import', 'Import a site', 'Bring an existing HTML file in as editable pages.'],
     ['motion', 'Motion timeline', 'Delay, duration and easing for every block.'],
     ['svg', 'SVG studio', 'Draw a shape, tune it and place it on the page.'],
     ['image', 'Image studio', 'Crop, resize, rotate and tune a picture locally.'],
@@ -54,7 +53,7 @@
   var OPENERS = {};
 
   function openHub() {
-    var o = sheet('wfTools', 'Studio tools', 'Eleven local tools for content, code, motion, media and publishing. Nothing is uploaded.', true);
+    var o = sheet('wfTools', 'Studio tools', 'Ten local tools for content, code, motion, media and publishing. Nothing is uploaded.', true);
     bodyOf(o).innerHTML = '<div class="tool-grid">' + TOOLS.map(function (t) {
       return '<button type="button" class="tool-card" data-tool="' + t[0] + '"><b>' + esc(t[1]) + '</b><span>' + esc(t[2]) + '</span></button>';
     }).join('') + '</div>' +
@@ -454,7 +453,6 @@
       }).catch(function (err) { notify('That file could not be read'); });
     });
   }
-  OPENERS.import = openImport;
 
   /* ---------- motion timeline ---------- */
   var MOTION = [
@@ -1160,7 +1158,6 @@
         { g: 'Tools', l: 'Content packs', k: '', r: openPacks },
         { g: 'Tools', l: 'Content collections', k: '', r: openContent },
         { g: 'Tools', l: 'Code editor', k: '', r: openCode },
-        { g: 'Tools', l: 'Import an existing site', k: '', r: openImport },
         { g: 'Tools', l: 'Motion timeline', k: '', r: openMotion },
         { g: 'Tools', l: 'SVG studio', k: '', r: openSvg },
         { g: 'Tools', l: 'Image studio', k: '', r: openImage },
@@ -1170,7 +1167,7 @@
         { g: 'Tools', l: 'Deployment assistant', k: '', r: openDeploy }
       );
     }
-    window.WFTools = { hub: openHub, content: openContent, code: openCode, importSite: openImport, motion: openMotion, svg: openSvg, image: openImage, languages: openLanguages, forms: openForms, layout: openLayout, deploy: openDeploy, reflow: reflow, setLanguage: setLanguage };
+    window.WFTools = { hub: openHub, content: openContent, code: openCode, motion: openMotion, svg: openSvg, image: openImage, languages: openLanguages, forms: openForms, layout: openLayout, deploy: openDeploy, reflow: reflow, setLanguage: setLanguage };
     window.__wfToolsReady = true;
   }
   if (window.__wfReady) install();

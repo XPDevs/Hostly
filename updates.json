@@ -1,11 +1,12 @@
 {
-  "version": "3.1.0",
-  "build": "2026.12.07.1",
+  "version": "3.2.0",
+  "build": "2026.12.07.2",
   "channel": "stable",
   "released": "2026-12-07",
   "notes": [
-    { "type": "new", "text": "Studio+ tools, more templates, better imports and resizing" },
-    { "type": "improved", "text": "Homepage, HTML and project imports" }
+    { "type": "new", "text": "A full desktop guide, clean navigation URLs and a redesigned landing page" },
+    { "type": "new", "text": "Publishing studio, responsive rules, blog, search, storefront and form tools" },
+    { "type": "improved", "text": "Landing page clarity, imports, performance and accessibility" }
   ],
   "minVersion": "3.0.0"
 }

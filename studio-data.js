@@ -92,6 +92,38 @@ const D=(e,cls,inner)=>`<div class="wfc"><div class="${cls||''}" style="${cs(e)}
 const T=(e,tag,inner)=>`<div class="wfc"><${tag} style="${cs(e)}">${inner}</${tag}></div>`;
 const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 
+/* Inline rich text is allowed only through this small allowlist. */
+function richHtml(value){
+  let s=String(value==null?'':value);
+  s=s.replace(/<\s*(script|style|iframe|object|embed)[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi,'');
+  s=s.replace(/<\s*(script|style|iframe|object|embed)[^>]*\/?\s*>/gi,'');
+  s=s.replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi,'');
+  s=s.replace(/javascript\s*:/gi,'');
+  s=s.replace(/<(\/?)(b|strong|i|em|u|a|mark|code|br)(\s[^>]*)?>/gi,(m,close,tag,attrs)=>{
+    const t=String(tag||'').toLowerCase();
+    if(close) return '</'+t+'>';
+    if(t==='br') return '<br>';
+    let keep='';
+    if(t==='a'&&attrs){
+      const h=attrs.match(/\shref\s*=\s*("([^"]*)"|'([^']*)')/i);
+      const href=h?(h[2]||h[3]||''):'';
+      if(href&&!/^(javascript|data):/i.test(href)) keep+=' href="'+esc(href)+'"';
+      const tt=attrs.match(/\stitle\s*=\s*("([^"]*)"|'([^']*)')/i);
+      const title=tt?(tt[2]||tt[3]||''):'';
+      if(title) keep+=' title="'+esc(title)+'"';
+    }
+    return '<'+t+keep+'>';
+  });
+  s=s.replace(/<(?!\/?(?:b|strong|i|em|u|a|mark|code|br)\b)[^>]*>/gi,'');
+  return s;
+}
+function richText(e,fallback){
+  return (e&&e.rich)?richHtml(e.rich):esc((e&&e.text)!=null?e.text:(fallback||''));
+}
+function richHeading(e,tag,fallback,cls){
+  return `<div class="wfc"><${tag}${cls?' class="'+cls+'"':''} style="${cs(e)}">${richText(e,fallback)}</${tag}></div>`;
+}
+
 /* ---------- Blocks ---------- */
 const REG={};
 
@@ -210,12 +242,12 @@ REG.switchRow={cat:'Interactive',tag:'div',ic:'SWT',lb:'Switch rows',d:{w:420,h:
 REG.toggleChip={cat:'Interactive',tag:'div',ic:'CHP',lb:'Chip group',d:{w:420,h:'auto',text:'Monthly|Yearly'},html:e=>D(e,'row gap8',split(e,'Monthly|Yearly').map((i,n)=>`<span class="tag" style="${n===0?'background:var(--wf-ink);color:#fff;border-color:var(--wf-ink)':''}">${i.trim()}</span>`).join(''))};
 
 /* Forms */
-REG.formContact={cat:'Forms',tag:'form',ic:'FRM',lb:'Contact form',d:{w:520,h:'auto',text:'Start a conversation'},html:e=>D(e,'card',`<h3 style="font-size:21px;margin-bottom:4px">${e.text||'Start a conversation'}</h3><p class="muted fs13 mb16">Tell us what you are building and we will reply within one working day.</p><label class="label">Full name</label><input class="input" placeholder="Your name" style="margin-bottom:12px"><label class="label">Email</label><input class="input" type="email" placeholder="you@company.com" style="margin-bottom:12px"><label class="label">Project detail</label><textarea class="textarea" placeholder="A short description" style="margin-bottom:14px"></textarea><button class="btn wide" type="button">Send message</button>`)};
+REG.formContact={cat:'Forms',tag:'form',ic:'FRM',lb:'Contact form',d:{w:520,h:'auto',text:'Start a conversation'},html:e=>D(e,'card',`<h3 style="font-size:21px;margin-bottom:4px">${e.text||'Start a conversation'}</h3><p class="muted fs13 mb16">Tell us what you are building and we will reply within one working day.</p><label class="label">Full name</label><input class="input" type="text" placeholder="Your name" style="margin-bottom:12px"><label class="label">Email</label><input class="input" type="email" placeholder="you@company.com" style="margin-bottom:12px"><label class="label">Project detail</label><textarea class="textarea" placeholder="A short description" style="margin-bottom:14px"></textarea><button class="btn wide" type="button">Send message</button>`)};
 REG.formLogin={cat:'Forms',tag:'form',ic:'LGN',lb:'Login form',d:{w:400,h:'auto',text:'Welcome back'},html:e=>D(e,'card',`<h3 style="font-size:20px;margin-bottom:4px">${e.text||'Welcome back'}</h3><p class="muted fs13 mb16">Sign in to continue to your workspace.</p><label class="label">Email</label><input class="input" type="email" placeholder="you@company.com" style="margin-bottom:12px"><label class="label">Password</label><input class="input" type="password" placeholder="Your password" style="margin-bottom:10px"><div class="row between mb16"><span class="tiny">Remember me</span><a href="#" class="tiny">Forgot password</a></div><button class="btn wide" type="button">Sign in</button>`)};
 REG.formSignup={cat:'Forms',tag:'form',ic:'SGN',lb:'Signup form',d:{w:420,h:'auto',text:'Create your account'},html:e=>D(e,'card',`<h3 style="font-size:20px;margin-bottom:4px">${e.text||'Create your account'}</h3><p class="muted fs13 mb16">Free for fourteen days. No card required.</p><div class="g2"><div><label class="label">First name</label><input class="input" placeholder="Dana"></div><div><label class="label">Last name</label><input class="input" placeholder="Whitfield"></div></div><div class="mt12"><label class="label">Work email</label><input class="input" type="email" placeholder="you@company.com"></div><div class="mt12 mb16"><label class="label">Password</label><input class="input" type="password" placeholder="Eight characters minimum"></div><button class="btn wide" type="button">Create account</button>`)};
 REG.formNewsletter={cat:'Forms',tag:'form',ic:'NWS',lb:'Newsletter form',d:{w:520,h:'auto',text:'A short letter on design and craft, once a month.'},html:e=>D(e,'card tint',`<h3 style="font-size:19px;margin-bottom:5px">Stay in the loop</h3><p class="muted fs13 mb16">${e.text||''}</p><div class="row gap8"><input class="input" type="email" placeholder="you@company.com"><button class="btn" type="button">Subscribe</button></div>`)};
 REG.formPayment={cat:'Forms',tag:'form',ic:'PAY',lb:'Payment form',d:{w:460,h:'auto',text:'Payment detail'},html:e=>D(e,'card',`<div class="row between mb16"><h3 style="font-size:18px">${e.text||'Payment detail'}</h3><span class="badge ok">Secure</span></div><label class="label">Cardholder name</label><input class="input" placeholder="Name on card" style="margin-bottom:12px"><label class="label">Card number</label><input class="input" placeholder="4242 4242 4242 4242" style="margin-bottom:12px"><div class="g2"><div><label class="label">Expiry</label><input class="input" placeholder="09 / 28"></div><div><label class="label">CVC</label><input class="input" placeholder="123"></div></div><button class="btn wide mt12" type="button">Pay 49.00</button>`)};
-REG.formBooking={cat:'Forms',tag:'form',ic:'BKG',lb:'Booking form',d:{w:480,h:'auto',text:'Book a session'},html:e=>D(e,'card',`<h3 style="font-size:19px;margin-bottom:12px">${e.text||'Book a session'}</h3><label class="label">Full name</label><input class="input" placeholder="Your name" style="margin-bottom:10px"><label class="label">Email</label><input class="input" type="email" placeholder="you@company.com" style="margin-bottom:10px"><div class="g2"><div><label class="label">Date</label><input class="input" type="date"></div><div><label class="label">People</label><select class="select"><option>One</option><option>Two</option><option>Four</option></select></div></div><button class="btn wide mt12" type="button">Reserve</button>`)};
+REG.formBooking={cat:'Forms',tag:'form',ic:'BKG',lb:'Booking form',d:{w:480,h:'auto',text:'Book a session'},html:e=>D(e,'card',`<h3 style="font-size:19px;margin-bottom:12px">${e.text||'Book a session'}</h3><label class="label">Full name</label><input class="input" type="text" placeholder="Your name" style="margin-bottom:10px"><label class="label">Email</label><input class="input" type="email" placeholder="you@company.com" style="margin-bottom:10px"><div class="g2"><div><label class="label">Date</label><input class="input" type="date"></div><div><label class="label">People</label><select class="select"><option>One</option><option>Two</option><option>Four</option></select></div></div><button class="btn wide mt12" type="button">Reserve</button>`)};
 REG.formFeedback={cat:'Forms',tag:'form',ic:'FBK',lb:'Feedback form',d:{w:480,h:'auto',text:'How did we do'},html:e=>D(e,'card',`<h3 style="font-size:19px;margin-bottom:4px">${e.text||'How did we do'}</h3><p class="muted fs13 mb16">Your notes shape the next release.</p><div class="row gap8 mb16"><span class="stars">&starf;&starf;&starf;&starf;&starf;</span><span class="tiny">Tap a rating</span></div><textarea class="textarea" placeholder="What worked, what did not" style="margin-bottom:12px"></textarea><button class="btn" type="button">Send feedback</button>`)};
 REG.searchField={cat:'Forms',tag:'div',ic:'SRH',lb:'Search field',d:{w:440,h:'auto',placeholder:'Search articles'},html:e=>D(e,'',`<div class="row" style="border:1px solid var(--wf-line);border-radius:99px;padding:5px 6px 5px 16px;background:#fff"><input class="input" placeholder="${e.placeholder||'Search articles'}" style="border:0;padding:6px 0;background:none"><button class="btn sm" type="button">Search</button></div>`)};
 REG.inputText={cat:'Forms',tag:'div',ic:'INP',lb:'Text input',d:{w:360,h:'auto',text:'Email address',placeholder:'you@company.com'},html:e=>D(e,'',`<label class="label">${e.text||'Email address'}</label><input class="input" placeholder="${e.placeholder||'you@company.com'}">`)};
@@ -227,7 +259,7 @@ REG.rangeField={cat:'Forms',tag:'div',ic:'RNG',lb:'Range slider',d:{w:380,h:'aut
 REG.fileUpload={cat:'Forms',tag:'div',ic:'UPL',lb:'File upload',d:{w:400,h:'auto',text:'Drop a file here or browse'},html:e=>D(e,'dashed',`<div class="mono up muted mb8">Upload</div><p class="fs13">${e.text||'Drop a file here or browse'}</p><p class="tiny mt12">PNG, JPG or PDF up to 10 MB</p>`)};
 REG.quantity={cat:'Forms',tag:'div',ic:'QTY',lb:'Quantity stepper',d:{w:200,h:'auto',text:'1'},html:e=>D(e,'',`<div class="row" style="border:1px solid var(--wf-line);border-radius:8px;overflow:hidden;width:fit-content"><button type="button" style="width:34px;height:34px;background:var(--wf-tint);display:grid;place-items:center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button><span style="width:44px;text-align:center;font-weight:600;font-size:13px">${e.text||'1'}</span><button type="button" style="width:34px;height:34px;background:var(--wf-tint)">+</button></div>`)};
 REG.otp={cat:'Forms',tag:'div',ic:'OTP',lb:'Code input',d:{w:320,h:'auto',text:'Verify your email'},html:e=>D(e,'',`<p class="fs13 w600 mb8">${e.text||'Verify your email'}</p><div class="row gap8">${[0,1,2,3].map(i=>`<input class="input" maxlength="1" style="width:44px;height:48px;text-align:center;font-family:var(--wf-mono);font-size:17px">`).join('')}</div><p class="tiny mt12">We sent a four digit code to your inbox.</p>`)};
-REG.formTwoCol={cat:'Forms',tag:'form',ic:'F2C',lb:'Two column form',d:{w:760,h:'auto',text:'Request a demo'},html:e=>D(e,'card',`<h3 style="font-size:20px;margin-bottom:12px">${e.text||'Request a demo'}</h3><div class="g2"><div><label class="label">Full name</label><input class="input" placeholder="Your name"></div><div><label class="label">Company</label><input class="input" placeholder="Company name"></div></div><div class="g2 mt12"><div><label class="label">Email</label><input class="input" type="email" placeholder="you@company.com"></div><div><label class="label">Team size</label><select class="select"><option>One to ten</option><option>Eleven to fifty</option></select></div></div><div class="mt12"><label class="label">What would you like to see</label><textarea class="textarea" placeholder="A short note"></textarea></div><button class="btn mt12" type="button">Request demo</button>`)};
+REG.formTwoCol={cat:'Forms',tag:'form',ic:'F2C',lb:'Two column form',d:{w:760,h:'auto',text:'Request a demo'},html:e=>D(e,'card',`<h3 style="font-size:20px;margin-bottom:12px">${e.text||'Request a demo'}</h3><div class="g2"><div><label class="label">Full name</label><input class="input" type="text" placeholder="Your name"></div><div><label class="label">Company</label><input class="input" placeholder="Company name"></div></div><div class="g2 mt12"><div><label class="label">Email</label><input class="input" type="email" placeholder="you@company.com"></div><div><label class="label">Team size</label><select class="select"><option>One to ten</option><option>Eleven to fifty</option></select></div></div><div class="mt12"><label class="label">What would you like to see</label><textarea class="textarea" placeholder="A short note"></textarea></div><button class="btn mt12" type="button">Request demo</button>`)};
 
 /* Tables */
 REG.table={cat:'Tables',tag:'table',ic:'TBL',lb:'Data table',d:{w:820,h:'auto'},html:e=>D(e,'table-wrap',`<table><thead><tr><th>Customer</th><th>Plan</th><th>Status</th><th>Spend</th></tr></thead><tbody><tr><td>Northwind Labs</td><td>Growth</td><td><span class="badge ok">Active</span></td><td>$1,240</td></tr><tr><td>Acme Studio</td><td>Starter</td><td><span class="badge ok">Active</span></td><td>$420</td></tr><tr><td>Lumen Group</td><td>Enterprise</td><td><span class="badge warn">Review</span></td><td>$4,800</td></tr><tr><td>Orbit Systems</td><td>Growth</td><td><span class="badge ok">Active</span></td><td>$980</td></tr></tbody></table>`)};
@@ -447,8 +479,8 @@ REG.funnelChart={cat:'Data',tag:'div',ic:'FNL',lb:'Funnel chart',d:{w:480,h:'aut
 REG.tableCompact={cat:'Data',tag:'div',ic:'TBC',lb:'Compact table',d:{w:560,h:'auto'},html:e=>D(e,'table-wrap',`<table><thead><tr><th>Source</th><th>Sessions</th><th>Rate</th></tr></thead><tbody><tr><td>Organic</td><td>4,280</td><td>4.2%</td></tr><tr><td>Direct</td><td>2,140</td><td>3.8%</td></tr><tr><td>Social</td><td>1,860</td><td>2.1%</td></tr><tr><td>Email</td><td>940</td><td>6.4%</td></tr></tbody></table>`)};
 
 /* Forms, second set */
-REG.contactSplit={cat:'Forms',tag:'section',ic:'CTS',lb:'Contact split',d:{w:1000,h:'auto',text:'Tell us about the project|We reply within one working day.|hello@aster.studio|+44 20 7946 0134|London, United Kingdom'},html:e=>{const l=(e.text||'').split('\n');return D(e,'split',`<div class="pad" style="padding:34px;background:var(--wf-tint)"><div class="eyebrow mb8">Contact</div><h2 style="font-size:30px;margin-bottom:8px">${l[0]||''}</h2><p class="muted fs13 mb16">${l[1]||''}</p><div class="col gap8 fs13"><span>${l[2]||''}</span><span>${l[3]||''}</span><span class="muted">${l[4]||''}</span></div><div class="note mt20"><span class="ni">i</span><span>This form is visual. Connect it to your own form service before publishing.</span></div></div><div class="pad" style="padding:34px"><label class="label">Name</label><input class="input" placeholder="Your name" style="margin-bottom:12px"><label class="label">Email</label><input class="input" type="email" placeholder="you@example.com" style="margin-bottom:12px"><label class="label">Budget</label><select class="select" style="margin-bottom:12px"><option>Under 5,000</option><option>5,000 to 15,000</option><option>Over 15,000</option></select><label class="label">Project detail</label><textarea class="textarea" placeholder="What are you making?"></textarea><button class="btn wide mt12" type="button">Send enquiry</button></div>`)}};
-REG.applicationForm={cat:'Forms',tag:'form',ic:'APF',lb:'Application form',d:{w:640,h:'auto',text:'Apply for this role|Senior product designer'},html:e=>{const l=(e.text||'').split('\n');return D(e,'card',`<div class="row between mb16"><div><h3 style="font-size:20px">${l[0]||''}</h3><p class="tiny" style="margin-top:3px">${l[1]||''}</p></div><span class="badge">Remote</span></div><div class="g2"><div><label class="label">Full name</label><input class="input" placeholder="Your name"></div><div><label class="label">Email</label><input class="input" type="email" placeholder="you@example.com"></div></div><div class="mt12"><label class="label">Portfolio</label><input class="input" placeholder="https://"></div><div class="mt12"><label class="label">Why this role</label><textarea class="textarea" placeholder="A short note"></textarea></div><div class="mt12"><label class="label">CV</label><div class="dashed"><p class="fs12">Drop a PDF here or browse</p></div></div><button class="btn wide mt12" type="button">Send application</button>`)}};
+REG.contactSplit={cat:'Forms',tag:'section',ic:'CTS',lb:'Contact split',d:{w:1000,h:'auto',text:'Tell us about the project|We reply within one working day.|hello@aster.studio|+44 20 7946 0134|London, United Kingdom'},html:e=>{const l=(e.text||'').split('\n');return D(e,'split',`<div class="pad" style="padding:34px;background:var(--wf-tint)"><div class="eyebrow mb8">Contact</div><h2 style="font-size:30px;margin-bottom:8px">${l[0]||''}</h2><p class="muted fs13 mb16">${l[1]||''}</p><div class="col gap8 fs13"><span>${l[2]||''}</span><span>${l[3]||''}</span><span class="muted">${l[4]||''}</span></div><div class="note mt20"><span class="ni">i</span><span>This form is visual. Connect it to your own form service before publishing.</span></div></div><div class="pad" style="padding:34px"><label class="label">Name</label><input class="input" type="text" placeholder="Your name" style="margin-bottom:12px"><label class="label">Email</label><input class="input" type="email" placeholder="you@example.com" style="margin-bottom:12px"><label class="label">Budget</label><select class="select" style="margin-bottom:12px"><option>Under 5,000</option><option>5,000 to 15,000</option><option>Over 15,000</option></select><label class="label">Project detail</label><textarea class="textarea" placeholder="What are you making?"></textarea><button class="btn wide mt12" type="button">Send enquiry</button></div>`)}};
+REG.applicationForm={cat:'Forms',tag:'form',ic:'APF',lb:'Application form',d:{w:640,h:'auto',text:'Apply for this role|Senior product designer'},html:e=>{const l=(e.text||'').split('\n');return D(e,'card',`<div class="row between mb16"><div><h3 style="font-size:20px">${l[0]||''}</h3><p class="tiny" style="margin-top:3px">${l[1]||''}</p></div><span class="badge">Remote</span></div><div class="g2"><div><label class="label">Full name</label><input class="input" type="text" placeholder="Your name"></div><div><label class="label">Email</label><input class="input" type="email" placeholder="you@example.com"></div></div><div class="mt12"><label class="label">Portfolio</label><input class="input" placeholder="https://"></div><div class="mt12"><label class="label">Why this role</label><textarea class="textarea" placeholder="A short note"></textarea></div><div class="mt12"><label class="label">CV</label><div class="dashed"><p class="fs12">Drop a PDF here or browse</p></div></div><button class="btn wide mt12" type="button">Send application</button>`)}};
 REG.surveyForm={cat:'Forms',tag:'form',ic:'SVY',lb:'Survey form',d:{w:560,h:'auto',text:'How was the workshop'},html:e=>D(e,'card',`<h3 style="font-size:19px;margin-bottom:4px">${e.text||''}</h3><p class="muted fs12 mb16">Four questions, about two minutes.</p><div class="col gap12">${['The content was useful','The pace was right','I would recommend it','I can apply this at work'].map((q,i)=>`<div><p class="fs12 w600 mb8">${i+1}. ${q}</p><div class="row gap6">${[1,2,3,4,5].map(n=>`<span class="tag" style="${n===4?'background:var(--wf-ac);color:#fff;border-color:var(--wf-ac)':''}">${n}</span>`).join('')}</div></div>`).join('')}</div><textarea class="textarea mt12" placeholder="Anything else"></textarea><button class="btn mt12" type="button">Send answers</button>`)};
 
 /* Interactive extras */
@@ -458,6 +490,350 @@ REG.detailsGrid={cat:'Interactive',tag:'div',ic:'DTG',lb:'Detail cards',d:{w:100
 REG.logoMarquee={cat:'Sections',tag:'div',ic:'LGM',lb:'Logo marquee',d:{w:1100,h:'auto',text:'Northwind|Acme|Lumen|Orbit|Vector|Helio|Aster|Field'},html:e=>D(e,'',`<div style="padding:24px 0;border-top:1px solid var(--wf-line);border-bottom:1px solid var(--wf-line);overflow:hidden"><div class="logo-strip" style="opacity:.55">${split(e,'Northwind|Acme|Lumen|Orbit|Vector|Helio|Aster|Field').map(t=>`<span>${t.trim()}</span>`).join('')}</div></div>`)};
 REG.trustStrip={cat:'Trust',tag:'div',ic:'TRS',lb:'Trust strip',d:{w:900,h:'auto',text:'No account needed|Everything is local|Export any time'},html:e=>D(e,'',`<div class="row between wrap" style="padding:16px 0;border-top:1px solid var(--wf-line);border-bottom:1px solid var(--wf-line)">${split(e,'No account needed|Everything is local|Export any time').map(t=>`<span class="row gap8"><span class="badge ok" style="padding:2px 5px">&#10003;</span><span class="fs12">${t.trim()}</span></span>`).join('')}</div>`)};
 REG.pricingEnterprise={cat:'Components',tag:'div',ic:'PRE',lb:'Enterprise plan',d:{w:760,h:'auto',text:'Enterprise|For organisations with procurement, security reviews and a long memory.|Custom|Annual agreement|Talk to sales'},html:e=>{const l=(e.text||'').split('\n');return D(e,'card',`<div class="row between wrap gap20"><div style="max-width:440px"><span class="badge">Enterprise</span><h3 style="font-size:26px;margin:10px 0 6px">${l[0]||''}</h3><p class="muted fs13" style="line-height:1.7">${l[1]||''}</p><div class="row wrap gap8 mt16">${['SSO','Audit log','Custom terms','Priority support'].map(t=>`<span class="tag">${t}</span>`).join('')}</div></div><div style="text-align:right"><div class="price">${l[2]||'Custom'}<span>${l[3]||''}</span></div><a class="btn mt12" href="#">${l[4]||'Talk to sales'}</a></div></div>`)}};
+
+/* ============================================================
+   Working interactive blocks and the exported-site runtime
+   ============================================================ */
+
+const RUNTIME_CSS = `
+.wf-nav{position:relative;display:flex;align-items:center;gap:22px;padding:16px 24px;z-index:30;border-bottom:1px solid var(--wf-line)}
+.wf-nav.wf-stuck{position:sticky;top:0;background:var(--wf-bg,#fff);box-shadow:0 6px 22px rgba(16,24,40,.09)}
+.wf-nav .wf-brand{font-family:var(--wf-head);font-weight:800;font-size:17px;letter-spacing:-.02em;text-decoration:none;color:inherit;flex:1;min-width:0}
+.wf-nav .wf-nav-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.wf-nav .wf-nav-links a{font-size:12.5px;font-weight:500;color:inherit;text-decoration:none;opacity:.82;white-space:nowrap}
+.wf-nav .wf-nav-links a:hover{opacity:1;color:var(--wf-ac)}
+.wf-nav .wf-nav-links .btn{opacity:1}
+.wf-nav-toggle{display:none;width:36px;height:34px;border:1px solid var(--wf-line);border-radius:7px;background:transparent;color:inherit;align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:0}
+.wf-nav-toggle span{display:block;width:15px;height:1.5px;background:currentColor;border-radius:2px}
+.wf-nav.wf-open .wf-nav-toggle span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.wf-nav.wf-open .wf-nav-toggle span:nth-child(2){opacity:0}
+.wf-nav.wf-open .wf-nav-toggle span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+.wf-tabs{display:block}
+.wf-tabs .wf-tablist{display:flex;gap:2px;border-bottom:1px solid var(--wf-line);margin-bottom:16px;flex-wrap:wrap}
+.wf-tabs [role="tab"]{border:0;background:none;padding:10px 12px;font:600 13px var(--wf-body);color:var(--wf-mu);border-bottom:2px solid transparent;cursor:pointer}
+.wf-tabs [role="tab"][aria-selected="true"]{color:var(--wf-ac);border-bottom-color:var(--wf-ac)}
+.wf-tabs [role="tab"]:focus-visible{outline:2px solid var(--wf-ac);outline-offset:2px}
+.wf-tabs .wf-tab-panel{padding:2px 0}
+.wf-tabs-v{display:grid;grid-template-columns:190px minmax(0,1fr);gap:0;border:1px solid var(--wf-line);border-radius:var(--wf-r);overflow:hidden;background:#fff}
+.wf-tabs-v .wf-tablist{display:flex;flex-direction:column;border:0;background:var(--wf-tint);padding:10px;margin:0;gap:2px}
+.wf-tabs-v [role="tab"]{text-align:left;border:0;border-radius:5px;padding:9px 10px;border-bottom:0;font-size:12px}
+.wf-tabs-v [role="tab"][aria-selected="true"]{background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.06);color:var(--wf-ink)}
+.wf-tabs-v .wf-tab-panel{padding:22px}
+.wf-carousel{position:relative;border-radius:var(--wf-r);overflow:hidden;background:#101318}
+.wf-carousel .wf-slides{position:relative;aspect-ratio:16/9;min-height:220px}
+.wf-carousel .wf-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .35s ease;pointer-events:none}
+.wf-carousel .wf-slide.wf-on{opacity:1;pointer-events:auto}
+.wf-carousel .wf-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.wf-carousel .wf-slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px;background:linear-gradient(0deg,rgba(16,19,24,.78),transparent);color:#fff}
+.wf-carousel .wf-slide h3{font-size:24px;color:#fff;margin:0 0 4px}
+.wf-carousel .wf-slide p{font-size:12px;opacity:.84}
+.wf-carousel button.wf-prev,.wf-carousel button.wf-next{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(16,19,24,.6);color:#fff;display:grid;place-items:center;z-index:2;font-size:17px;line-height:1}
+.wf-carousel button.wf-prev{left:12px}.wf-carousel button.wf-next{right:12px}
+.wf-carousel .wf-dots{display:flex;justify-content:center;gap:6px;padding:10px 0}
+.wf-carousel .wf-dots button{width:7px;height:7px;border-radius:50%;border:0;background:rgba(255,255,255,.45);padding:0}
+.wf-carousel .wf-dots button[aria-current="true"]{width:18px;border-radius:4px;background:var(--wf-ac)}
+.wf-count{text-align:center}
+.wf-count .wf-count-grid{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.wf-count .wf-count-unit{min-width:58px}
+.wf-count .wf-count-unit b{display:block;font-family:var(--wf-head);font-size:27px;line-height:1;letter-spacing:-.03em}
+.wf-count .wf-count-unit span{display:block;margin-top:4px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--wf-mu)}
+.wf-search{position:relative;max-width:560px}
+.wf-search input{width:100%;height:42px;border:1px solid var(--wf-line);border-radius:9px;background:#fff;padding:0 42px 0 14px;font:400 14px var(--wf-body);color:var(--wf-ink)}
+.wf-search input:focus{outline:0;border-color:var(--wf-ac);box-shadow:0 0 0 3px var(--wf-acs)}
+.wf-search .wf-search-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--wf-mu);font-size:15px}
+.wf-search-results{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:#fff;border:1px solid var(--wf-line);border-radius:9px;box-shadow:0 18px 46px rgba(16,24,40,.16);overflow:hidden;max-height:310px;overflow-y:auto}
+.wf-search-results a{display:block;padding:10px 12px;border-bottom:1px solid var(--wf-line);text-decoration:none;color:var(--wf-ink)}
+.wf-search-results a:last-child{border-bottom:0}.wf-search-results a:hover{background:var(--wf-tint)}
+.wf-search-results b{display:block;font-size:12px}.wf-search-results span{display:block;margin-top:2px;font-size:10.5px;color:var(--wf-mu);line-height:1.5}
+.wf-search-results .wf-no-hit{padding:12px;font-size:11.5px;color:var(--wf-mu)}
+.wf-search-results[hidden],.wf-cart-drawer [hidden],.wf-lightbox[hidden]{display:none!important}
+.wf-cart-fab{position:fixed;right:18px;bottom:18px;z-index:80;height:42px;padding:0 15px;border-radius:999px;border:1px solid var(--wf-ac);background:var(--wf-ac);color:#fff;font:700 12px var(--wf-body);box-shadow:0 12px 30px rgba(16,24,40,.24);display:inline-flex;align-items:center;gap:8px}
+.wf-cart-fab span{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 4px;border-radius:999px;background:rgba(255,255,255,.24);font-size:10px}
+.wf-nav-toggle:focus-visible,.wf-carousel button:focus-visible,.wf-cart-fab:focus-visible,.wf-cart-drawer button:focus-visible,.wf-search input:focus-visible{outline:2px solid var(--wf-ac);outline-offset:2px}
+.wf-cart-drawer{position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(380px,100%);background:#fff;border-left:1px solid var(--wf-line);box-shadow:-20px 0 60px rgba(16,24,40,.18);transform:translateX(102%);transition:transform .25s ease;display:flex;flex-direction:column}
+.wf-cart-drawer.wf-cart-open{transform:none}
+.wf-cart-drawer .wf-cart-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--wf-line)}
+.wf-cart-drawer .wf-cart-head b{font-family:var(--wf-head);font-size:17px}
+.wf-cart-drawer .wf-cart-items{flex:1;overflow:auto;padding:6px 18px}
+.wf-cart-line{display:grid;grid-template-columns:46px 1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--wf-line);align-items:center}
+.wf-cart-line img{width:46px;height:54px;object-fit:cover;border-radius:6px;background:var(--wf-tint)}
+.wf-cart-line b{display:block;font-size:12px}.wf-cart-line small{display:block;color:var(--wf-mu);font-size:10px;margin-top:2px}
+.wf-cart-line .wf-cart-qty{display:flex;gap:5px;align-items:center;margin-top:5px}
+.wf-cart-line .wf-cart-qty button{width:20px;height:20px;border:1px solid var(--wf-line);border-radius:4px;background:#fff;font-size:11px;line-height:1}
+.wf-cart-line .wf-cart-price{font-weight:700;font-size:11.5px;text-align:right}
+.wf-cart-line .wf-cart-remove{border:0;background:none;color:var(--wf-mu);font-size:9.5px;text-decoration:underline;margin-top:4px;padding:0}
+.wf-cart-drawer .wf-cart-foot{padding:14px 18px 18px;border-top:1px solid var(--wf-line)}
+.wf-cart-total{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:12px}
+.wf-cart-note{font-size:10px;line-height:1.5;color:var(--wf-mu);margin-top:8px}
+.wf-cart-empty{padding:28px 4px;text-align:center;color:var(--wf-mu);font-size:12px;line-height:1.6}
+.wf-form-status{margin-top:10px;font-size:11.5px;line-height:1.55;padding:8px 10px;border-radius:6px;background:var(--wf-tint);color:var(--wf-mu)}
+.wf-form-status.wf-ok{background:#eaf7f0;color:#0b7a4b}.wf-form-status.wf-bad{background:#fdeeee;color:#a02323}
+.wf-invalid{border-color:#c02b2b!important;box-shadow:0 0 0 2px rgba(192,43,43,.12)!important}
+.wf-page [data-wf-item][hidden],.wf-page [data-wf-filter][hidden]{display:none!important}
+.wf-filter{display:flex;gap:5px;flex-wrap:wrap}
+.wf-filter button{border:1px solid var(--wf-line);background:#fff;color:var(--wf-ink2);border-radius:999px;height:28px;padding:0 10px;font:600 11px var(--wf-body)}
+.wf-filter button.wf-on{background:var(--wf-ink);border-color:var(--wf-ink);color:#fff}
+.wf-filter-search{height:32px;border:1px solid var(--wf-line);border-radius:7px;padding:0 9px;font:400 12px var(--wf-body);max-width:190px;background:#fff;color:var(--wf-ink)}
+.wf-lightbox{position:fixed;inset:0;z-index:120;background:rgba(8,10,14,.9);display:none;align-items:center;justify-content:center;padding:30px}
+.wf-lightbox.wf-open{display:flex}
+.wf-lightbox img{max-width:min(1000px,94vw);max-height:86vh;width:auto;height:auto;border-radius:8px;box-shadow:0 30px 90px rgba(0,0,0,.4)}
+.wf-lightbox button{position:absolute;top:18px;right:20px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:18px;line-height:1}
+.wf-shot{display:block;cursor:zoom-in}
+.wf-shot img{transition:transform .25s ease}.wf-shot:hover img{transform:scale(1.025)}
+.wf-qty{display:inline-flex;align-items:center;border:1px solid var(--wf-line);border-radius:8px;overflow:hidden}
+.wf-qty button{width:32px;height:32px;border:0;background:var(--wf-tint);color:var(--wf-ink);font-size:14px}
+.wf-qty .wf-qty-num{min-width:38px;text-align:center;font-weight:700;font-size:12px}
+.wf-cart-count{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;margin-left:4px;border-radius:99px;background:var(--wf-ac);color:#fff;font-size:9px;font-weight:700;vertical-align:2px}
+.wf-reveal{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease}.wf-reveal.wf-in{opacity:1;transform:none}
+@media (max-width:760px){.wf-nav{padding:14px 16px;gap:10px;flex-wrap:wrap}.wf-nav-toggle{display:flex}.wf-nav .wf-nav-links{display:none;flex-basis:100%;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 0 4px}.wf-nav.wf-open .wf-nav-links{display:flex}.wf-nav .wf-nav-links a{width:100%;padding:9px 4px;font-size:13px}.wf-tabs-v{grid-template-columns:1fr}.wf-tabs-v .wf-tablist{flex-direction:row;overflow-x:auto}.wf-carousel .wf-slide figcaption{padding:16px}.wf-carousel .wf-slide h3{font-size:18px}.wf-cart-fab{right:12px;bottom:12px}.wf-count .wf-count-unit{min-width:48px}.wf-count .wf-count-unit b{font-size:23px}}
+@media (prefers-reduced-motion:reduce){.wf-carousel .wf-slide,.wf-cart-drawer,.wf-reveal{transition:none}.wf-reveal{opacity:1;transform:none}}
+`;
+
+function wfMoney(e,value,currency){
+  const cur=currency||e.currency||'$';
+  const n=Number(value);
+  return cur+(isFinite(n)?n.toFixed(2):'0.00');
+}
+function wfProductButton(e,name,price,img,tags){
+  const p=Number(price);
+  const pid=String(e.id||'product')+'-'+String(name||'item').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  return '<button class="btn sm" type="button" data-wf-add data-wf-id="'+esc(pid)+'" data-wf-name="'+esc(name||'Product')+'" data-wf-price="'+(isFinite(p)?p:0)+'" data-wf-img="'+esc(img||e.src||'')+'" data-wf-currency="'+esc(e.currency||'$')+'" data-wf-checkout="'+esc(e.checkout||'')+'" data-wf-tags="'+esc(tags||'')+'">Add to cart</button>';
+}
+function wfNav(e,dark,center,minimal){
+  const p=split(e,'Forge|Product|Solutions|Pricing|Docs');
+  const brand=(p[0]||'Forge').trim();
+  const links=p.slice(1).filter(Boolean).map(t=>'<a href="#">'+esc(t.trim())+'</a>').join('');
+  const tail=minimal?'<a href="#" class="btn ghost sm">Cart <span class="wf-cart-count" data-wf-cart-count>0</span></a>':center?'<a href="#" class="btn ghost sm">Enquire</a>':'<a href="#" class="btn sm" style="color:#fff;background:var(--wf-ac);border-color:var(--wf-ac)">Start free</a>';
+  return `<div class="wfc"><nav class="wf-nav${dark?' wf-nav-dark':''}" data-wf-nav data-wf-sticky="${e.sticky===false?'0':'1'}" style="${cs(e)}"><a class="wf-brand" href="#top">${esc(brand)}</a><button type="button" class="wf-nav-toggle" aria-expanded="false" aria-controls="wfnav-${esc(e.id||'nav')}" aria-label="Open navigation"><span></span><span></span><span></span></button><div class="wf-nav-links" id="wfnav-${esc(e.id||'nav')}">${links}${tail}</div></nav></div>`;
+}
+function wfTabs(e,vertical){
+  const labels=split(e,'Overview|Features|Pricing');
+  const uid='wftabs-'+(e.id||'tabs');
+  const tabs=labels.map((t,i)=>`<button type="button" role="tab" id="${uid}-t${i}" aria-controls="${uid}-p${i}" aria-selected="${i===0?'true':'false'}" tabindex="${i===0?'0':'-1'}">${esc(t.trim())}</button>`).join('');
+  const panels=labels.map((t,i)=>`<div class="wf-tab-panel" role="tabpanel" id="${uid}-p${i}" aria-labelledby="${uid}-t${i}"${i===0?'':' hidden'}><h3 style="font-size:20px;margin-bottom:7px">${esc(t.trim())}</h3><p class="muted fs13" style="line-height:1.7">${esc(e.tabText||'Write the content for this tab here. Keep it short, useful and specific.')}</p></div>`).join('');
+  return `<div class="wfc"><div class="wf-tabs${vertical?' wf-tabs-v':''}" data-wf-tabs style="${cs(e)}"><div class="wf-tablist" role="tablist" aria-label="Tabs">${tabs}</div><div class="wf-tabpanels">${panels}</div></div></div>`;
+}
+function wfCarousel(e){
+  const labels=split(e,'Slide one|Slide two|Slide three');
+  const images=(e.images||'').split('|').filter(Boolean);
+  const slides=labels.map((t,i)=>{const src=images[i]||e.src||'https://picsum.photos/seed/wfcarousel/1200/700';return `<figure class="wf-slide${i===0?' wf-on':''}"${i===0?'':' hidden'}><img src="${esc(src)}" alt="" loading="${i===0?'eager':'lazy'}"><figcaption><h3>${esc(t.trim())}</h3><p>${esc(e.caption||'A short supporting line for this slide.')}</p></figcaption></figure>`}).join('');
+  const dots=labels.map((t,i)=>`<button type="button" aria-label="Go to slide ${i+1}" aria-current="${i===0?'true':'false'}"></button>`).join('');
+  return `<div class="wfc"><div class="wf-carousel" data-wf-carousel style="${cs(e)}"><div class="wf-slides">${slides}</div><button type="button" class="wf-prev" aria-label="Previous slide">&#8249;</button><button type="button" class="wf-next" aria-label="Next slide">&#8250;</button><div class="wf-dots">${dots}</div></div></div>`;
+}
+function wfCountdown(e){
+  const units=[['days','Days'],['hours','Hours'],['minutes','Minutes'],['seconds','Seconds']];
+  return `<div class="wfc"><div class="wf-count" data-wf-countdown data-deadline="${esc(e.deadline||'')}" style="${cs(e)}"><p class="up muted mb12">${esc(e.text||'Launch window closes soon')}</p><div class="wf-count-grid" aria-live="polite">${units.map(u=>`<div class="wf-count-unit"><b data-wf-unit="${u[0]}">00</b><span>${u[1]}</span></div>`).join('')}</div></div></div>`;
+}
+function wfProductCard(e){
+  const l=(e.text||'Canvas Tote\nWashed cotton, 38 by 42 centimetres.').split('\n');
+  const name=l[0]||'Product', price=e.price!=null?e.price:(String(l[1]||'').match(/(\d+(?:\.\d+)?)/)||[])[1]||38;
+  return D(e,'card flat',`<a class="media wf-shot" href="${esc(e.src||'https://picsum.photos/seed/tote61/900/1100')}" data-wf-lightbox onclick="return false"><img src="${esc(e.src||'https://picsum.photos/seed/tote61/600/700')}" alt="${esc(e.alt||name)}" loading="lazy"></a><div style="padding-top:12px"><div class="row between"><h4 style="font-size:14px">${esc(name)}</h4><span class="w600">${wfMoney(e,price)}</span></div><p class="tiny">${esc(l[1]||'')}</p><div class="row gap8 mt12">${wfProductButton(e,name,price,e.src,e.tags)}<a class="tag" href="#">Save</a></div></div>`);
+}
+function wfProductGrid(e){
+  return D(e,'g3',split(e,'Canvas tote, 38|Wool cap, 32|Field notebook, 18').map((t,i)=>{const p=t.split(',');const name=(p[0]||'Product').trim(),price=(p[1]||'0').trim();return `<div class="card flat" data-wf-item data-wf-name="${esc(name)}" data-wf-price="${esc(price)}" data-wf-tags="${esc(e.tags||'')}"><div class="media wf-shot"><img src="https://picsum.photos/seed/prod${i+55}/600/750" alt="${esc(name)}" loading="lazy"></div><div class="row between" style="padding-top:10px"><span class="w600 fs13">${esc(name)}</span><span class="fs13">${wfMoney(e,price)}</span></div><div class="row gap8 mt8">${wfProductButton(e,name,price,'https://picsum.photos/seed/prod'+(i+55)+'/600/750',e.tags)}</div></div>`}).join(''));
+}
+function wfProductDetail(e){
+  const l=(e.text||'Everyday Backpack\nA quiet pack in waxed canvas with a padded laptop sleeve.').split('\n');
+  const name=l[0]||'Product', price=e.price!=null?e.price:148;
+  return D(e,'g2',`<div class="media wf-shot"><img src="${esc(e.src||'https://picsum.photos/seed/bag81/1000/1000')}" alt="${esc(e.alt||name)}" loading="lazy"></div><div style="padding:6px 0"><div class="row gap6 mb8"><span class="stars">&starf;&starf;&starf;&starf;&starf;</span><span class="tiny">148 reviews</span></div><h2 style="font-size:32px;margin-bottom:6px">${esc(name)}</h2><p class="muted fs14 mb16">${esc(l[1]||'')}</p><div class="price mb16">${wfMoney(e,price)}<span>tax included</span></div><div class="row gap8 mb16">${['S','M','L'].map((s,i)=>`<button type="button" class="tag" style="${i===1?'background:var(--wf-ink);color:#fff;border-color:var(--wf-ink)':''}">${s}</button>`).join('')}</div><div class="row gap8">${wfProductButton(e,name,price,e.src,e.tags)}<a class="btn ghost" href="#">Save</a></div><p class="tiny mt12">Free returns within thirty days.</p></div>`);
+}
+function wfStickyBuy(e){
+  const p=split(e,'Everyday Backpack|148|Add to cart');
+  const name=p[0]||'Product', price=(p[1]||'148').replace(/[^0-9.]/g,'')||148;
+  return D(e,'card row between wrap gap12','<div class="row gap10"><div style="width:42px;height:42px;border-radius:6px;overflow:hidden;background:var(--wf-tint)"><img src="https://picsum.photos/seed/bagBar/120/120" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div><div><b class="fs13">'+esc(name)+'</b><p class="tiny">'+wfMoney(e,price)+'</p></div></div>'+wfProductButton(e,name,price,'https://picsum.photos/seed/bagBar/120/120',e.tags));
+}
+
+/* Existing text blocks now render optional inline rich text. */
+REG.h1=Object.assign({},REG.h1,{html:e=>richHeading(e,'h1','A clear and confident headline')});
+REG.h2=Object.assign({},REG.h2,{html:e=>richHeading(e,'h2','Section title')});
+REG.h3=Object.assign({},REG.h3,{html:e=>richHeading(e,'h3','Subsection title')});
+REG.h4=Object.assign({},REG.h4,{html:e=>richHeading(e,'h4','Group heading')});
+REG.h5=Object.assign({},REG.h5,{html:e=>richHeading(e,'h5','Small heading')});
+REG.h6=Object.assign({},REG.h6,{html:e=>richHeading(e,'h6','Tiny heading')});
+REG.p=Object.assign({},REG.p,{html:e=>`<div class="wfc"><p style="${cs(e)}">${richText(e,'Write a short paragraph here.')}</p></div>`});
+REG.lead=Object.assign({},REG.lead,{html:e=>`<div class="wfc"><p class="lead" style="${cs(e)}">${richText(e,'A slightly larger paragraph for introductions and summaries.')}</p></div>`});
+REG.smallText=Object.assign({},REG.smallText,{html:e=>`<div class="wfc"><p class="tiny" style="${cs(e)}">${richText(e,'Fine print, captions and legal notes.')}</p></div>`});
+REG.quote=Object.assign({},REG.quote,{html:e=>D(e,'quote',richText(e,'The details are not the details. They make the design.'))});
+REG.pullquote=Object.assign({},REG.pullquote,{html:e=>D(e,'',`<p style="font-family:var(--wf-head);font-size:30px;line-height:1.35;letter-spacing:-.02em;margin-bottom:10px">${richText(e,'Good design is obvious. Great design is transparent.')}</p><div class="up muted">Editorial note</div>`)});
+REG.display=Object.assign({},REG.display,{html:e=>D(e,'',`<span class="h" style="font-size:${e.fs||64}px;line-height:1.02;letter-spacing:-.04em;display:block">${richText(e,'Design with clarity')}</span>`)});
+REG.eyebrow=Object.assign({},REG.eyebrow,{html:e=>D(e,'eyebrow',richText(e,'Product overview'))});
+REG.overline=Object.assign({},REG.overline,{html:e=>D(e,'up muted',richText(e,'Chapter one'))});
+REG.caption=Object.assign({},REG.caption,{html:e=>`<div class="wfc"><p class="tiny" style="${cs(e)}">${richText(e,'Figure 1, conversion by channel.')}</p></div>`});
+REG.footnote=Object.assign({},REG.footnote,{html:e=>D(e,'note','<span class="ni">1</span><span>'+richText(e,'All figures are monthly averages for the last quarter.')+'</span>')});
+
+/* Navigation, tabs, carousel, countdown, products, forms and galleries. */
+REG.navbar=Object.assign({},REG.navbar,{html:e=>wfNav(e,true,false,false)});
+REG.navbarLight=Object.assign({},REG.navbarLight,{html:e=>wfNav(e,false,false,false)});
+REG.navbarCenter=Object.assign({},REG.navbarCenter,{html:e=>wfNav(e,false,true,false)});
+REG.navbarMinimal=Object.assign({},REG.navbarMinimal,{html:e=>wfNav(e,false,false,true)});
+REG.tabsStatic=Object.assign({},REG.tabsStatic,{html:e=>wfTabs(e,false)});
+REG.tabsVertical=Object.assign({},REG.tabsVertical,{html:e=>wfTabs(e,true)});
+REG.carousel=Object.assign({},REG.carousel,{html:e=>wfCarousel(e)});
+REG.countdown=Object.assign({},REG.countdown,{html:e=>wfCountdown(e)});
+REG.navbar.d=Object.assign({},REG.navbar.d,{sticky:true});
+REG.navbarLight.d=Object.assign({},REG.navbarLight.d,{sticky:true});
+REG.countdown.d=Object.assign({},REG.countdown.d,{deadline:''});
+REG.tabsStatic.d=Object.assign({},REG.tabsStatic.d,{tabText:''});
+REG.tabsVertical.d=Object.assign({},REG.tabsVertical.d,{tabText:''});
+REG.carousel.d=Object.assign({},REG.carousel.d,{images:'',caption:'A short supporting line for this slide.'});
+REG.productCard.d=Object.assign({},REG.productCard.d,{price:38,currency:'$',checkout:''});
+REG.productGrid.d=Object.assign({},REG.productGrid.d,{currency:'$',checkout:''});
+REG.productDetail.d=Object.assign({},REG.productDetail.d,{price:148,currency:'$',checkout:''});
+REG.productCard=Object.assign({},REG.productCard,{html:e=>wfProductCard(e)});
+REG.productGrid=Object.assign({},REG.productGrid,{html:e=>wfProductGrid(e)});
+REG.productDetail=Object.assign({},REG.productDetail,{html:e=>wfProductDetail(e)});
+REG.stickyBuyBar=Object.assign({},REG.stickyBuyBar,{html:e=>wfStickyBuy(e)});
+REG.stickyBuyBar.d=Object.assign({},REG.stickyBuyBar.d,{currency:'$',checkout:''});
+REG.gallery3=Object.assign({},REG.gallery3,{html:e=>D(e,'',`<div class="g3">${[0,1,2].map(i=>`<a class="media wf-shot" href="https://picsum.photos/seed/gallery${i+3}/1200/1500" data-wf-lightbox onclick="return false" style="aspect-ratio:4/5"><img src="https://picsum.photos/seed/gallery${i+3}/600/750" alt="" loading="lazy"></a>`).join('')}</div>`)});
+REG.gallery4=Object.assign({},REG.gallery4,{html:e=>D(e,'',`<div class="g2">${[0,1,2,3].map(i=>`<a class="media wf-shot" href="https://picsum.photos/seed/grid${i+7}/1600/1000" data-wf-lightbox onclick="return false" style="aspect-ratio:16/10"><img src="https://picsum.photos/seed/grid${i+7}/800/500" alt="" loading="lazy"></a>`).join('')}</div>`)});
+REG.backTop=Object.assign({},REG.backTop,{html:e=>D(e,'','<a href="#top" data-wf-top class="btn ghost sm">'+esc(e.text||'Back to top')+'</a>')});
+REG.filterBar=Object.assign({},REG.filterBar,{html:e=>D(e,'',`<div class="row between wrap gap8"><div class="wf-filter" data-wf-filter-group>${split(e,'All|Active|Paused|Archived').map((t,i)=>`<button type="button" data-wf-filter="${i===0?'all':esc(t.trim().toLowerCase())}" class="${i===0?'wf-on':''}">${esc(t.trim())}</button>`).join('')}</div><div class="row gap6"><input class="wf-filter-search" data-wf-filter-search placeholder="Search" aria-label="Search items"><select class="input" data-wf-sort style="height:32px;width:105px;padding:0 6px;font-size:11px" aria-label="Sort items"><option value="">Sort</option><option value="price">Price</option><option value="name">Name</option></select></div></div>`)});
+REG.siteSearch={cat:'Components',tag:'div',ic:'SRH',lb:'Site search',d:{w:560,h:'auto',placeholder:'Search this site'},html:e=>`<div class="wfc"><div class="wf-search" data-wf-search style="${cs(e)}"><input type="search" data-wf-search-input placeholder="${esc(e.placeholder||'Search this site')}" aria-label="Search this site" autocomplete="off"><span class="wf-search-icon" aria-hidden="true">&#9906;</span><div class="wf-search-results" data-wf-search-results aria-live="polite" hidden></div></div></div>`};
+REG.quantity=Object.assign({},REG.quantity,{html:e=>D(e,'','<div class="wf-qty" data-wf-qty><button type="button" data-wf-qty-minus aria-label="Decrease quantity">&#8722;</button><span class="wf-qty-num" data-wf-qty-num>'+esc(e.text||'1')+'</span><button type="button" data-wf-qty-plus aria-label="Increase quantity">+</button></div>')});
+
+/* A form wrapper lets the runtime validate locally, while the existing
+   Form endpoints tool can still wrap it in a real form when a URL is set. */
+Object.keys(REG).forEach(function(k){
+  if(!(/^form/.test(k)||/^(contactSplit|applicationForm|surveyForm)$/.test(k))||!REG[k]||typeof REG[k].html!=='function')return;
+  const orig=REG[k].html;
+  REG[k].html=function(e){
+    const html=orig(e);
+    return '<div data-wf-form>'+html+'</div>';
+  };
+});
+
+function siteRuntime(){
+  return `<script>
+(function(){
+'use strict';
+var d=document;
+function $(s,c){return (c||d).querySelector(s)}
+function $$(s,c){return Array.prototype.slice.call((c||d).querySelectorAll(s))}
+function on(el,type,fn){if(el)el.addEventListener(type,fn)}
+function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function reduce(){try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
+/* Mobile navigation */
+$$('[data-wf-nav]').forEach(function(nav){
+  var btn=$('.wf-nav-toggle',nav),links=$('.wf-nav-links',nav);
+  if(!btn||!links)return;
+  function close(){nav.classList.remove('wf-open');btn.setAttribute('aria-expanded','false')}
+  on(btn,'click',function(){var open=nav.classList.toggle('wf-open');btn.setAttribute('aria-expanded',open?'true':'false')});
+  on(links,'click',function(e){if(e.target.closest('a'))close()});
+  on(d,'keydown',function(e){if(e.key==='Escape')close()});
+  on(d,'click',function(e){if(!nav.contains(e.target))close()});
+});
+/* Sticky navigation */
+var stickyNavs=$$('[data-wf-nav][data-wf-sticky="1"]');
+if(stickyNavs.length){stickyNavs.forEach(function(n){var wrap=n.closest('[data-wf-id]');if(wrap){wrap.style.position='sticky';wrap.style.top='0';wrap.style.zIndex='40';wrap.style.width='100%';wrap.style.maxWidth='100%'}});var onScroll=function(){stickyNavs.forEach(function(n){n.classList.toggle('wf-stuck',window.scrollY>8)})};on(window,'scroll',onScroll,{passive:true});onScroll();}
+/* Tabs */
+$$('[data-wf-tabs]').forEach(function(box){
+  var tabs=$$('[role="tab"]',box),panels=$$('[role="tabpanel"]',box);
+  function select(n,focus){
+    tabs.forEach(function(t,i){var on=t===tabs[n];t.setAttribute('aria-selected',on?'true':'false');t.setAttribute('tabindex',on?'0':'-1')});
+    panels.forEach(function(p,i){p.hidden=i!==n});
+    if(focus&&tabs[n])tabs[n].focus();
+  }
+  tabs.forEach(function(t,i){on(t,'click',function(){select(i,false)});on(t,'keydown',function(e){var n=i;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(i-1+tabs.length)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;e.preventDefault();select(n,true)})});
+});
+/* Carousel */
+$$('[data-wf-carousel]').forEach(function(box){
+  var slides=$$('.wf-slide',box),dots=$$('.wf-dots button',box),at=0;
+  function go(n){
+    if(!slides.length)return;at=(n+slides.length)%slides.length;
+    slides.forEach(function(s,i){s.hidden=i!==at;s.classList.toggle('wf-on',i===at)});
+    dots.forEach(function(dot,i){dot.setAttribute('aria-current',i===at?'true':'false')});
+  }
+  on($('.wf-prev',box),'click',function(){go(at-1)});
+  on($('.wf-next',box),'click',function(){go(at+1)});
+  dots.forEach(function(dot,i){on(dot,'click',function(){go(i)})});
+  on(box,'keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();go(at-1)}else if(e.key==='ArrowRight'){e.preventDefault();go(at+1)}});
+  go(0);
+});
+/* Countdown */
+$$('[data-wf-countdown]').forEach(function(box){
+  var rawDeadline=box.getAttribute('data-deadline')||'';
+  var end=rawDeadline?new Date(rawDeadline).getTime():NaN;
+  if(!isFinite(end)||end<=Date.now())end=Date.now()+30*86400000;
+  if(!isFinite(end))end=Date.now()+30*86400000;
+  function tick(){
+    var left=Math.max(0,end-Date.now()),s=Math.floor(left/1000);
+    var vals={days:Math.floor(s/86400),hours:Math.floor(s%86400/3600),minutes:Math.floor(s%3600/60),seconds:s%60};
+    Object.keys(vals).forEach(function(k){var n=box.querySelector('[data-wf-unit="'+k+'"]');if(n)n.textContent=String(vals[k]).padStart(2,'0')});
+  }
+  tick();setInterval(tick,1000);
+});
+/* Quantity steppers */
+$$('[data-wf-qty]').forEach(function(box){
+  var n=box.querySelector('[data-wf-qty-num]'),v=parseInt(n?n.textContent:'1',10)||1;
+  function set(x){v=Math.max(1,Math.min(99,x));if(n){n.textContent=v;n.setAttribute('data-value',v)}}
+  on($('[data-wf-qty-minus]',box),'click',function(){set(v-1)});
+  on($('[data-wf-qty-plus]',box),'click',function(){set(v+1)});
+});
+/* Cart */
+var CART='wf-cart';
+function cartRead(){try{var a=JSON.parse(localStorage.getItem(CART)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function cartSave(a){try{localStorage.setItem(CART,JSON.stringify(a))}catch(e){}}
+function cash(n,cur){return (cur||'$')+(Number(n)||0).toFixed(2)}
+function cartRender(){
+  var items=cartRead(),count=items.reduce(function(n,i){return n+(Number(i.qty)||0)},0);
+  $$('[data-wf-cart-count]').forEach(function(n){n.textContent=count});
+  var drawer=$('.wf-cart-drawer');
+  if(!drawer)return;
+  var box=drawer.querySelector('[data-wf-cart-items]'),total=items.reduce(function(n,i){return n+(Number(i.price)||0)*(Number(i.qty)||0)},0);
+  if(box)box.innerHTML=items.length?items.map(function(it,i){return '<div class="wf-cart-line"><img src="'+esc(it.img||'')+'" alt=""><div><b>'+esc(it.name||'Item')+'</b><small>'+cash(it.price,it.cur)+' each</small><div class="wf-cart-qty"><button type="button" data-wf-cart-minus="'+i+'" aria-label="Decrease quantity">-</button><span>'+it.qty+'</span><button type="button" data-wf-cart-plus="'+i+'" aria-label="Increase quantity">+</button></div></div><div><div class="wf-cart-price">'+cash((Number(it.price)||0)*(Number(it.qty)||0),it.cur)+'</div><button type="button" class="wf-cart-remove" data-wf-cart-remove="'+i+'">Remove</button></div></div>'}).join(''):'<div class="wf-cart-empty">Your cart is empty.<br>Add a product to start an order.</div>';
+  var t=drawer.querySelector('[data-wf-cart-total]');if(t)t.textContent=cash(total,items[0]&&items[0].cur);
+  var checkout=drawer.querySelector('[data-wf-cart-checkout]');
+  if(checkout){var url=items[0]&&items[0].checkout;checkout.hidden=!items.length;checkout.setAttribute('data-url',url||'')}
+}
+function cartOpen(){
+  var drawer=$('.wf-cart-drawer');if(!drawer)return;drawer.classList.add('wf-cart-open');drawer.setAttribute('aria-hidden','false');var c=drawer.querySelector('[data-wf-cart-close]');if(c)c.focus();
+}
+function cartClose(){var drawer=$('.wf-cart-drawer');if(drawer){drawer.classList.remove('wf-cart-open');drawer.setAttribute('aria-hidden','true')}}
+function cartSetup(){
+  if(!$('[data-wf-add]')&&!cartRead().length)return;
+  if(!$('.wf-cart-fab')){
+    var fab=d.createElement('button');fab.type='button';fab.className='wf-cart-fab';fab.setAttribute('aria-label','Open cart');fab.innerHTML='Cart <span data-wf-cart-count>0</span>';d.body.appendChild(fab);on(fab,'click',cartOpen);
+    var dr=d.createElement('aside');dr.className='wf-cart-drawer';dr.setAttribute('aria-label','Shopping cart');dr.setAttribute('aria-hidden','true');dr.innerHTML='<div class="wf-cart-head"><b>Your cart</b><button type="button" class="wf-x" data-wf-cart-close aria-label="Close cart" style="border:1px solid var(--wf-line);background:#fff;border-radius:6px;width:28px;height:28px">&#10005;</button></div><div class="wf-cart-items" data-wf-cart-items></div><div class="wf-cart-foot"><div class="wf-cart-total"><span>Subtotal</span><b data-wf-cart-total>$0.00</b></div><a class="btn wide teal" href="#" data-wf-cart-checkout data-url="">Continue to checkout</a><p class="wf-cart-note">Checkout opens your configured payment link. No card details are collected on this site.</p></div>';d.body.appendChild(dr);
+    on(dr,'click',function(e){if(e.target.closest('[data-wf-cart-close]'))cartClose();var m=e.target.closest('[data-wf-cart-minus]');if(m){var a=cartRead(),i=+m.getAttribute('data-wf-cart-minus');a[i].qty=Math.max(1,(+a[i].qty||1)-1);cartSave(a);cartRender()}var p=e.target.closest('[data-wf-cart-plus]');if(p){var b=cartRead(),j=+p.getAttribute('data-wf-cart-plus');b[j].qty=(+b[j].qty||1)+1;cartSave(b);cartRender()}var x=e.target.closest('[data-wf-cart-remove]');if(x){var c=cartRead();c.splice(+x.getAttribute('data-wf-cart-remove'),1);cartSave(c);cartRender()}var co=e.target.closest('[data-wf-cart-checkout]');if(co){var url=co.getAttribute('data-url');if(url){window.location.href=url}else{e.preventDefault();var note=dr.querySelector('.wf-cart-note');if(note)note.textContent='No checkout URL is configured yet. Add one to the product block in the studio.'}}});
+  }
+  on(d,'click',function(e){var b=e.target.closest('[data-wf-add]');if(!b)return;e.preventDefault();var a=cartRead(),id=b.getAttribute('data-wf-id')||b.getAttribute('data-wf-name'),f=a.filter(function(x){return x.id===id})[0];if(f)f.qty=(+f.qty||1)+1;else a.push({id:id,name:b.getAttribute('data-wf-name')||'Item',price:Number(b.getAttribute('data-wf-price'))||0,img:b.getAttribute('data-wf-img')||'',cur:b.getAttribute('data-wf-currency')||'$',qty:1,checkout:b.getAttribute('data-wf-checkout')||''});cartSave(a);cartRender();cartOpen()});
+  cartRender();
+}
+cartSetup();
+/* Forms */
+function formBox(el){return el.closest('[data-wf-form]')||el.closest('form')}
+function formStatus(box,msg,kind){if(!box)return;var s=box.querySelector('[data-wf-form-status]');if(!s){s=d.createElement('div');s.className='wf-form-status';s.setAttribute('data-wf-form-status','');s.setAttribute('aria-live','polite');box.appendChild(s)}s.textContent=msg;s.className='wf-form-status'+(kind?' wf-'+kind:'')}
+function formValidate(box){var ok=true,first=null;$$('input,textarea,select',box).forEach(function(f){if(f.type==='hidden'||f.name==='_company'||f.disabled)return;f.classList.remove('wf-invalid');f.removeAttribute('aria-invalid');var bad=false;if(f.hasAttribute('required')&&!String(f.value||'').trim())bad=true;if(f.type==='email'&&String(f.value||'').trim()&&f.validity&&f.validity.typeMismatch)bad=true;if(f.type==='checkbox'&&f.hasAttribute('required')&&!f.checked)bad=true;if(bad){ok=false;f.classList.add('wf-invalid');f.setAttribute('aria-invalid','true');if(!first)first=f}});if(first)first.focus();return ok}
+$$('[data-wf-form]').forEach(function(box){$$('input[type="email"]',box).forEach(function(f){if(!f.hasAttribute('required'))f.setAttribute('required','')});var firstText=box.querySelector('input[type="text"]:not([name="_company"]):not([tabindex="-1"])');if(firstText&&!firstText.hasAttribute('required'))firstText.setAttribute('required','')});
+on(d,'click',function(e){var b=e.target.closest('[data-wf-submit]');if(!b)return;var box=formBox(b);if(!box)return;if(!formValidate(box)){e.preventDefault();formStatus(box,'Check the highlighted fields and try again.','bad');return}var f=b.closest('form');if(f&&f.getAttribute('action'))return;e.preventDefault();formStatus(box,'This form is not connected yet. Add an endpoint in Studio tools, Form endpoints.','');});
+on(d,'submit',function(e){var f=e.target;if(!f||!f.matches||!f.matches('form'))return;if(!formValidate(f)){e.preventDefault();formStatus(f,'Check the highlighted fields and try again.','bad');return}if(f.getAttribute('action'))return;e.preventDefault();formStatus(f,'This form is not connected yet. Add an endpoint in Studio tools, Form endpoints.','');});
+$$('[data-wf-form]').forEach(function(box){var sub=box.querySelector('button[type="button"]');if(sub)sub.setAttribute('data-wf-submit','')});
+/* Site search */
+$$('[data-wf-search]').forEach(function(box){
+  var input=box.querySelector('[data-wf-search-input]'),out=box.querySelector('[data-wf-search-results]');if(!input||!out)return;
+  function run(){var q=input.value.trim().toLowerCase();if(!q){out.hidden=true;out.innerHTML='';return}var pages=$$('.wf-page'),hits=[];pages.forEach(function(p){var text=(p.innerText||p.textContent||'').replace(/[ ]+/g,' ').trim();var i=text.toLowerCase().indexOf(q);if(i>=0){var title=p.getAttribute('data-title')||p.getAttribute('data-slug')||'Page';var slug=p.getAttribute('data-slug')||'';var snip=text.slice(Math.max(0,i-35),i+q.length+80);hits.push({title:title,slug:slug,snip:snip})}});out.innerHTML=hits.length?hits.slice(0,8).map(function(h){return '<a href="#/'+esc(h.slug)+'"><b>'+esc(h.title)+'</b><span>'+esc(h.snip)+'</span></a>'}).join(''):'<div class="wf-no-hit">No matching pages yet.</div>';out.hidden=false}
+  on(input,'input',run);on(input,'keydown',function(e){if(e.key==='Escape'){input.value='';run();input.blur()}});on(out,'click',function(e){if(e.target.closest('a')){out.hidden=true;input.value=''}});
+});
+/* Filters and sorting */
+$$('[data-wf-filter-group]').forEach(function(group){
+  var page=group.closest('.wf-page')||d;
+  function apply(){var active=group.querySelector('button.wf-on');var term=(page.querySelector('[data-wf-filter-search]')||{}).value||'';term=String(term).toLowerCase();var f=active?active.getAttribute('data-wf-filter'):'all';var items=$$('[data-wf-item]',page);items.forEach(function(item){var text=((item.textContent||'')+' '+(item.getAttribute('data-wf-tags')||'')).toLowerCase();var ok=(f==='all'||text.indexOf(f)>=0)&&(!term||text.indexOf(term)>=0);item.hidden=!ok});var sort=page.querySelector('[data-wf-sort]');if(sort&&sort.value){items.sort(function(a,b){if(sort.value==='price')return (Number(a.getAttribute('data-wf-price'))||0)-(Number(b.getAttribute('data-wf-price'))||0);return (a.getAttribute('data-wf-name')||'').localeCompare(b.getAttribute('data-wf-name')||'')});items.forEach(function(item,i){item.style.order=i})}}
+  group.addEventListener('click',function(e){var b=e.target.closest('[data-wf-filter]');if(!b)return;$$('button',group).forEach(function(x){x.classList.remove('wf-on');x.setAttribute('aria-pressed','false')});b.classList.add('wf-on');b.setAttribute('aria-pressed','true');apply()});
+  $$('button',group).forEach(function(b){b.setAttribute('aria-pressed',b.classList.contains('wf-on')?'true':'false')});
+  var s=page.querySelector('[data-wf-filter-search]');if(s)on(s,'input',apply);var so=page.querySelector('[data-wf-sort]');if(so)on(so,'change',apply);
+});
+/* Lightbox */
+var lb=null,lbFocus=null;
+function lightboxOpen(src){if(!lb){lb=d.createElement('div');lb.className='wf-lightbox';lb.innerHTML='<button type="button" aria-label="Close image">&#10005;</button><img alt="">';d.body.appendChild(lb);on(lb,'click',function(e){if(e.target===lb||e.target.tagName==='BUTTON')lightboxClose()})}lbFocus=d.activeElement;lb.querySelector('img').src=src;lb.classList.add('wf-open');lb.querySelector('button').focus()}
+function lightboxClose(){if(lb)lb.classList.remove('wf-open');if(lbFocus&&lbFocus.focus)lbFocus.focus()}
+on(d,'click',function(e){var a=e.target.closest('[data-wf-lightbox]');if(a){e.preventDefault();lightboxOpen(a.getAttribute('href'))}});on(d,'keydown',function(e){if(e.key==='Escape'){lightboxClose();cartClose()}});
+/* Back to top */
+$$('[data-wf-top]').forEach(function(a){on(a,'click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:reduce()?'auto':'smooth'})})});
+/* Gentle reveal */
+if('IntersectionObserver' in window&&!reduce()){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('wf-in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -10% 0px'});$$('.wf-reveal').forEach(function(n){io.observe(n)})}
+})();
+<\/script>`;
+}
 
 /* ---------- Templates ---------- */
 const TPL=[
@@ -1102,16 +1478,27 @@ function overrideDecls(r) {
   else if (r.align === 'right') s += 'align-self:flex-end!important;';
   else if (r.align === 'center') s += 'align-self:center!important;';
   if (r.gap !== undefined && r.gap !== '') s += `margin-top:${parseInt(r.gap, 10) || 0}px!important;`;
+  if (r.fs) s += `font-size:${clamp(parseInt(r.fs, 10) || 16, 8, 120)}px!important;`;
+  if (r.ta) s += `text-align:${/^(left|center|right|justify)$/.test(r.ta) ? r.ta : 'left'}!important;`;
+  if (r.pad !== undefined && r.pad !== '') s += `padding:${parseInt(r.pad, 10) || 0}px!important;`;
+  if (r.mt !== undefined && r.mt !== '') s += `margin-top:${parseInt(r.mt, 10) || 0}px!important;`;
   if (r.css) s += String(r.css).split(';').map(x => x.trim()).filter(Boolean).map(x => x + '!important').join(';');
   return s;
 }
 function deviceRules(pages) {
   let t = '', m = '';
   (pages || []).forEach(p => (p.els || []).forEach(el => {
-    if (!el || !el.id || !el.resp) return;
-    const a = overrideDecls(el.resp.t), b = overrideDecls(el.resp.m);
-    if (a) t += `[data-e="${el.id}"]{${a}}`;
-    if (b) m += `[data-e="${el.id}"]{${b}}`;
+    if (!el || !el.id) return;
+    /* `resp` is the editor's established model; `rules` is the public
+       breakpoint contract used by the responsive panel and imports. */
+    const rules = el.rules || {};
+    const resp = {
+      t: Object.assign({}, rules.t || rules.tablet || {}, (el.resp && el.resp.t) || {}),
+      m: Object.assign({}, rules.m || rules.mobile || {}, (el.resp && el.resp.m) || {})
+    };
+    const a = overrideDecls(resp.t), b = overrideDecls(resp.m);
+    if (a) t += `[data-wf-id="${el.id}"],[data-e="${el.id}"]{${a}}`;
+    if (b) m += `[data-wf-id="${el.id}"],[data-e="${el.id}"]{${b}}`;
   }));
   return (t ? `@media (max-width:1024px){${t}}` : '') + (m ? `@media (max-width:640px){${m}}` : '');
 }
@@ -1124,7 +1511,7 @@ function blockHtml(el) {
 function elMarkup(el, opt) {
   opt = opt || {};
   const inner = blockHtml(el);
-  const eid = el.id ? ` data-e="${el.id}"` : '';
+  const eid = el.id ? ` data-e="${el.id}" data-wf-id="${el.id}"` : '';
   /* A block resized on the canvas keeps its content scale in the export. */
   const pct = Number(el.scPct);
   const sc = el.fit !== 'reflow' && pct && pct !== 100 ? Math.min(3, Math.max(.35, pct / 100)) : 1;
@@ -1173,6 +1560,7 @@ a{color:${t.accent}}
 @media print{.wf-page{display:block!important;break-after:page;page-break-after:always}}
 ${ANIM_CSS}
 ${BLOCK_CSS}
+${RUNTIME_CSS}
 ${RESPONSIVE_CSS}
 ${TOKEN_CSS}
 ${extra || ''}`;
@@ -1254,6 +1642,7 @@ ${pageHead}
 <body data-start="${esc(page.slug)}">
 ${pages.map((p, i) => pageSection(p, { active: i === 0 })).join('\n')}
 ${routerScript()}
+${siteRuntime()}
 ${bodyScript}
 </body>
 </html>`;
@@ -1277,6 +1666,7 @@ ${pageHead}
 </head>
 <body>
 ${pageSection(page, { active: true })}
+${siteRuntime()}
 ${bodyScript}
 </body>
 </html>`;
@@ -1288,6 +1678,7 @@ function elFromTemplate(type, props) {
   const el = {
     id: '', type, x: 0, y: 0, w: d.w || 900, h: d.h === undefined ? 'auto' : d.h, zidx: 1, visible: true, locked: false, name: '',
     text: d.text || '', src: d.src || '', alt: '', href: '', ph: d.ph || '', ff: 'inherit', fs: d.fs || '', fw: d.fw || '', lh: '', ls: '', ta: d.ta || '', col: d.col || '', bg: d.bg || '', gr: d.gr || '', op: 100,
+    price: d.price, currency: d.currency || '$', checkout: d.checkout || '', deadline: d.deadline || '', tabText: d.tabText || '', caption: d.caption || '', sticky: d.sticky === true, images: d.images || '',
     br: d.br || '', bd: d.bd || '', bs: d.bs || '', pad: d.pad || '', mxw: '', ov: 'visible', tf: '', fi: '', tr: '', bm: '', an: '', css: '', fsi: false, tdu: false, tds: false
   };
   return Object.assign(el, props || {});
@@ -1316,15 +1707,15 @@ function previewDoc(t, pageIndex, opts) {
 if (typeof document !== 'undefined' && document.head) {
   const tag = document.createElement('style');
   tag.id = 'wf-block-css';
-  tag.textContent = BLOCK_CSS + '\n' + canvasDeviceCSS();
+  tag.textContent = BLOCK_CSS + '\n' + RUNTIME_CSS + '\n' + canvasDeviceCSS();
   document.head.appendChild(tag);
 }
 
 window.StudioData = {
   REG, TPL, TPL_THEMES, SHADOWS, tokenVars, freshTheme, tplTheme, tplPages, tplCounts, templatePages, elFromTemplate,
   cs, S, D, T, esc, split, mix, hexToRgb, normalizeHex, clamp, elHeight,
-  BLOCK_CSS, RESPONSIVE_CSS, ANIM_CSS, FONT_LINK, canvasDeviceCSS, deviceRules,
-  buildDoc, previewDoc, pageSection, elMarkup,
+  BLOCK_CSS, RUNTIME_CSS, RESPONSIVE_CSS, ANIM_CSS, FONT_LINK, canvasDeviceCSS, deviceRules, richHtml,
+  buildDoc, previewDoc, pageSection, elMarkup, siteRuntime,
   bind: function (o) {
     if (o.state) state = o.state;
     if (o.pageHref) PAGEFN = o.pageHref;

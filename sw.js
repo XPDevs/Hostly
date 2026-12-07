@@ -1,27 +1,70 @@
-/* WebForge Studio service worker.
-   Offline-first for the studio files, network-first for pages and updates.json
-   so a new deployment is picked up on the next visit. */
-const CACHE = 'webforge-v7';
+/* WebForge Studio service worker, v8.
+   Offline-first for the studio files, network-first for pages and updates.json.
+   Clean navigation paths (/index, /store, /guide) resolve to the real .html
+   files so the address bar never has to show the extension. */
+
+const CACHE = 'webforge-v9';
 const CORE = [
   './index.html',
   './store.html',
+  './guide.html',
+  './guide.css',
+  './guide.js',
+  './404.html',
   './studio-data.js',
   './studio-content.js',
+  './studio-templates.js',
   './studio-more.js',
   './studio-tools.js',
-  './studio-plus.js',
-  './studio-templates.js',
   './studio-import.js',
+  './studio-plus.js',
+  './studio-pro.js',
+  './studio-responsive.js',
   './studio-update.js',
   './updates.json',
   './manifest.webmanifest',
   './icon.svg'
 ];
 
+const CLEAN = {
+  index: './index.html',
+  store: './store.html',
+  guide: './guide.html'
+};
+
 function cachePut(request, response) {
   if (!response || !response.ok) return;
   const copy = response.clone();
   caches.open(CACHE).then(cache => cache.put(request, copy)).catch(() => {});
+}
+
+function cleanTarget(url) {
+  const scope = new URL(self.registration.scope);
+  if (url.origin !== scope.origin) return null;
+  const path = url.pathname.replace(/\/+$/, '');
+  const scopePath = scope.pathname.replace(/\/+$/, '');
+  if (path === scopePath || path === '') return CLEAN.index;
+  const name = path.split('/').pop().replace(/\.html?$/i, '');
+  return CLEAN[name] || null;
+}
+
+function offlineNavigation(request, target, notFound) {
+  return caches.match(target || request)
+    .then(hit => hit || (notFound ? custom404() : null))
+    .then(hit => hit || new Response(
+      '<!doctype html><meta charset="utf-8"><title>Offline</title><p style="font:16px system-ui;padding:40px">This page is not available offline.</p>',
+      { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+    ));
+}
+
+function custom404() {
+  return caches.match('./404.html').then(hit => {
+    if (!hit) return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain' } });
+    return hit.text().then(body => new Response(body, {
+      status: 404,
+      headers: { 'Content-Type': 'text/html; charset=utf-8' }
+    }));
+  });
 }
 
 self.addEventListener('install', event => {
@@ -61,19 +104,34 @@ self.addEventListener('fetch', event => {
   const isNavigation = request.mode === 'navigate' ||
     (request.headers.get('accept') || '').includes('text/html');
 
-  if (isNavigation || isManifest) {
+  if (isManifest) {
     event.respondWith(
-      fetch(request, isManifest ? { cache: 'no-store' } : undefined)
+      fetch(request, { cache: 'no-store' })
         .then(response => {
-          if (isManifest) cachePut('./updates.json', response);
-          else cachePut(request, response);
+          cachePut('./updates.json', response);
           return response;
         })
-        .catch(() =>
-          caches.match(isManifest ? './updates.json' : request)
-            .then(hit => hit || (isNavigation ? caches.match('./index.html') : null))
-            .then(hit => hit || Response.error())
-        )
+        .catch(() => offlineNavigation(request, './updates.json', false))
+    );
+    return;
+  }
+
+  if (isNavigation) {
+    const target = cleanTarget(url);
+    const targetUrl = target ? new URL(target, self.registration.scope).href : null;
+
+    event.respondWith(
+      fetch(targetUrl || request, target ? { cache: 'no-store' } : undefined)
+        .then(response => {
+          if (response.ok) {
+            cachePut(target || request, response);
+            return response;
+          }
+          if (response.status === 404 && !target) return custom404();
+          if (response.status === 404 && target) throw new Error('Missing clean page');
+          return response;
+        })
+        .catch(() => offlineNavigation(request, target, true))
     );
     return;
   }
