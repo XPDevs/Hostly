@@ -1,5 +1,5 @@
 WebForge Studio 3.2
-===================
+=================== 
 
 A manual visual website builder that runs entirely in the browser.
 No account. No backend. No AI website builder. No hosting lock in.
