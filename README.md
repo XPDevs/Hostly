@@ -1,5 +1,5 @@
 WebForge Studio 3.2
-=================== 
+===================
 
 A manual visual website builder that runs entirely in the browser.
 No account. No backend. No AI website builder. No hosting lock in.
@@ -9,32 +9,65 @@ The 3.2 release adds a full desktop guide, clean navigation URLs, a publishing
 studio, responsive breakpoint rules and a clearer landing page. The editor is
 still local-first: your projects stay in the browser until you export them.
 
+Screenshots
+-----------
+These are captures of the running studio in a desktop browser, not mockups. The
+websites shown are the built-in templates, opened as a normal local project.
+
+**Landing page and studio status**
+
+![The WebForge Studio landing page with the hero, studio stats and status panel](assets/screenshots/dashboard.png)
+
+**Your websites, saved in the browser**
+
+![The local website library showing three saved websites with live thumbnails](assets/screenshots/library.png)
+
+**The editor: canvas, layers and the style inspector**
+
+![The editor with a template on the canvas, layers on the right and style controls on the left](assets/screenshots/editor.png)
+
+**Template store**
+
+![The template store with live previews, categories and filters](assets/screenshots/store.png)
+
+**The guide**
+
+![The guide with a chapter sidebar, in-page contents and search](assets/screenshots/guide.png)
+
+**Publishing studio**
+
+![The publishing studio with the journal, storefront, form, search and audit tools](assets/screenshots/publishing.png)
+
+**Responsive rules on a tablet layout**
+
+![The tablet layout with the responsive rules panel open](assets/screenshots/responsive.png)
+
 Files in this package
   index.html            the landing page and studio: dashboard, editor, tablet
                         and mobile versions, site check, history and updates
   store.html            the standalone template store, 276 complete websites
   guide.html            the complete desktop guide, built as a documentation site
-  guide.css             guide layout, sidebar, table of contents and print styles
-  guide.js              guide search, active section tracking, pager and shortcuts
-  studio-data.js        shared block registry (337 blocks), templates, theme tokens
+  css/guide.css         guide layout, sidebar, table of contents and print styles
+  js/guide.js           guide search, active section tracking, pager and shortcuts
+  js/studio-data.js     shared block registry (337 blocks), templates, theme tokens
                         and the renderer used by the studio, store and exports
-  studio-content.js     extra blocks, templates and colour themes
-  studio-templates.js   180 generated sector templates: 24 sectors by page format,
+  js/studio-content.js  extra blocks, templates and colour themes
+  js/studio-templates.js  180 generated sector templates: 24 sectors by page format,
                         each with its own palette, copy and 1 to 4 pages
-  studio-more.js        folders, tags, bulk actions, named versions, size report,
+  js/studio-more.js     folders, tags, bulk actions, named versions, size report,
                         weight panel and publish checklist
-  studio-tools.js       content packs, collections, code editor, motion timeline,
+  js/studio-tools.js    content packs, collections, code editor, motion timeline,
                         SVG and image studios, languages, form endpoints, layout
                         presets and the deployment assistant
-  studio-plus.js        190 local Studio+ actions across 12 categories, with its
+  js/studio-plus.js     190 local Studio+ actions across 12 categories, with its
                         own searchable panel and command palette entries
-  studio-import.js      project JSON importer and the HTML importer that turns
+  js/studio-import.js   project JSON importer and the HTML importer that turns
                         every element in a page into its own block
-  studio-pro.js         publishing studio: blog posts, store settings, form
+  js/studio-pro.js      publishing studio: blog posts, store settings, form
                         endpoints, site search, audits and a handoff report
-  studio-responsive.js  desktop, tablet and mobile overrides with live preview
+  js/studio-responsive.js  desktop, tablet and mobile overrides with live preview
                         and exported media rules
-  studio-update.js      version and service worker update detection
+  js/studio-update.js   version and service worker update detection
   updates.json          the latest published version, build and release notes
   sw.js                 offline cache, clean-path mapping and skip-waiting support
   404.html              clean URL fallback router and designed not-found page
@@ -43,13 +76,17 @@ Files in this package
   netlify.toml          Netlify build, redirect and header configuration
   vercel.json           Vercel clean URL and rewrite configuration
   manifest.webmanifest  installable app metadata
-  favicon.svg           app icon
+  assets/icon.svg       app icon
+  assets/screenshots/   desktop captures used in this README: dashboard, library,
+                        editor, store, guide, publishing and responsive views
+  tools/host.html       standalone preview helper for HTML snippets
 
 Open index.html in a browser to begin. It works from a folder, a static host or
-a USB stick. Keep the files together: the store needs studio-data.js,
-studio-content.js and studio-templates.js, and the studio also loads
-studio-more.js, studio-tools.js, studio-import.js, studio-plus.js,
-studio-pro.js, studio-responsive.js and studio-update.js.
+a USB stick. Keep the files together: the store needs js/studio-data.js,
+js/studio-content.js and js/studio-templates.js, and the studio also loads
+js/studio-more.js, js/studio-tools.js, js/studio-import.js, js/studio-plus.js,
+js/studio-pro.js, js/studio-responsive.js and js/studio-update.js. Stylesheets
+live in css/, scripts in js/ and the app icon in assets/.
 
 Clean URLs
   App navigation uses /index, /store and /guide, not index.html, store.html or
