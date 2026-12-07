@@ -77,8 +77,8 @@ Files in this package
   vercel.json           Vercel clean URL and rewrite configuration
   manifest.webmanifest  installable app metadata
   assets/icon.svg       app icon
-  assets/screenshots/   desktop captures used in this README: dashboard, library,
-                        editor, store, guide, publishing and responsive views
+  assets/screenshots/   desktop captures: dashboard, library, editor, store, guide,
+                        publishing and responsive views, plus the landing hero image
   tools/host.html       standalone preview helper for HTML snippets
 
 Open index.html in a browser to begin. It works from a folder, a static host or

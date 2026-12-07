@@ -3,27 +3,27 @@
    Clean navigation paths (/index, /store, /guide) resolve to the real .html
    files so the address bar never has to show the extension. */
 
-const CACHE = 'webforge-v9';
+const CACHE = 'webforge-v10';
 const CORE = [
   './index.html',
   './store.html',
   './guide.html',
-  './guide.css',
-  './guide.js',
+  './css/guide.css',
+  './js/guide.js',
   './404.html',
-  './studio-data.js',
-  './studio-content.js',
-  './studio-templates.js',
-  './studio-more.js',
-  './studio-tools.js',
-  './studio-import.js',
-  './studio-plus.js',
-  './studio-pro.js',
-  './studio-responsive.js',
-  './studio-update.js',
+  './js/studio-data.js',
+  './js/studio-content.js',
+  './js/studio-templates.js',
+  './js/studio-more.js',
+  './js/studio-tools.js',
+  './js/studio-import.js',
+  './js/studio-plus.js',
+  './js/studio-pro.js',
+  './js/studio-responsive.js',
+  './js/studio-update.js',
   './updates.json',
   './manifest.webmanifest',
-  './icon.svg'
+  './assets/icon.svg'
 ];
 
 const CLEAN = {
