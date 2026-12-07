@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Template store, WebForge Studio</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101318'/%3E%3Cpath d='M8 10l4 13 4-9 4 9 4-13' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<meta name="description" content="Seventy two finished websites for WebForge Studio. Every card is the real template rendered live, ready to edit and export.">
+<meta name="description" content="The full WebForge Studio template library, rendered live and ready to edit and export. Every card is a working website, not a screenshot.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -67,7 +67,6 @@ img{display:block;max-width:100%}
 .facts b{font-family:var(--dp);font-size:24px;font-weight:800;letter-spacing:-.02em}
 .facts span{font-size:9px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#98a3b6}
 .hero-note{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:10.5px;color:#9fabc0;flex-wrap:wrap}
-.hero-note i{width:5px;height:5px;border-radius:50%;background:#5ee0a0;display:inline-block}
 
 /* tools */
 .tools{display:flex;align-items:center;gap:10px;padding:8px 0 6px;flex-wrap:wrap;position:sticky;top:62px;z-index:20;background:linear-gradient(180deg,var(--bg) 72%,rgba(245,246,248,.65))}
@@ -186,7 +185,7 @@ footer a:hover{color:var(--ink)}
 <main class="wrap">
   <section class="hero">
     <div class="eyebrow">Template store</div>
-    <h1>Seventy two finished websites, ready to become yours.</h1>
+    <h1 id="heroTitle">Finished websites, ready to become yours.</h1>
     <p>Every card below is the real template rendered live from the same blocks you edit in the studio. Nothing here is a screenshot. Pick a design, change the words, colours and images, then export a plain folder of HTML files.</p>
     <div class="facts">
       <div><b id="fTpl">0</b><span>Templates</span></div>
@@ -195,7 +194,7 @@ footer a:hover{color:var(--ink)}
       <div><b id="fBlock">0</b><span>Blocks in use</span></div>
       <div><b>100%</b><span>Editable</span></div>
     </div>
-    <div class="hero-note"><i></i><span>No account, no watermark, no license key. A template becomes a new website in your studio, and your other projects are left alone.</span></div>
+    <div class="hero-note"><span>No account, no watermark, no license key, no AI builder. A template becomes a new website in your studio, and your other projects are left alone.</span></div>
   </section>
 
   <div class="tools">
@@ -254,6 +253,7 @@ footer a:hover{color:var(--ink)}
 
 <script src="studio-data.js"></script>
 <script src="studio-content.js"></script>
+<script src="studio-templates.js"></script>
 <script>
 'use strict';
 var SD=window.StudioData, TPL=SD.TPL;
@@ -262,6 +262,7 @@ var qa=function(s){return Array.prototype.slice.call(document.querySelectorAll(s
 var esc=SD.esc, tplTheme=SD.tplTheme, tplPages=SD.tplPages, tplCounts=SD.tplCounts;
 
 var cat='All', sort='curated', current=-1, detailDev=1280, detailPage=0;
+try{var catParam=new URLSearchParams(location.search).get('cat');if(catParam)cat=catParam;}catch(e){}
 var docCache={};
 var CARD_W=1280;
 
@@ -290,6 +291,7 @@ function renderFacts(){
   var pages=0,blocks=0,cats={};
   TPL.forEach(function(t){var c=tplCounts(t);pages+=c.pages;blocks+=c.els;cats[t.cat]=1});
   $('fTpl').textContent=TPL.length;
+  var ht=$('heroTitle');if(ht)ht.textContent=TPL.length+' finished websites, ready to become yours.';
   $('fCat').textContent=Object.keys(cats).length;
   $('fPage').textContent=pages;
   $('fBlock').textContent=blocks;

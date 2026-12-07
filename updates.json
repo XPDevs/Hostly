@@ -1,0 +1,11 @@
+{
+  "version": "3.1.0",
+  "build": "2026.12.07.1",
+  "channel": "stable",
+  "released": "2026-12-07",
+  "notes": [
+    { "type": "new", "text": "Studio+ tools, more templates, better imports and resizing" },
+    { "type": "improved", "text": "Homepage, HTML and project imports" }
+  ],
+  "minVersion": "3.0.0"
+}
