@@ -157,20 +157,23 @@ footer a:hover{color:var(--ink)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2f5bea">
+<script>
+(function(){try{var p=location.pathname;if(/\.html?$/i.test(p)){history.replaceState(null,'',p.replace(/\.html?$/i,'')+location.search+location.hash)}}catch(e){}})();
+</script>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index">
       <span class="brandmark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="12" r="2"/></svg></span>
       <span class="brandname">WebForge</span>
       <span class="brandtag">Store</span>
     </a>
     <nav class="topnav">
-      <a href="index.html">All websites</a>
-      <a class="on" href="store.html">Templates</a>
-      <a href="index.html?view=studio" id="studioLink">Studio</a>
-      <a href="index.html#guide" id="guideLink">Guide</a>
+      <a href="index">All websites</a>
+      <a class="on" href="store" aria-current="page">Templates</a>
+      <a href="index?view=studio" id="studioLink">Studio</a>
+      <a href="guide" id="guideLink">Guide</a>
     </nav>
     <span class="spacer"></span>
     <div class="searchbox">
@@ -220,7 +223,7 @@ footer a:hover{color:var(--ink)}
 
   <footer>
     <span>WebForge Studio template store. Previews are rendered live at 1280 pixels and scaled to fit each card.</span>
-    <span><a href="index.html">Your websites</a> &nbsp; <a href="index.html?view=studio">Open the studio</a></span>
+    <span><a href="index">Your websites</a> &nbsp; <a href="index?view=studio">Open the studio</a> &nbsp; <a href="guide">Read the guide</a></span>
   </footer>
 </main>
 
@@ -427,7 +430,7 @@ function applyTemplate(i){
   var t=TPL[i];if(!t)return;
   var btns=qa('[data-use]');
   btns.forEach(function(b){b.setAttribute('disabled','disabled')});
-  var go=function(){location.href='index.html?tpl='+i};
+  var go=function(){location.href='index?tpl='+i};
   setTimeout(go,120);
 }
 function openFullSize(){
@@ -478,7 +481,7 @@ $('dside').addEventListener('click',function(ev){
   if(use){applyTemplate(+use.dataset.use);return}
   if(ev.target.closest('#dback2'))closeDetail();
 });
-$('newSite').addEventListener('click',function(){location.href='index.html?new=1'});
+$('newSite').addEventListener('click',function(){location.href='index?new=1'});
 window.addEventListener('resize',function(){if(current>=0)renderDetailFrame()});
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){if(current>=0)closeDetail();return}
@@ -486,11 +489,17 @@ document.addEventListener('keydown',function(e){
   if(e.key==='ArrowRight'&&current>=0){detailPage=Math.min(detailPage,(tplPages(TPL[current]).length)-1);renderDetailPages();renderDetailFrame()}
   if(e.key==='ArrowLeft'&&current>=0){detailPage=Math.max(0,detailPage-1);renderDetailPages();renderDetailFrame()}
 });
-// return link: keep the studio origin when the store was opened from there
+// Return link: keep the studio path and query when the store was opened from there.
+// Accepts index, index.html, /Hostly/index and index?view=studio, then normalises to a clean URL.
 (function(){
   try{
     var from=new URLSearchParams(location.search).get('from');
-    if(from&&/^index\.html/.test(from))$('studioLink').href=from;
+    if(!from)return;
+    var u=new URL(from,location.href);
+    if(u.origin!==location.origin)return;
+    if(/\/index(?:\.html)?$/.test(u.pathname)){
+      $('studioLink').href=u.pathname.replace(/index(?:\.html)?$/,'index')+u.search+u.hash;
+    }
   }catch(e){}
 })();
 renderFacts();renderCats();renderGrid();

@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide · WebForge Studio</title>
+<meta name="description" content="The complete WebForge Studio guide: build, design, publish and maintain a website you own. Written for beginners and useful for experienced designers.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101318'/%3E%3Cpath d='M8 10l4 13 4-9 4 9 4-13' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guide.css">
+<noscript><style>.doc-chapter{display:block !important}.docs-side,.docs-toc{display:none !important}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#docMain">Skip to guide content</a>
+
+<header class="doc-top">
+  <div class="doc-top-in">
+    <a class="doc-brand" href="index" aria-label="WebForge Studio home">
+      <span class="doc-brandmark" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="12" r="2"/></svg>
+      </span>
+      <span class="doc-brandname">WebForge</span>
+      <span class="doc-brandtag">Guide</span>
+    </a>
+    <nav class="doc-nav" aria-label="Main">
+      <a href="index">Websites</a>
+      <a href="store">Templates</a>
+      <a href="guide" aria-current="page">Guide</a>
+    </nav>
+    <div class="doc-top-space"></div>
+    <div class="doc-search">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="docSearch" type="search" placeholder="Search the guide" aria-label="Search the guide" aria-controls="searchResults" autocomplete="off" spellcheck="false">
+      <span class="slash" aria-hidden="true">/</span>
+    </div>
+    <a class="doc-cta" href="index?new=1">
+      Open the studio
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="docs-shell">
+  <aside class="docs-side" aria-label="Guide contents">
+    <p class="side-label">The complete guide</p>
+          <div class="search-results" id="searchResults" role="region" aria-label="Guide search results" hidden>
+      <div class="search-results-head"><b>Matching sections</b><span id="searchCount" aria-live="polite">0</span></div>
+      <ul class="search-results-list" id="searchList"></ul>
+      <div class="search-empty" id="searchEmpty" hidden>No section matches that. Try <b>export</b>, <b>responsive</b> or <b>forms</b>.</div>
+    </div>
+
+    <nav class="side-nav" aria-label="Chapters">
+      <div class="side-chapter" data-chapter-group="start">
+        <a href="#start" data-chapter-link="start"><span class="num">01</span>Start here</a>
+        <ul class="side-sections">
+          <li><a href="#what-is-webforge" data-section-link="what-is-webforge">What WebForge is</a></li>
+          <li><a href="#what-you-own" data-section-link="what-you-own">What you own</a></li>
+          <li><a href="#what-you-need" data-section-link="what-you-need">What you need</a></li>
+          <li><a href="#how-it-works" data-section-link="how-it-works">How it works</a></li>
+        </ul>
+      </div>
+
+      <div class="side-chapter" data-chapter-group="first-site">
+        <a href="#first-site" data-chapter-link="first-site"><span class="num">02</span>Your first site</a>
+        <ul class="side-sections">
+          <li><a href="#choose-start" data-section-link="choose-start">Template or blank</a></li>
+          <li><a href="#name-and-save" data-section-link="name-and-save">Name and save</a></li>
+          <li><a href="#add-and-edit" data-section-link="add-and-edit">Add and edit</a></li>
+          <li><a href="#preview-and-export" data-section-link="preview-and-export">Preview and export</a></li>
+          <li><a href="#recover-and-undo" data-section-link="recover-and-undo">Undo and recovery</a></li>
+        </ul>
+      </div>
+
+      <div class="side-chapter" data-chapter-group="interface">
+        <a href="#interface" data-chapter-link="interface"><span class="num">03</span>The interface</a>
+        <ul class="side-sections">
+          <li><a href="#dashboard" data-section-link="dashboard">Dashboard</a></li>
+          <li><a href="#editor" data-section-link="editor">The editor</a></li>
+          <li><a href="#insert-panel" data-section-link="insert-panel">Insert panel</a></li>
+          <li><a href="#canvas" data-section-link="canvas">Canvas</a></li>
+          <li><a href="#layers" data-section-link="layers">Layers</a></li>
+          <li><a href="#inspector" data-section-link="inspector">Inspector</a></li>
+          <li><a href="#pages-theme-assets" data-section-link="pages-theme-assets">Pages, theme and assets</a></li>
+          <li><a href="#command-palette" data-section-link="command-palette">Command palette</a></li>
+        </ul>
+      </div>
+
+      <div class="side-chapter" data-chapter-group="blocks">
+        <a href="#blocks" data-chapter-link="blocks"><span class="num">04</span>Blocks and layout</a>
+        <ul class="side-sections">
+          <li><a href="#block-families" data-section-link="block-families">Block families</a></li>
+          <li><a href="#add-select-move" data-section-link="add-select-move">Add, select, move</a></li>
+          <li><a href="#resize-fit" data-section-link="resize-fit">Resize and fit</a></li>
+          <li><a href="#stacking-order" data-section-link="stacking-order">Stacking and order</a></li>
+          <li><a href="#lock-hide" data-section-link="lock-hide">Lock and hide</a></li>
+          <li><a href="#reusable-sections" data-section-link="reusable-sections">Reusable sections</a></li>
+        </ul>
+      </div>
+
+      <div class="side-chapter" data-chapter-group="responsive">
+        <a href="#responsive" data-chapter-link="responsive"><span class="num">05</span>Responsive design</a>
+        <ul class="side-sections">
+          <li><a href="#breakpoints" data-section-link="breakpoints">Breakpoints</a></li>
+          <li><a href="#overrides" data-section-link="overrides">Per-element overrides</a></li>
+          <li><a href="#mobile-stacking" data-section-link="mobile-stacking">Mobile stacking</a></li>
+          <li><a href="#testing" data-section-link="testing">Testing a layout</a></li>
+        </ul>
+      </div>
+
+      <div class="side-chapter" data-chapter-group="pages">
+        <a href="#pages" data-chapter-link="pages"><span class="num">06</span>Pages and navigation</a>
+        <ul class="side-sections">
+          <li><a href="#create-pages" data-section-link="create-pages">Create pages</a></li>
+          <li><a href="#menus" data-section-link="menus">Menus and breadcrumbs</a></li>
+          <li><a href="#clean-urls" data-section-link="clean-urls">Clean URLs</a></li>
+          <li><a href="#not-found" data-section-link="not-found">The 404 page</a></li>
+          <li><a href="#internal-links" data-section-link="internal-links">Internal links</a></li>
+        </ul>
+      </div>
+
+      <div class="side-chapter" data-chapter-group="content">
+        <a href="#content" data-chapter-link="content"><span class="num">07</span>Content and publishing</a>
+        <ul class="side-sections">
+          <li><a href="#rich-text" data-section-link="rich-text">Rich text</a></li>
+          <li><a href="#collections" data-section-link="collections">Collections</a></li>
+          <li><a href="#blog" data-section-link="blog">Blog publishing</a></li>
+          <li><a href="#store" data-section-link="store">Store and cart</a></li>
+          <li><a href="#bookings-events" data-section-link="bookings-events">Bookings and events</a></li>
+          <li><a href="#forms" data-section-link="forms">Forms</a></li>
+          <li><a href="#site-search" data-section-link="site-search">Site search</a></li>
+        </ul>
+      </div>
+
+      <div class="side-chapter" data-chapter-group="design">
+        <a href="#design" data-chapter-link="design"><span class="num">08</span>Design and media</a>
+        <ul class="side-sections">
+          <li><a href="#theme" data-section-link="theme">Theme</a></li>
+          <li><a href="#typography" data-section-link="typography">Typography</a></li>
+          <li><a href="#colour" data-section-link="colour">Colour</a></li>
+          <li><a href="#spacing" data-section-link="spacing">Spacing</a></li>
+          <li><a href="#motion" data-section-link="motion">Motion</a></li>
+          <li><a href="#media-studios" data-section-link="media-studios">Image and SVG studios</a></li>
+        </ul>
+      </div>
+
+      <div class="side-chapter" data-chapter-group="quality">
+        <a href="#quality" data-chapter-link="quality"><span class="num">09</span>SEO and quality</a>
+        <ul class="side-sections">
+          <li><a href="#seo-basics" data-section-link="seo-basics">SEO basics</a></li>
+          <li><a href="#schema" data-section-link="schema">Structured data</a></li>
+          <li><a href="#sitemap-rss" data-section-link="sitemap-rss">Sitemap and RSS</a></li>
+          <li><a href="#accessibility" data-section-link="accessibility">Accessibility</a></li>
+          <li><a href="#performance" data-section-link="performance">Performance</a></li>
+          <li><a href="#image-optimisation" data-section-link="image-optimisation">Image optimisation</a></li>
+        </ul>
+      </div>
+
+      <div class="side-chapter" data-chapter-group="publish">
+        <a href="#publish" data-chapter-link="publish"><span class="num">10</span>Export and publish</a>
+        <ul class="side-sections">
+          <li><a href="#export-formats" data-section-link="export-formats">Export formats</a></li>
+          <li><a href="#clean-url-hosting" data-section-link="clean-url-hosting">Clean URLs on a host</a></li>
+          <li><a href="#hosts" data-section-link="hosts">Static hosts</a></li>
+          <li><a href="#domains-ssl" data-section-link="domains-ssl">Domains and SSL</a></li>
+          <li><a href="#forms-endpoints" data-section-link="forms-endpoints">Form endpoints</a></li>
+          <li><a href="#backups" data-section-link="backups">Backups</a></li>
+        </ul>
+      </div>
+
+      <div class="side-chapter" data-chapter-group="imports">
+        <a href="#imports" data-chapter-link="imports"><span class="num">11</span>Importing work</a>
+        <ul class="side-sections">
+          <li><a href="#project-json" data-section-link="project-json">Project JSON</a></li>
+          <li><a href="#html-import" data-section-link="html-import">HTML import</a></li>
+          <li><a href="#import-options" data-section-link="import-options">Import options</a></li>
+          <li><a href="#import-limits" data-section-link="import-limits">Limits</a></li>
+        </ul>
+      </div>
+
+      <div class="side-chapter" data-chapter-group="reference">
+        <a href="#reference" data-chapter-link="reference"><span class="num">12</span>Reference</a>
+        <ul class="side-sections">
+          <li><a href="#studio-plus" data-section-link="studio-plus">Studio+ actions</a></li>
+          <li><a href="#studio-tools" data-section-link="studio-tools">Studio tools</a></li>
+          <li><a href="#shortcuts" data-section-link="shortcuts">Keyboard shortcuts</a></li>
+          <li><a href="#troubleshooting" data-section-link="troubleshooting">Troubleshooting</a></li>
+          <li><a href="#privacy" data-section-link="privacy">Privacy and limits</a></li>
+          <li><a href="#glossary" data-section-link="glossary">Glossary</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <p class="side-note"><b>337 blocks</b>, <b>276 templates</b> and <b>190 actions</b>. The guide is desktop-first; the content remains readable on a phone.</p>
+  </aside>
+
+  <main class="docs-main" id="docMain">
+    <div class="mobile-note">This guide is designed for a desktop screen. You can read the current chapter here, but the sidebar and page outline are hidden on a phone.</div>
+
+    <div class="doc-breadcrumb">
+      <a href="guide">Guide</a>
+      <span class="sep">/</span>
+      <span id="crumbChapter">Start here</span>
+    </div>
+
+    <article class="doc-article" id="docArticle">
+      <section id="start" class="doc-chapter is-active" data-chapter="start" data-title="Start here" data-number="01">
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span>Chapter 1</span><span class="dot"></span><span>Start here</span><span class="dot"></span><span class="time" data-reading-time></span></div>
+          <h1>Build a website you actually own.</h1>
+          <p class="chapter-lead">WebForge Studio is a manual visual website builder that runs in your browser. You compose a site from blocks, style every layer, and export plain HTML files. There is no account to create, no subscription waiting at the end and no platform holding your work.</p>
+        </header>
+        <div class="chapter-body">
+          <h2 id="what-is-webforge">What WebForge is</h2>
+          <p>WebForge is a design tool and a code generator in one. The canvas is the design surface; the export is the product. Every card, grid, gallery, menu and form is a real block with its own markup, and the exported folder contains ordinary HTML, CSS and a little JavaScript. Nothing needs a server to render.</p>
+          <p>The studio ships with <strong>337 blocks</strong>, <strong>276 complete templates</strong>, a command palette and <strong>190 Studio+ actions</strong> for shaping a project. It is deliberately manual: you choose the layout and write the words. There is no AI generator, no prompt box and no automatically written copy.</p>
+          <div class="feature-grid">
+            <div class="feature-card"><b>Visual, not abstract</b><span>Move real elements around a real page. The canvas uses the same block renderer as the export.</span></div>
+            <div class="feature-card"><b>Local by design</b><span>Projects live in this browser's storage. Editing and exporting do not send your site anywhere.</span></div>
+            <div class="feature-card"><b>Static output</b><span>The result is a folder of files that works on any static host, a USB stick or a local folder.</span></div>
+            <div class="feature-card"><b>No subscription layer</b><span>There is no account, no seat count and no lock on the files you made.</span></div>
+          </div>
+          <div class="callout note"><span class="mark">i</span><div><b>This guide is for the current 3.2 build.</b> Labels may move slightly between releases. The concepts, the block model and the export contract are stable.</div></div>
+
+          <h2 id="what-you-own">What you own</h2>
+          <p>You own the exported files, the editable project file and the content you wrote. The studio does not claim a licence over your work and does not need to stay installed for the site to keep working.</p>
+          <ul>
+            <li><strong>Your project</strong> is saved in IndexedDB in this browser. You can download a project file at any time from the Export dialog.</li>
+            <li><strong>Your pages</strong> export as HTML with their CSS inline. You can open them in any editor, put them in Git, or hand them to another developer.</li>
+            <li><strong>Your content</strong> is ordinary text, images and links. There is no proprietary content database behind the export.</li>
+            <li><strong>Your domain and hosting</strong> stay in your name. The deployment assistant gives you the files and steps; it does not take ownership of the account.</li>
+          </ul>
+          <p>There is no account system and no analytics. The studio does not receive a copy of your project or a record of what you clicked. Google Fonts is requested when the studio loads, and images you add from a URL are loaded from that address; those requests are the only routine network activity in the editor.</p>
+
+          <h2 id="what-you-need">What you need</h2>
+          <p>A modern desktop browser is enough. Chrome, Edge, Firefox and Safari all work. A mouse or trackpad makes layout work much easier; the interface is designed for a screen at least 1100 pixels wide.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>You need</th><th>Why</th><th>Notes</th></tr></thead>
+              <tbody>
+                <tr><td><b>A browser</b></td><td>Runs the studio and stores the project</td><td>Keep browser storage enabled for the site</td></tr>
+                <tr><td><b>Somewhere to host files</b></td><td>Makes the exported site public</td><td>Any static host, from GitHub Pages to a folder on a web server</td></tr>
+                <tr><td><b>Words and images</b></td><td>The content of the site</td><td>You can start with placeholder copy and replace it later</td></tr>
+                <tr><td><b>A domain, optional</b></td><td>A memorable address</td><td>Hosts usually provide a free subdomain first</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>You do not need Node, npm, a build step, a database, a server or a developer. You also do not need to understand HTML to start. The code is there when you want it, not as a prerequisite.</p>
+
+          <h2 id="how-it-works">How it works</h2>
+          <p>The working model is simple enough to keep in your head:</p>
+          <ol class="steps">
+            <li><b>Choose a starting point</b><span>Open a template to learn the structure, or start blank when you already know what you want to build.</span></li>
+            <li><b>Compose the page</b><span>Insert blocks, position them on the canvas, then adjust type, colour and spacing in the Inspector.</span></li>
+            <li><b>Add pages and behaviour</b><span>Create the other pages, connect the navigation, add forms, a blog, a store or a booking flow where the site needs one.</span></li>
+            <li><b>Check the result</b><span>Preview the real site, test the tablet and mobile layouts, run the site checks and fix anything that is flagged.</span></li>
+            <li><b>Export and publish</b><span>Download a ZIP or a single file. Upload it to a static host and point the domain at it.</span></li>
+          </ol>
+          <div class="callout tip"><span class="mark">+</span><div><b>Start with one page, not the whole site.</b> A strong home page teaches you the block system faster than planning twelve pages in the abstract. Add the rest once the visual language is clear.</div></div>
+          <p>If you have never built a site before, continue to <a href="#first-site">Your first site</a>. If you already know the interface, jump to <a href="#blocks">Blocks and layout</a> or <a href="#publish">Export and publish</a>.</p>
+        </div>
+      </section>
+
+      <section id="first-site" class="doc-chapter" data-chapter="first-site" data-title="Your first site" data-number="02" hidden>
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span>Chapter 2</span><span class="dot"></span><span>Your first site</span><span class="dot"></span><span class="time" data-reading-time></span></div>
+          <h1>From an empty canvas to a real page in ten minutes.</h1>
+          <p class="chapter-lead">This chapter is a complete first pass. You will choose a starting point, add a few blocks, make the page yours, check it at phone width and export a folder you can upload. No prior experience is assumed.</p>
+        </header>
+        <div class="chapter-body">
+          <h2 id="choose-start">Template or blank canvas</h2>
+          <p>Both routes use the same editor, so you cannot make the wrong choice permanently. A template gives you a finished structure and copy to react to. A blank project gives you an empty page and the full block library.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Start with</th><th>Best when</th><th>What happens next</th></tr></thead>
+              <tbody>
+                <tr><td><b>A template</b></td><td>You want a proven structure or need to see what good looks like</td><td>The template opens as a new website. Edit the copy, swap images and keep the layout.</td></tr>
+                <tr><td><b>A blank website</b></td><td>You have a clear layout in mind, or you want to learn block by block</td><td>You get a clean page. Add sections from the Insert panel.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>To browse templates, open <a href="store">the template store</a> from the top navigation. Use the sector chips to narrow the list and open a card preview to see every page. Choosing <strong>Use template</strong> creates a new project; it does not overwrite the site you already have open.</p>
+          <div class="callout note"><span class="mark">i</span><div><b>Templates are editable, not locked.</b> Every section is made from the same blocks as a blank project. You can delete, reorder, restyle or replace any part of a template.</div></div>
+
+          <h2 id="name-and-save">Name the project and understand saving</h2>
+          <p>Give the project a working name in the top bar. The name is for you; it does not decide the domain. You can rename it later without changing the exported site.</p>
+          <p>The studio saves as you work. A small status line near the project name tells you whether the last change is stored. Named versions are stronger than a single autosave: open the history panel and save a version before a large experiment, then restore it if the experiment does not work.</p>
+          <ul>
+            <li><strong>Autosave</strong> keeps the current state after edits. It is not a version history.</li>
+            <li><strong>Named versions</strong> keep a labelled restore point, such as “Home page approved” or “Before the palette change”.</li>
+            <li><strong>Project file</strong> is a portable backup. Download one before switching computers or clearing browser data.</li>
+            <li><strong>Export</strong> creates the site files. It does not replace a project backup; you need both if you want to keep editing later.</li>
+          </ul>
+
+          <h2 id="add-and-edit">Add and edit the first blocks</h2>
+          <p>Open the <strong>Insert</strong> tab on the left. The blocks are grouped by purpose, and the search field filters by name. For a simple home page, this sequence works well:</p>
+          <ol class="steps">
+            <li><b>Add a heading</b><span>Insert a Heading 1 block and write one clear sentence about what the site offers. Keep it concrete.</span></li>
+            <li><b>Add a paragraph</b><span>Explain who it is for and what happens next. Two sentences are usually enough above the fold.</span></li>
+            <li><b>Add a button</b><span>Give the main action a label that describes the result: “See the work”, “Book a table”, “Start a project”.</span></li>
+            <li><b>Add a section or columns block</b><span>Use a three-column feature grid for proof, services or benefits. Replace the placeholder copy.</span></li>
+            <li><b>Add a footer</b><span>Include the essentials: contact details, opening hours, legal links and the year.</span></li>
+          </ol>
+          <p>Select any block on the canvas to edit it in the right-hand Inspector. Text fields change the content; the style sections change type, colour, spacing, border and effects. You can also drag a block to reposition it. The exact controls depend on the block type.</p>
+          <div class="callout tip"><span class="mark">+</span><div><b>Use the block name, not the shape.</b> “Heading 1” carries real heading semantics for search engines and screen readers. Avoid using four separate paragraph blocks just to make text look large.</div></div>
+
+          <h2 id="preview-and-export">Preview the real site, then export</h2>
+          <p>The canvas is an editing surface; the preview is the actual exported page. Open <strong>Preview</strong> from the stage bar to check the page at desktop, tablet and phone widths. Then use <strong>Export</strong> to choose the output:</p>
+          <ul>
+            <li><strong>Website ZIP</strong> contains one HTML file per page, a sitemap, robots file and a README with the site settings.</li>
+            <li><strong>Single HTML file</strong> puts the whole site in one routed document. It is convenient for a small site or an email attachment.</li>
+            <li><strong>Project file</strong> is the editable backup. Keep this even after you publish.</li>
+          </ul>
+          <p>Unzip the website package and open <code>index.html</code> in a browser. If it looks right locally, the files are ready to upload. Follow <a href="#hosts">Static hosts</a> for the upload step.</p>
+          <div class="callout note"><span class="mark">i</span><div><b>Local preview and clean URLs.</b> The exported folder opens without a server. Clean URLs such as <code>/about</code> need a host that rewrites requests, or the included router and host configuration. The publishing chapter explains which hosts support that.</div></div>
+
+          <h2 id="recover-and-undo">Undo, versions and recovery</h2>
+          <p>Undo and redo are in the top bar and on <kbd>Ctrl</kbd> <kbd>Z</kbd> and <kbd>Ctrl</kbd> <kbd>Y</kbd>. Undo covers edits in the current session; named versions cover larger decisions across sessions.</p>
+          <p>If a page starts to feel wrong, do not keep stacking fixes on it. Duplicate the page, strip it back to the section that works, or restore the last named version. The history panel is there to make experimentation cheap.</p>
+          <div class="callout warn"><span class="mark">!</span><div><b>Browser storage is not a backup.</b> Clearing site data, using private browsing or changing browser profiles can remove local projects. Download a project file after any substantial session.</div></div>
+        </div>
+      </section>
+
+      <section id="interface" class="doc-chapter" data-chapter="interface" data-title="The interface" data-number="03" hidden>
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span>Chapter 3</span><span class="dot"></span><span>The interface</span><span class="dot"></span><span class="time" data-reading-time></span></div>
+          <h1>A map of the studio.</h1>
+          <p class="chapter-lead">The interface has two modes: the dashboard where websites live, and the editor where a website is built. Once you know which panel owns which decision, the tool becomes much faster.</p>
+        </header>
+        <div class="chapter-body">
+          <h2 id="dashboard">The dashboard</h2>
+          <p>The dashboard is the home screen. It shows your websites, the template library, a sector browser, quick tools and the current release notes. When the list is empty, it also acts as the landing page for the studio.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Area</th><th>What it does</th></tr></thead>
+              <tbody>
+                <tr><td><b>Your websites</b></td><td>Every project in this browser. Open, export, duplicate, tag or delete a card. Select several cards for bulk actions.</td></tr>
+                <tr><td><b>Templates</b></td><td>The full template store, filtered by sector, style or search.</td></tr>
+                <tr><td><b>Everything in the studio</b></td><td>Direct shortcuts to imports, content packs, code, languages, deployment and the guide.</td></tr>
+                <tr><td><b>Browse by sector</b></td><td>Jump into a template category such as Health &amp; Dental or Trades &amp; Home Services.</td></tr>
+                <tr><td><b>Studio status</b></td><td>Storage in use, connection state, library counts and the update check.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="editor">The editor</h2>
+          <p>The editor is arranged around the canvas. The left panel inserts and styles; the right panel inspects, layers and manages the page; the top bar holds project-level actions.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Region</th><th>Controls</th></tr></thead>
+              <tbody>
+                <tr><td><b>Top bar</b></td><td>Project name, page switcher, undo and redo, command palette, preview, export and the website menu.</td></tr>
+                <tr><td><b>Stage bar</b></td><td>Desktop, tablet and mobile canvases, width, zoom, fit, preview, Studio tools and Studio+.</td></tr>
+                <tr><td><b>Left panel</b></td><td><b>Insert</b> for blocks, <b>Style</b> for global theme and type controls.</td></tr>
+                <tr><td><b>Canvas</b></td><td>The live page. Select, drag, resize and reorder blocks here.</td></tr>
+                <tr><td><b>Right panel</b></td><td><b>Layers</b>, <b>Pages</b>, <b>Page</b>, <b>Theme</b>, <b>Assets</b>, <b>Check</b> and <b>Weight</b>.</td></tr>
+                <tr><td><b>Status bar</b></td><td>Selection details, history, storage mode and the current tip.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="insert-panel">The Insert panel</h2>
+          <p>Insert is the block library. Search by name or browse the category chips. Drag a card onto the canvas, or click it to place it below the current content. Blocks are grouped by layout, text, lists, media, interactive, forms, tables, components, sections, commerce, editorial, academic, semantic and data.</p>
+          <p>New blocks inherit the active theme. If you insert before choosing a palette, the block still updates when the theme changes later. The Insert panel is also the place to find section patterns: hero, feature grid, testimonial, pricing, call to action and footer.</p>
+
+          <h2 id="canvas">The canvas</h2>
+          <p>The canvas is a positioned page, not a document flow editor. Each block has an x and y position, a width, a stacking order and its own height. That freedom is why overlapping elements and editorial layouts are possible; it is also why the Layers panel matters.</p>
+          <ul>
+            <li><strong>Click</strong> a block to select it. Drag inside the block to move it.</li>
+            <li><strong>Drag the side handles</strong> to resize. Text blocks change font size with width; complex blocks scale their content.</li>
+            <li><strong>Drag a corner handle</strong> to change width and height together where the block allows it.</li>
+            <li><strong>Click a Layers row</strong> when the block you want is underneath another one.</li>
+          </ul>
+          <p>The dotted canvas background is an editing guide, not part of the exported design. Grid and snapping controls live in the stage bar and the Page tab.</p>
+
+          <h2 id="layers">The Layers panel</h2>
+          <p>Layers lists every block on the current page in stacking order. Click a row to select the block; drag rows to change the order. Use the eye to hide a block while working and the lock to prevent accidental movement.</p>
+          <p>When two blocks overlap and you cannot click the one underneath, select it in Layers. When a block disappears behind another, raise it here rather than guessing at coordinates.</p>
+
+          <h2 id="inspector">The Inspector</h2>
+          <p>The Inspector shows the properties of the selected block. The exact fields depend on the block, but the pattern is consistent:</p>
+          <ul>
+            <li><strong>Content</strong> — text, image source, alt text, link, button label.</li>
+            <li><strong>Typography</strong> — font, size, weight, line height, letter spacing, alignment.</li>
+            <li><strong>Appearance</strong> — colour, background, border, radius, shadow, opacity.</li>
+            <li><strong>Layout</strong> — position, width, height, fit mode, content scale, stacking order.</li>
+            <li><strong>Responsive</strong> — tablet and mobile overrides where the build supports them.</li>
+          </ul>
+          <p>Nothing in the Inspector is permanent. Every change is undoable, and every visible control maps to exported CSS.</p>
+
+          <h2 id="pages-theme-assets">Pages, theme and assets</h2>
+          <p>The right panel also holds the site-level tools:</p>
+          <div class="feature-grid">
+            <div class="feature-card"><b>Pages</b><span>Create, rename, reorder and delete pages. Set the page title, description, address and per-page CSS.</span></div>
+            <div class="feature-card"><b>Page</b><span>Per-page metadata, background, canvas width and search settings.</span></div>
+            <div class="feature-card"><b>Theme</b><span>Global colours, fonts, radius, shadow, content width and reusable tokens.</span></div>
+            <div class="feature-card"><b>Assets</b><span>Images and files used by the project. Keep the asset list clean before exporting.</span></div>
+            <div class="feature-card"><b>Check</b><span>Readiness checks for links, metadata, forms and common publishing mistakes.</span></div>
+            <div class="feature-card"><b>Weight</b><span>Page weight, image sizes and the exported footprint.</span></div>
+          </div>
+
+          <h2 id="command-palette">The command palette</h2>
+          <p>Press <kbd>Ctrl</kbd> <kbd>K</kbd> or <kbd>Cmd</kbd> <kbd>K</kbd> to search every action in the studio. Type a block name, a page action or a tool. The palette is faster than hunting through menus once you know roughly what the action is called.</p>
+          <p><kbd>Alt</kbd> <kbd>P</kbd> opens Studio+ directly. <kbd>Escape</kbd> closes the current panel or dialog. The palette and Studio+ search are different: the palette covers the whole studio, while Studio+ groups transformations and production actions.</p>
+        </div>
+      </section>
+
+      <section id="blocks" class="doc-chapter" data-chapter="blocks" data-title="Blocks and layout" data-number="04" hidden>
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span>Chapter 4</span><span class="dot"></span><span>Blocks and layout</span><span class="dot"></span><span class="time" data-reading-time></span></div>
+          <h1>Compose with blocks, then control the geometry.</h1>
+          <p class="chapter-lead">Everything on a WebForge page is a block: a heading, a gallery, a pricing table, a form, a product card, a chart. The skill is choosing the right semantic block, placing it cleanly and letting the theme carry the visual consistency.</p>
+        </header>
+        <div class="chapter-body">
+          <h2 id="block-families">Block families</h2>
+          <p>The library is broad on purpose, but most pages use only a handful of families. Learn these and the rest become variations.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Family</th><th>Use it for</th><th>Examples</th></tr></thead>
+              <tbody>
+                <tr><td><b>Layout</b></td><td>Structure and spacing</td><td>Section, container, columns, stack, split panel, spacer, divider, band</td></tr>
+                <tr><td><b>Text</b></td><td>Headings, paragraphs and editorial detail</td><td>H1–H6, lead, eyebrow, quote, pull quote, caption, code</td></tr>
+                <tr><td><b>Lists</b></td><td>Scannable information</td><td>Bullets, steps, checklist, timeline, tags, breadcrumb</td></tr>
+                <tr><td><b>Media</b></td><td>Images, video and visual proof</td><td>Image, figure, gallery, video, audio, avatar row, logo strip, map</td></tr>
+                <tr><td><b>Interactive</b></td><td>Controls that do something</td><td>Tabs, accordion, carousel, countdown, modal, pricing toggle, search</td></tr>
+                <tr><td><b>Forms</b></td><td>Collecting a request</td><td>Contact, signup, newsletter, booking, feedback, payment request</td></tr>
+                <tr><td><b>Components</b></td><td>Repeated site furniture</td><td>Navbar, hero, feature grid, testimonial, pricing, footer, pagination</td></tr>
+                <tr><td><b>Commerce</b></td><td>A catalogue and cart flow</td><td>Product card, product grid, product detail, cart, checkout summary</td></tr>
+                <tr><td><b>Editorial</b></td><td>Articles and publishing</td><td>Article header, byline, table of contents, related posts, comments</td></tr>
+                <tr><td><b>Data</b></td><td>Collections and dashboards</td><td>Collection list, KPI cards, charts, tables, settings panels</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout note"><span class="mark">i</span><div><b>Choose by meaning before appearance.</b> A real H2 is better for search engines and screen readers than a paragraph made to look large. A real button is better than a styled link when the action submits something.</div></div>
+          <p>Interactive blocks ship with a small local runtime in the exported page. Tabs, carousels, countdowns, mobile navigation, lightboxes, form validation and the cart work without React, a framework or a server. The canvas shows the visual state; preview the exported page to exercise the controls.</p>
+
+          <h2 id="add-select-move">Add, select and move</h2>
+          <p>Add blocks from the Insert panel. You can click a card to place it after the current selection, or drag it onto the canvas to choose the position immediately. After insertion the block is selected, so the Inspector is ready.</p>
+          <p>Selecting is deliberate:</p>
+          <ul>
+            <li><strong>Click</strong> the block on the canvas.</li>
+            <li><strong>Click its row</strong> in Layers when blocks overlap.</li>
+            <li><strong>Drag from the block body</strong> to move it; use the handles to resize.</li>
+            <li><strong>Arrow keys</strong> nudge the selected block by one pixel; hold <kbd>Shift</kbd> for larger steps.</li>
+          </ul>
+          <p>If a block jumps to an unexpected place, check the width and the x/y values in the Inspector. The canvas is absolute, so a block can sit partly outside the page if its coordinates are larger than the content width.</p>
+
+          <h2 id="resize-fit">Resize and fit modes</h2>
+          <p>Resizing does not have to distort the content. The Inspector's element sizing section controls how a block responds when its frame changes.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Mode</th><th>What changes</th><th>Best for</th></tr></thead>
+              <tbody>
+                <tr><td><b>Scale content</b></td><td>The inner content zooms with the frame, preserving proportions</td><td>Cards, grids, image compositions and precise hero layouts</td></tr>
+                <tr><td><b>Reflow content</b></td><td>The frame changes and the content rewraps inside it</td><td>Text sections, long copy, responsive card lists</td></tr>
+                <tr><td><b>Crop content</b></td><td>The frame clips the content instead of resizing it</td><td>Fixed editorial crops, image windows, deliberate masks</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>For a text block, dragging a side handle changes the font size as well as the width, so the line measure stays sensible. The content scale field can override that from <strong>35% to 300%</strong>. The exported page receives the same scale, so the result at desktop width matches the canvas.</p>
+          <div class="callout warn"><span class="mark">!</span><div><b>Do not scale text down to fit a narrow box.</b> If a phrase no longer fits, shorten it, change the type size deliberately, or move it to a wider block. Tiny scaled text is hard to read and bad for accessibility.</div></div>
+
+          <h2 id="stacking-order">Stacking and reading order</h2>
+          <p>The visual layer order and the document reading order are related but not identical. A block with a higher layer number paints on top; a block earlier in the page is read first by assistive technology. Keep the two aligned unless the design deliberately overlaps.</p>
+          <ul>
+            <li><strong>Layer order</strong> decides what covers what. Use the Layers panel or the z-index field.</li>
+            <li><strong>Page order</strong> decides what a screen reader and keyboard user encounter. Use the Layers list order or the “Rewrite the layer order” Studio+ action.</li>
+            <li><strong>Visual order</strong> is what a sighted visitor sees. If it disagrees with the reading order, the page is confusing.</li>
+          </ul>
+          <p>When building a hero with a background image, a heading and a button, put the image first in the page and visually behind the text. Do not put the heading before the image in the DOM just because it looks better in the layer list.</p>
+
+          <h2 id="lock-hide">Lock, hide and protect</h2>
+          <p>Locking prevents accidental dragging. Hiding removes a block from the canvas and the export without deleting it. Both controls live in the Layers panel and the Inspector.</p>
+          <p>Hide is useful for seasonal content, a draft testimonial or a block you are not ready to publish. Lock is useful for backgrounds, navigation bars and large section frames that you do not want to move while editing the content on top.</p>
+
+          <h2 id="reusable-sections">Reusable sections and components</h2>
+          <p>A component is a reusable group of blocks. Save a selection as a component, then place copies on other pages. Edit one master and the copies follow; detach a copy when it needs to diverge.</p>
+          <ol class="steps">
+            <li><b>Select the section</b><span>Use the canvas or Layers to select the blocks that belong together. A component can contain more than one block.</span></li>
+            <li><b>Create the component</b><span>Use “Create from selection” in the Components area on the left.</span></li>
+            <li><b>Place it</b><span>Insert the component on another page. It keeps the same structure and styling.</span></li>
+            <li><b>Detach when needed</b><span>Use Detach to break the link before making a page-specific change.</span></li>
+          </ol>
+          <p>Components are ideal for headers, footers, calls to action and testimonial bands. They are a bad fit for content that must differ on every page, such as a unique hero.</p>
+        </div>
+      </section>
+
+      <section id="responsive" class="doc-chapter" data-chapter="responsive" data-title="Responsive design" data-number="05" hidden>
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span>Chapter 5</span><span class="dot"></span><span>Responsive design</span><span class="dot"></span><span class="time" data-reading-time></span></div>
+          <h1>One design, three screens, no guessing.</h1>
+          <p class="chapter-lead">A desktop canvas is the primary design surface, but most visitors will arrive on a phone. The studio generates tablet and mobile behaviour automatically, then lets you override individual elements when the automatic result is not good enough.</p>
+        </header>
+        <div class="chapter-body">
+          <h2 id="breakpoints">Breakpoints</h2>
+          <p>The exported CSS uses two main breakpoints:</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Width</th><th>Typical result</th></tr></thead>
+              <tbody>
+                <tr><td><b>Desktop</b></td><td>Above 1024px</td><td>The designed absolute layout, at the canvas width</td></tr>
+                <tr><td><b>Tablet</b></td><td>641–1024px</td><td>Scaled or reflowed content, narrower grids, adjusted spacing</td></tr>
+                <tr><td><b>Mobile</b></td><td>640px and below</td><td>Single-column stacking, full-width blocks, larger tap targets</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Use the Desktop, Tablet and Mobile buttons in the stage bar to see each canvas. The width field is for previewing an exact viewport; it does not change the exported breakpoint.</p>
+
+          <h2 id="overrides">Per-element overrides</h2>
+          <p>Automatic stacking is a good default, but some blocks need a deliberate mobile composition. The responsive controls let you change a selected block for tablet or mobile without touching the desktop design.</p>
+          <ul>
+            <li><strong>Width</strong> — make a block full width or a percentage of the page.</li>
+            <li><strong>Order</strong> — move a call to action above supporting proof, or put an image after the text.</li>
+            <li><strong>Visibility</strong> — hide a decorative block on a small screen.</li>
+            <li><strong>Type scale</strong> — adjust the font size without changing the desktop size.</li>
+            <li><strong>Alignment and spacing</strong> — correct a layout that stacks awkwardly.</li>
+            <li><strong>Padding</strong> — give a card breathing room on a narrow screen.</li>
+          </ul>
+          <p>Overrides are stored on the element and emitted as media queries in the export. Set the desktop design first, then correct the tablet, then the phone. Working in that order avoids fighting two layouts at once.</p>
+          <div class="callout tip"><span class="mark">+</span><div><b>Test the content, not the canvas.</b> A block can look fine at 390px on a desktop monitor and still be awkward on a real phone. Check the longest heading, the largest image and the smallest button.</div></div>
+
+          <h2 id="mobile-stacking">Mobile stacking</h2>
+          <p>When a page stacks, blocks become full-width and follow their page order. This is why reading order matters: a mobile visitor experiences the page in roughly the same order as a screen reader.</p>
+          <ul>
+            <li>Put the main message and action early in the page.</li>
+            <li>Keep navigation short; a mobile menu should not contain twelve top-level links.</li>
+            <li>Make buttons at least 44px tall and give them enough space from neighbouring links.</li>
+            <li>Do not rely on hover for important information.</li>
+            <li>Check that images have a useful crop at phone width, not just a shrunken desktop crop.</li>
+          </ul>
+
+          <h2 id="testing">Testing a layout</h2>
+          <p>Use all three of these checks before publishing:</p>
+          <ol class="steps">
+            <li><b>Canvas views</b><span>Switch between Desktop, Tablet and Mobile. Fix obvious overflow, clipped headings and overlapping blocks.</span></li>
+            <li><b>Real preview</b><span>Open Preview and resize the browser window. The preview uses the actual exported HTML and CSS.</span></li>
+            <li><b>A real device</b><span>Open the published address on a phone. Check scrolling, tapping, forms and the menu.</span></li>
+          </ol>
+          <p>The site check also flags small tap targets, missing image descriptions and horizontal overflow. Run it before every publish, not only on the first launch.</p>
+        </div>
+      </section>
+
+      <section id="pages" class="doc-chapter" data-chapter="pages" data-title="Pages and navigation" data-number="06" hidden>
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span>Chapter 6</span><span class="dot"></span><span>Pages and navigation</span><span class="dot"></span><span class="time" data-reading-time></span></div>
+          <h1>Give the site a shape people can follow.</h1>
+          <p class="chapter-lead">A website is more than one page. The Pages panel creates the structure, the navigation blocks connect it, and clean URLs make the result feel like a finished product rather than a folder of files.</p>
+        </header>
+        <div class="chapter-body">
+          <h2 id="create-pages">Create pages</h2>
+          <p>Open the Pages tab on the right. Create a page, name it and set its address. The first page is the home page; the others are ordinary pages with their own block layouts.</p>
+          <ul>
+            <li><strong>Name</strong> is the label in the page switcher and navigation.</li>
+            <li><strong>Address</strong> is the slug used in links and the exported filename, such as <code>about</code> or <code>services</code>.</li>
+            <li><strong>Title</strong> is the browser tab and search result title.</li>
+            <li><strong>Description</strong> is the search and social summary.</li>
+            <li><strong>Per-page CSS</strong> is for styles that should travel only with this page.</li>
+          </ul>
+          <p>Keep addresses short and stable. Changing a published address breaks incoming links unless you add a redirect. Duplicate a page when you want a new page with the same structure; do not duplicate it when a block or component would do the job.</p>
+
+          <h2 id="menus">Menus, breadcrumbs and anchors</h2>
+          <p>Navigation blocks are ordinary blocks. Add a navbar or footer, then edit the labels and links. Use the same page addresses as the Pages panel so the links stay valid.</p>
+          <div class="feature-grid">
+            <div class="feature-card"><b>Main menu</b><span>The primary route through the site. Keep it to five or six items.</span></div>
+            <div class="feature-card"><b>Footer menu</b><span>Legal, contact, social and secondary pages that do not belong in the main bar.</span></div>
+            <div class="feature-card"><b>Breadcrumbs</b><span>Show where a deep page sits. Add a breadcrumb block and set its labels.</span></div>
+            <div class="feature-card"><b>Anchor links</b><span>Jump within a long page using section IDs. Useful for documentation and FAQs.</span></div>
+          </div>
+          <p>Every navigation block should have a current-page state. The exported runtime can mark the active link from the current route, so visitors can see where they are.</p>
+
+          <h2 id="clean-urls">Clean URLs</h2>
+          <p>The studio uses clean addresses in its own navigation: <code>index</code>, <code>store</code> and <code>guide</code>, not <code>index.html</code>, <code>store.html</code> and <code>guide.html</code>. The files on disk still have the extension; the address people see does not.</p>
+          <p>For a static site, clean URLs need one of three things:</p>
+          <ol>
+            <li><strong>A host with pretty URLs</strong> — Netlify, Cloudflare Pages and Vercel can serve <code>/about</code> from <code>about.html</code>.</li>
+            <li><strong>Rewrite rules</strong> — the included <code>_redirects</code> and <code>vercel.json</code> map clean paths to files.</li>
+            <li><strong>A fallback router</strong> — the included <code>404.html</code> recognises a clean path, loads the matching page and keeps the address clean.</li>
+          </ol>
+          <p>When you test a folder by double-clicking <code>index.html</code>, use the file links shown in the export README. Clean URLs require a server or the fallback router; that is a hosting feature, not a different page structure.</p>
+          <div class="callout note"><span class="mark">i</span><div><b>Subfolder hosting.</b> If the site lives at <code>example.com/site</code>, keep the links relative and upload the whole folder. The included router detects the folder prefix instead of assuming the domain root.</div></div>
+
+          <h2 id="not-found">The 404 page</h2>
+          <p>A useful 404 gives people a way back. Create a page with the address <code>404</code> and use the 404 block or a simple hero with links to the home page and the main sections. The deployment package includes it, and the host uses it when a path does not exist.</p>
+          <p>The clean URL router also acts as a fallback. It only loads known page files, refuses path traversal, and shows the designed 404 when the target is missing. That keeps a typo from becoming a blank server error.</p>
+
+          <h2 id="internal-links">Internal links</h2>
+          <p>Link to another page with the page picker in the Inspector rather than typing a raw file path. The page picker keeps the address consistent and updates the link if the page moves. For an external link, include the full <code>https://</code> address.</p>
+          <p>Run the “Repair internal links” action after renaming pages. It checks the links in the current site against the page list and reports the ones that no longer resolve. The site check repeats the test before export.</p>
+        </div>
+      </section>
+
+      <section id="content" class="doc-chapter" data-chapter="content" data-title="Content and publishing" data-number="07" hidden>
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span>Chapter 7</span><span class="dot"></span><span>Content and publishing</span><span class="dot"></span><span class="time" data-reading-time></span></div>
+          <h1>Turn pages into a publishing system.</h1>
+          <p class="chapter-lead">A brochure site needs pages. A useful business site often needs articles, products, bookings and a way to contact you. These tools are still local and static: they prepare the content and interactions, while payments and form delivery are handed to services you control.</p>
+        </header>
+        <div class="chapter-body">
+          <h2 id="rich-text">Rich text</h2>
+          <p>The Inspector's typography controls style a whole block. For emphasis inside a sentence, open the rich text editor on a text block. It supports bold, italic, underline, links and inline code, and stores the formatted content with the block.</p>
+          <ul>
+            <li>Use emphasis for a few words, not whole paragraphs.</li>
+            <li>Keep links descriptive. “Read the pricing guide” is better than “click here”.</li>
+            <li>Do not use rich text to fake a heading. Insert an H2 or H3 block instead.</li>
+            <li>Paste plain text when the source styling is noisy; the editor keeps the words, not the foreign CSS.</li>
+          </ul>
+
+          <h2 id="collections">Collections</h2>
+          <p>A collection is a small structured content table: fields and items. Use one for services, team members, testimonials, frequently asked questions, products or posts. The collection list block places the items on a page as cards, a list or a plain editorial stack.</p>
+          <ol class="steps">
+            <li><b>Create the collection</b><span>Open Content collections in Studio tools. Name it for the content, such as Services or Team.</span></li>
+            <li><b>Define fields</b><span>Add the fields that repeat: title, summary, price, image, link, category. Keep the schema small and useful.</span></li>
+            <li><b>Add items</b><span>Fill the rows. Each item becomes one card or row when the collection is placed.</span></li>
+            <li><b>Place the list</b><span>Insert a Collection list, choose the collection, a layout and a limit.</span></li>
+          </ol>
+          <p>Collections are stored in the project and exported with the page content. They are not a live database: a change in the studio requires a new export before the public site changes.</p>
+
+          <h2 id="blog">Blog publishing</h2>
+          <p>The publishing workflow builds on a post collection. Each post has a title, address, date, author, excerpt, cover image, tags, body and a draft or published state. The tools can create an article page for each published post, a blog index with the latest posts, and an RSS feed for readers and syndication.</p>
+          <div class="feature-grid">
+            <div class="feature-card"><b>Article pages</b><span>Header, byline, publication date, body, tags and related posts.</span></div>
+            <div class="feature-card"><b>Blog index</b><span>Latest posts, excerpts, covers, dates and pagination.</span></div>
+            <div class="feature-card"><b>Tags and archive</b><span>Group posts by topic and let readers browse older writing.</span></div>
+            <div class="feature-card"><b>RSS feed</b><span>A standard feed for readers, newsletters and syndication.</span></div>
+          </div>
+          <p>Write the body as clean paragraphs or simple HTML. Keep one H1 per article (the article header provides it), use H2 for sections and H3 for subsections. Add a useful cover image with alt text, and write the excerpt as a real summary rather than repeating the first line.</p>
+          <div class="callout note"><span class="mark">i</span><div><b>Drafts stay local.</b> A draft is not published by the export until you mark it published. The blog is static, so scheduling means publishing the new export when the date arrives, not a background server task.</div></div>
+
+          <h2 id="store">Store and cart</h2>
+          <p>The commerce blocks provide a catalogue, product detail pages, variant selectors, quantity controls, a cart and an order summary. The cart persists in the visitor's browser, so it survives a page refresh. Checkout is a handoff: the visitor is sent to a payment link or hosted checkout you control.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>What works statically</th><th>What needs a provider</th></tr></thead>
+              <tbody>
+                <tr><td>Product catalogue, variants, prices, sale badges</td><td>Card payments, wallets and receipts</td></tr>
+                <tr><td>Local cart, quantity changes, subtotal</td><td>Tax calculation and shipping rates</td></tr>
+                <tr><td>Checkout handoff and confirmation page</td><td>Refunds, disputes and fraud checks</td></tr>
+                <tr><td>Product structured data for search</td><td>Live inventory and fulfilment</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>No payment details pass through WebForge. The owner connects a payment provider and puts the checkout link on the cart or buy button. That provider may require a merchant account; the studio itself still has no account system.</p>
+          <div class="callout limit"><span class="mark">!</span><div><b>Do not describe a static catalogue as a complete shop.</b> If stock, tax or fulfilment matter, connect a real commerce provider. A cart that cannot take payment is a request list, not a checkout.</div></div>
+
+          <h2 id="bookings-events">Bookings and events</h2>
+          <p>A booking form can collect a service, date, time, party size and contact details. The exported form posts to an endpoint you choose, or opens a mail draft when no endpoint is configured. Add a calendar link or an ICS download so the visitor can keep the appointment.</p>
+          <p>For events, use an event card or event page with a date, venue, description, ticket link and structured data. A recurring event can be described in the copy and linked to a calendar; live seat availability still belongs to a ticketing service.</p>
+          <ul>
+            <li>Show timezone and duration explicitly.</li>
+            <li>State the cancellation and deposit policy before the form.</li>
+            <li>Send the request to an endpoint you monitor; a local form does not notify anyone.</li>
+            <li>Use a confirmation page so the visitor knows the request was sent.</li>
+          </ul>
+
+          <h2 id="forms">Forms</h2>
+          <p>Form blocks cover contact, signup, newsletter, feedback, booking and payment requests. The Form endpoints tool connects a block to a URL that accepts a POST or GET request, adds named fields and can include a subject and return address.</p>
+          <p>Good forms are short and explicit:</p>
+          <ul>
+            <li>Mark required fields and explain why you need sensitive information.</li>
+            <li>Use the right input type: email, telephone, date, number, URL.</li>
+            <li>Add a honeypot field and a consent checkbox where appropriate.</li>
+            <li>Write a success message that says what happens next.</li>
+            <li>Test the endpoint with a real submission before publishing.</li>
+          </ul>
+          <div class="callout warn"><span class="mark">!</span><div><b>A form with no endpoint sends nothing.</b> The site check flags it. Connect a form service, a serverless function or your own handler; do not tell visitors their message was sent when it was not.</div></div>
+
+          <h2 id="site-search">Site search</h2>
+          <p>A site search block gives visitors a way through a larger site. The exported runtime builds a local index from the page text and filters it as the visitor types. No search service, account or server is involved.</p>
+          <p>Place search in the header for a content site, or in a dedicated search page for a large catalogue. Keep result titles descriptive and show the page or category under each result. For a very large site, generate the index at export time so the first keystroke is fast.</p>
+        </div>
+      </section>
+
+      <section id="design" class="doc-chapter" data-chapter="design" data-title="Design and media" data-number="08" hidden>
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span>Chapter 8</span><span class="dot"></span><span>Design and media</span><span class="dot"></span><span class="time" data-reading-time></span></div>
+          <h1>Make it consistent, then make it distinctive.</h1>
+          <p class="chapter-lead">A theme is more than a colour. It is the type scale, the spacing rhythm, the shape of the corners and the amount of contrast. Set those once and the blocks stop looking like separate decisions.</p>
+        </header>
+        <div class="chapter-body">
+          <h2 id="theme">Theme</h2>
+          <p>The Theme panel controls the values shared by every block: accent, ink, background, muted text, lines, tint, heading font, body font, corner radius, shadow, content width and spacing unit. Changing a theme token updates the blocks that use it.</p>
+          <p>Start with one accent and one neutral family. Add a second colour only when it has a job, such as success, warning or a category. A site with six accent colours usually reads as six sites.</p>
+          <div class="callout tip"><span class="mark">+</span><div><b>Choose the type before the palette.</b> A typeface changes the personality more than a slightly different blue. Set the heading and body fonts, then pick colours that support the reading experience.</div></div>
+
+          <h2 id="typography">Typography</h2>
+          <p>The studio uses a heading font and a body font. Keep the pairing simple: a characterful display face for headings and a highly readable face for body copy is enough.</p>
+          <ul>
+            <li><strong>Body size</strong> — 15–18px is a comfortable starting point; long articles can go slightly larger.</li>
+            <li><strong>Line height</strong> — 1.55–1.75 for body copy; tighter for display headings.</li>
+            <li><strong>Measure</strong> — 55–75 characters per line. Use a narrower block rather than shrinking the text.</li>
+            <li><strong>Hierarchy</strong> — one H1 per page, H2 for sections, H3 for subsections. Do not skip levels for visual effect.</li>
+            <li><strong>Contrast</strong> — body text should be comfortably readable, not decorative grey on white.</li>
+          </ul>
+
+          <h2 id="colour">Colour</h2>
+          <p>Use the accent for actions and emphasis, the ink for text, the background for the page, and the line colour for structure. Tints should be quiet enough that content stays in front.</p>
+          <p>Check contrast in the Inspector or with the “Check text contrast” action. The target for normal text is a contrast ratio of at least 4.5:1; large text can be lower, but a stronger ratio is easier to read. Do not rely on colour alone to communicate state.</p>
+          <div class="callout note"><span class="mark">i</span><div><b>A dark theme is a design decision, not an accessibility guarantee.</b> If you switch to dark colours, recheck every button, form field, link and muted label. Many palettes fail in dark mode because the muted text was tuned for white.</div></div>
+
+          <h2 id="spacing">Spacing</h2>
+          <p>Spacing creates rhythm. Use the 8px grid and a small set of steps: 8, 12, 16, 24, 32, 48, 64. Sections should breathe more than cards; cards should breathe more than labels.</p>
+          <ul>
+            <li>Use padding inside a card to separate its content from its edge.</li>
+            <li>Use margins or spacing blocks between sections, not empty paragraphs.</li>
+            <li>Align the left edge of headings, paragraphs and buttons unless the composition is deliberately centred.</li>
+            <li>Remove a block if the page still works without it; whitespace is cheaper than clutter.</li>
+          </ul>
+
+          <h2 id="motion">Motion</h2>
+          <p>The Motion timeline sets delay, duration and easing for a block. Use motion to explain a change or add a little life, not to make every section arrive from a different direction.</p>
+          <ul>
+            <li>Keep entrance motion short: 150–400ms is usually enough.</li>
+            <li>Animate one property at a time. Fading and moving together is often too much.</li>
+            <li>Respect reduced motion. The exported CSS includes a reduced-motion fallback.</li>
+            <li>Do not hide essential content behind an animation that may not run.</li>
+          </ul>
+
+          <h2 id="media-studios">Image and SVG studios</h2>
+          <p>The Image studio crops, resizes, rotates and tunes a picture locally. The SVG studio draws a simple shape and places it as a scalable graphic. Both keep the asset in the project; nothing is uploaded to a third-party editor.</p>
+          <div class="feature-grid">
+            <div class="feature-card"><b>Crop for the frame</b><span>Choose the focal point so a portrait stays useful in a wide hero.</span></div>
+            <div class="feature-card"><b>Match proportions</b><span>Use a consistent ratio across a gallery instead of mixing arbitrary sizes.</span></div>
+            <div class="feature-card"><b>Describe the image</b><span>Alt text should explain the image's purpose, not repeat the caption.</span></div>
+            <div class="feature-card"><b>Keep the source</b><span>A large source is fine in the studio; optimise it before export for the public site.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="quality" class="doc-chapter" data-chapter="quality" data-title="SEO and quality" data-number="09" hidden>
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span>Chapter 9</span><span class="dot"></span><span>SEO and quality</span><span class="dot"></span><span class="time" data-reading-time></span></div>
+          <h1>Be findable, readable and fast.</h1>
+          <p class="chapter-lead">Search optimisation is mostly clear writing, sensible structure and a page that loads quickly. Accessibility is mostly the same work done carefully. This chapter covers both without turning them into a checklist of tricks.</p>
+        </header>
+        <div class="chapter-body">
+          <h2 id="seo-basics">SEO basics</h2>
+          <p>Every page needs a title, a description and a clear purpose. The Page panel exposes those fields; the SEO actions can find pages where they are missing.</p>
+          <ul>
+            <li><strong>Title</strong> — the page's subject in 50–60 characters. Do not cram every service into it.</li>
+            <li><strong>Description</strong> — a specific summary of what the page offers, not a keyword list.</li>
+            <li><strong>Canonical address</strong> — the one URL that should be indexed when the same content is reachable in several ways.</li>
+            <li><strong>Social image</strong> — a real image with a sensible crop for link previews.</li>
+            <li><strong>Headings</strong> — one H1, then H2 and H3 in order.</li>
+            <li><strong>Links</strong> — descriptive anchor text, no “click here”, no broken internal paths.</li>
+          </ul>
+          <p>Write for a person who is deciding whether to trust you. Search engines are good at recognising the page that actually answers the question.</p>
+
+          <h2 id="schema">Structured data</h2>
+          <p>Structured data describes the page in a machine-readable form. The SEO actions can add a WebSite JSON-LD snippet; for a specific type, add or edit the JSON-LD in the head tags. Common useful types are Organisation, LocalBusiness, Article, Product, Event, FAQ and BreadcrumbList.</p>
+          <pre><code>{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Hearth &amp; Hammer",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "14 Market Street",
+    "addressLocality": "Leeds"
+  }
+}</code></pre>
+          <p>Only describe what is visible on the page. A rating that is not shown, a price that is not real or an address that does not exist is worse than no schema at all. Validate the result with a structured-data testing tool after export.</p>
+
+          <h2 id="sitemap-rss">Sitemap, robots and RSS</h2>
+          <p>The export can include <code>sitemap.xml</code>, <code>robots.txt</code> and an RSS feed. The sitemap lists the public pages; robots tells crawlers what to read; RSS lists published articles.</p>
+          <ul>
+            <li>Use absolute addresses in the sitemap so it works from the published domain.</li>
+            <li>Exclude draft pages and private documents.</li>
+            <li>Update the sitemap after adding pages; do not leave a stale list in place.</li>
+            <li>Submit the sitemap in the search console you use, if any.</li>
+            <li>Keep the RSS feed to published articles with real dates and summaries.</li>
+          </ul>
+
+          <h2 id="accessibility">Accessibility</h2>
+          <p>Accessible design is not a separate version of the site. It is the same site with enough contrast, clear structure and controls that work without a mouse.</p>
+          <div class="feature-grid">
+            <div class="feature-card"><b>Structure</b><span>One H1, ordered headings, landmarks and a skip link on content-heavy pages.</span></div>
+            <div class="feature-card"><b>Images</b><span>Useful alt text for informative images; empty alt for purely decorative ones.</span></div>
+            <div class="feature-card"><b>Keyboard</b><span>Tabs, menus, dialogs and carousels should be operable with Tab, Enter, arrows and Escape.</span></div>
+            <div class="feature-card"><b>Focus</b><span>Visible focus styles, logical order and no focus traps outside a modal.</span></div>
+            <div class="feature-card"><b>Forms</b><span>Labels, required states, error messages and a clear success message.</span></div>
+            <div class="feature-card"><b>Motion</b><span>Respect reduced motion and never rely on animation to reveal essential content.</span></div>
+          </div>
+          <p>Run the accessibility audit before publishing. It checks image descriptions, heading order, link names, form labels, landmarks, table headers and contrast. Treat it as a starting point; a manual keyboard pass catches things a checker cannot.</p>
+
+          <h2 id="performance">Performance</h2>
+          <p>Static HTML is already fast. The usual causes of a slow WebForge site are large images, too many external requests and fonts that block the first paint.</p>
+          <ul>
+            <li>Resize images to the size they appear at, then compress them. A 4000px photo in a 600px card is wasted bytes.</li>
+            <li>Use responsive image sources so a phone does not download the desktop crop.</li>
+            <li>Avoid autoplaying video with sound; use a poster image and load the video on demand.</li>
+            <li>Keep third-party embeds to a minimum. Each one adds a network connection and a privacy decision.</li>
+            <li>Use the export size reduction option for production files, but keep an unreduced copy for debugging.</li>
+            <li>Set long cache lifetimes for images, fonts and CSS on the host; HTML should revalidate.</li>
+          </ul>
+
+          <h2 id="image-optimisation">Image optimisation</h2>
+          <p>When preparing an image for the public site, convert it to a modern format and make smaller variants for narrow screens. Use WebP or AVIF where the host and audience support it, with a fallback for older browsers. Keep the intrinsic width and height so the page does not jump while loading.</p>
+          <div class="callout tip"><span class="mark">+</span><div><b>Optimise the largest image first.</b> The hero usually accounts for most of the page weight. A 60% reduction there is worth more than shrinking a logo.</div></div>
+        </div>
+      </section>
+
+      <section id="publish" class="doc-chapter" data-chapter="publish" data-title="Export and publish" data-number="10" hidden>
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span>Chapter 10</span><span class="dot"></span><span>Export and publish</span><span class="dot"></span><span class="time" data-reading-time></span></div>
+          <h1>The files are the product.</h1>
+          <p class="chapter-lead">Publishing means exporting a folder and putting it somewhere public. This chapter explains each output, how clean URLs work on static hosts, and the domain and form details that trip people up after the design is finished.</p>
+        </header>
+        <div class="chapter-body">
+          <h2 id="export-formats">Export formats</h2>
+          <p>The Export dialog has more than one job. Choose the output that matches what you need next.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Output</th><th>Contains</th><th>Use it for</th></tr></thead>
+              <tbody>
+                <tr><td><b>Website ZIP</b></td><td>One HTML file per page, styles, scripts, sitemap, robots and a README</td><td>Publishing to a static host</td></tr>
+                <tr><td><b>Single HTML</b></td><td>The whole site in one routed document</td><td>A small site, an attachment or a quick local preview</td></tr>
+                <tr><td><b>Project file</b></td><td>The editable project, theme, pages, collections and settings</td><td>Backups and moving to another browser</td></tr>
+                <tr><td><b>Page files</b></td><td>Individual HTML pages and assets</td><td>Adding to an existing static site</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Keep the project file and the published ZIP separate. The ZIP is the public artifact; the project is how you edit it later. A ZIP cannot be reopened as a project, and a project file is not a website.</p>
+
+          <h2 id="clean-url-hosting">Clean URLs on a host</h2>
+          <p>A page's address should be <code>example.com/about</code>, not <code>example.com/about.html</code>. The file is still <code>about.html</code>; the host or router hides the extension.</p>
+          <p>Static hosts handle this in different ways. The deployment package includes the right configuration where it can:</p>
+          <ul>
+            <li><strong>Netlify</strong> — pretty URLs and the included <code>_redirects</code> map clean paths to files.</li>
+            <li><strong>Cloudflare Pages</strong> — automatic HTML handling plus the redirect rules for explicit paths.</li>
+            <li><strong>Vercel</strong> — <code>cleanUrls</code> in <code>vercel.json</code>.</li>
+            <li><strong>GitHub Pages</strong> — the included <code>404.html</code> router recognises clean paths and loads the matching file while keeping the address clean.</li>
+            <li><strong>Any static server</strong> — add rewrite rules or use the 404 router as a fallback.</li>
+          </ul>
+          <div class="callout note"><span class="mark">i</span><div><b>Test the public address, not just the folder.</b> Opening <code>index.html</code> from disk proves the page renders. It does not prove the host's rewrite, HTTPS or canonical domain are configured.</div></div>
+
+          <h2 id="hosts">Static hosts</h2>
+          <p>The Deployment assistant in Studio tools generates a checklist and the small config files a host expects. The general flow is the same everywhere:</p>
+          <ol class="steps">
+            <li><b>Export the ZIP</b><span>Unzip it on your computer. The folder should contain <code>index.html</code> at its root.</span></li>
+            <li><b>Create a site on the host</b><span>Choose a static site or direct upload. No build command is required.</span></li>
+            <li><b>Upload the folder</b><span>Drag the folder into the host, or connect a Git repository that contains the same files.</span></li>
+            <li><b>Open the temporary address</b><span>Check every page, the mobile layout, the forms and the 404 page.</span></li>
+            <li><b>Connect the domain</b><span>Add the domain in the host, then set the DNS records the host shows you.</span></li>
+          </ol>
+          <div class="feature-grid">
+            <div class="feature-card"><b>GitHub Pages</b><span>Free for public repositories. Put the files in the repository root or a docs folder and enable Pages.</span></div>
+            <div class="feature-card"><b>Netlify</b><span>Drag-and-drop or Git deploys. Good defaults for pretty URLs and form handling.</span></div>
+            <div class="feature-card"><b>Cloudflare Pages</b><span>Fast static hosting and a generous free tier. Direct upload or Git integration.</span></div>
+            <div class="feature-card"><b>Vercel</b><span>Static output works without a framework. Clean URLs are enabled in the included config.</span></div>
+          </div>
+          <p>No host is required by the studio. A folder on any web server, an S3 bucket behind a CDN, or a company intranet can serve the same files.</p>
+
+          <h2 id="domains-ssl">Domains and SSL</h2>
+          <p>A domain is rented separately from hosting. The host gives you DNS records; the registrar is where you enter them. Use one canonical version of the address and redirect the other, usually <code>www</code> to the apex or the reverse.</p>
+          <ul>
+            <li>Point the apex and <code>www</code> records at the host, following its exact values.</li>
+            <li>Wait for DNS propagation before deciding the domain is broken; it can take minutes or hours.</li>
+            <li>Enable HTTPS in the host. Do not publish a form on an HTTP page.</li>
+            <li>Fix mixed content: an <code>http://</code> image or script on an HTTPS page is blocked or warned about.</li>
+            <li>Use 301 redirects for old addresses after a domain or page change.</li>
+          </ul>
+
+          <h2 id="forms-endpoints">Form endpoints</h2>
+          <p>A static site cannot store a submission by itself. The Form endpoints tool connects a form to a service or function that accepts the request. The studio does not need an account; the form service may have one.</p>
+          <p>Before publishing, submit the form from the published address, confirm the message arrives, and check the success and error states. If the form has a redirect, make sure the thank-you page exists. Add a honeypot and a consent line where the law or your policy requires one.</p>
+
+          <h2 id="backups">Backups</h2>
+          <p>Three backups is not paranoia when a browser profile can disappear:</p>
+          <ol>
+            <li><strong>A project file</strong> after every substantial session, stored outside the browser.</li>
+            <li><strong>The published ZIP</strong> for each release, so you can roll back the public files.</li>
+            <li><strong>The source content</strong> in a notes app, Git repository or document you control.</li>
+          </ol>
+          <p>Name the files with a date and a version, not “final”. A folder called <code>hearth-hammer-2026-12-07</code> is easier to trust than <code>site-final-2</code>.</p>
+        </div>
+      </section>
+
+      <section id="imports" class="doc-chapter" data-chapter="imports" data-title="Importing work" data-number="11" hidden>
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span>Chapter 11</span><span class="dot"></span><span>Importing work</span><span class="dot"></span><span class="time" data-reading-time></span></div>
+          <h1>Bring an existing site into the studio.</h1>
+          <p class="chapter-lead">There are two import paths: a project file restores editable work, while an HTML website becomes a set of editable pages and blocks. Both validate before they touch the current project.</p>
+        </header>
+        <div class="chapter-body">
+          <h2 id="project-json">Project JSON</h2>
+          <p>A project file is the portable form of a WebForge website. It contains pages, blocks, theme, metadata, collections and components. The importer accepts the current format and several older shapes:</p>
+          <ul>
+            <li>A project saved by this studio, including older builds.</li>
+            <li>A project wrapped in <code>{ "project": ... }</code>, <code>{ "site": ... }</code> or <code>{ "data": ... }</code>.</li>
+            <li>A single page with an <code>els</code> array, or an array of projects (the first valid project wins).</li>
+            <li>A template object or a list of <code>[type, props]</code> pairs.</li>
+          </ul>
+          <p>Every page and block is checked before loading. Unknown block types become imported HTML rather than disappearing, page addresses are made unique, and the report says what was kept or ignored. Choose <strong>New website</strong> to leave the current project alone, or <strong>Replace</strong> to keep an undo point and load over it.</p>
+          <div class="callout warn"><span class="mark">!</span><div><b>Importing over a project is a destructive action.</b> The replace path keeps an undo snapshot, but a separate project file is the safer backup. Import into a new website when you are only curious.</div></div>
+
+          <h2 id="html-import">HTML import</h2>
+          <p>Drop one or more <code>.html</code> files into the importer. Each file becomes a page. With <strong>One block per element</strong> enabled, every heading, paragraph, link, button, image, list, quote, code block, address, form, table, figure and section becomes its own block in document order.</p>
+          <p>Nested layout wrappers are walked so their children become separate blocks rather than one opaque lump. Internal links between the imported files are rewritten to the matching page. Page styles are collected into the page CSS field and scoped while editing, then exported as normal CSS.</p>
+          <ol class="steps">
+            <li><b>Choose the files</b><span>Drag in the pages that belong to one site, or paste a complete HTML document.</span></li>
+            <li><b>Review the summary</b><span>Check the page count, block count and warnings before importing.</span></li>
+            <li><b>Choose the destination</b><span>Add as a new website, or replace the current one and keep an undo point.</span></li>
+            <li><b>Clean the structure</b><span>Remove duplicate wrappers, fix the page names and reorganise the imported blocks.</span></li>
+          </ol>
+
+          <h2 id="import-options">Import options</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Option</th><th>What it does</th><th>When to use it</th></tr></thead>
+              <tbody>
+                <tr><td><b>One block per element</b></td><td>Splits the page into editable blocks instead of keeping large wrappers</td><td>Almost always; turn it off only when a complex component must stay intact</td></tr>
+                <tr><td><b>Keep page styles</b></td><td>Collects style tags and linked CSS into the page CSS field</td><td>When the original look matters and the CSS is not hostile</td></tr>
+                <tr><td><b>Link files as pages</b></td><td>Rewrites internal links between the imported files</td><td>Multi-page imports</td></tr>
+                <tr><td><b>Keep scripts</b></td><td>Preserves scripts instead of stripping them</td><td>Only for trusted files; scripts do not run in the studio canvas</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Event handlers and <code>javascript:</code> URLs are stripped unless scripts are explicitly kept. External stylesheets and images stay external. Check the asset list and the page weight before publishing an imported site.</p>
+
+          <h2 id="import-limits">Limits and realistic expectations</h2>
+          <p>Importing is a translation, not a magic reconstruction. Expect to spend time cleaning the result.</p>
+          <ul>
+            <li><strong>JavaScript-rendered pages</strong> — export a rendered copy from the browser first; the importer cannot execute a site's runtime.</li>
+            <li><strong>Complex CSS</strong> — modern layout, transforms and custom properties may need to be simplified or moved into the page CSS field.</li>
+            <li><strong>Frameworks</strong> — React, Vue and similar components arrive as their rendered HTML, not as editable component logic.</li>
+            <li><strong>Forms</strong> — the fields import, but the endpoint and validation still need to be configured.</li>
+            <li><strong>Fonts and images</strong> — local files may not resolve until they are added to the asset library or uploaded beside the exported pages.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="reference" class="doc-chapter" data-chapter="reference" data-title="Reference" data-number="12" hidden>
+        <header class="chapter-head">
+          <div class="chapter-kicker"><span>Chapter 12</span><span class="dot"></span><span>Reference</span><span class="dot"></span><span class="time" data-reading-time></span></div>
+          <h1>The short version, when you need it.</h1>
+          <p class="chapter-lead">Feature maps, shortcuts, troubleshooting and the honest limits of a static builder. Use this chapter as a lookup rather than reading it end to end.</p>
+        </header>
+        <div class="chapter-body">
+          <h2 id="studio-plus">Studio+ actions</h2>
+          <p>Studio+ contains <strong>190 local actions</strong> in twelve categories. Each action edits the current project or produces a report; nothing is generated by a remote model.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Category</th><th>What it covers</th></tr></thead>
+              <tbody>
+                <tr><td><b>Layout</b></td><td>Align, distribute, snap, match widths, reorder and tidy a page</td></tr>
+                <tr><td><b>Typography</b></td><td>Case, size, weight, tracking, leading, reading measure and cleanup</td></tr>
+                <tr><td><b>Colour</b></td><td>Theme shifts, tints, contrast checks, palette reports and fixes</td></tr>
+                <tr><td><b>Spacing</b></td><td>Padding, radius, borders, shadows, widths and aspect ratios</td></tr>
+                <tr><td><b>Pages</b></td><td>Duplicate, reorder, split, merge, breadcrumbs, 404 and contents lists</td></tr>
+                <tr><td><b>Content</b></td><td>Find and replace, placeholders, links, inventories and exports</td></tr>
+                <tr><td><b>SEO</b></td><td>Titles, descriptions, canonicals, sitemaps, structured data and audits</td></tr>
+                <tr><td><b>Accessibility</b></td><td>Alt text, contrast, heading order, link names, labels, landmarks and focus</td></tr>
+                <tr><td><b>Media</b></td><td>Image lists, crops, proportions, favicons, weight and background images</td></tr>
+                <tr><td><b>Export</b></td><td>HTML, ZIP, project, Markdown, theme CSS, manifest and diagnostics</td></tr>
+                <tr><td><b>Workflow</b></td><td>Save, named versions, statistics, storage reports and duplication</td></tr>
+                <tr><td><b>Site</b></td><td>Font pairing, radius, content width, shadow depth and viewport switches</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Open Studio+ with the button in the stage bar or <kbd>Alt</kbd> <kbd>P</kbd>. Search inside the panel; the actions are also indexed in the command palette.</p>
+
+          <h2 id="studio-tools">Studio tools</h2>
+          <p>The Studio tools hub holds <strong>10 focused tools</strong>:</p>
+          <div class="feature-grid">
+            <div class="feature-card"><b>Content packs</b><span>Ready-written sections to drop into a page.</span></div>
+            <div class="feature-card"><b>Content collections</b><span>Structured fields and items for repeatable content.</span></div>
+            <div class="feature-card"><b>Code editor</b><span>Site CSS, head tags, page CSS and a body script.</span></div>
+            <div class="feature-card"><b>Motion timeline</b><span>Delay, duration and easing for blocks.</span></div>
+            <div class="feature-card"><b>SVG studio</b><span>Draw and tune a scalable shape.</span></div>
+            <div class="feature-card"><b>Image studio</b><span>Crop, resize, rotate and tune a picture locally.</span></div>
+            <div class="feature-card"><b>Languages</b><span>Translate blocks and export a folder per language.</span></div>
+            <div class="feature-card"><b>Form endpoints</b><span>Connect a form to a service and add hidden fields.</span></div>
+            <div class="feature-card"><b>Layout presets</b><span>Reflow a page into a stack, column or grid.</span></div>
+            <div class="feature-card"><b>Deployment assistant</b><span>Readiness checks, host steps and config files.</span></div>
+          </div>
+          <p>Importing a site is handled by the dedicated HTML and project importer, so there is one import path rather than a duplicate tool inside the hub.</p>
+
+          <h2 id="shortcuts">Keyboard shortcuts</h2>
+          <div class="table-wrap">
+            <table class="shortcut-table">
+              <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td><kbd>Ctrl</kbd> <kbd>K</kbd> / <kbd>Cmd</kbd> <kbd>K</kbd></td><td>Open the command palette</td></tr>
+                <tr><td><kbd>Alt</kbd> <kbd>P</kbd></td><td>Open Studio+</td></tr>
+                <tr><td><kbd>Ctrl</kbd> <kbd>Z</kbd> / <kbd>Cmd</kbd> <kbd>Z</kbd></td><td>Undo</td></tr>
+                <tr><td><kbd>Ctrl</kbd> <kbd>Y</kbd> / <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>Z</kbd></td><td>Redo</td></tr>
+                <tr><td><kbd>Ctrl</kbd> <kbd>D</kbd> / <kbd>Cmd</kbd> <kbd>D</kbd></td><td>Duplicate the selected block</td></tr>
+                <tr><td><kbd>Ctrl</kbd> <kbd>C</kbd> / <kbd>Ctrl</kbd> <kbd>V</kbd></td><td>Copy and paste the selected block</td></tr>
+                <tr><td><kbd>Delete</kbd></td><td>Delete the selected block</td></tr>
+                <tr><td><kbd>Ctrl</kbd> <kbd>Enter</kbd></td><td>Open the real-site preview</td></tr>
+                <tr><td><kbd>Ctrl</kbd> <kbd>S</kbd></td><td>Download the single-file HTML</td></tr>
+                <tr><td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>S</kbd></td><td>Download the website ZIP</td></tr>
+                <tr><td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>F</kbd></td><td>Find and replace text</td></tr>
+                <tr><td><kbd>Ctrl</kbd> <kbd>]</kbd> / <kbd>Ctrl</kbd> <kbd>[</kbd></td><td>Bring forward / send backward</td></tr>
+                <tr><td><kbd>Escape</kbd></td><td>Close a panel, menu or dialog</td></tr>
+                <tr><td><kbd>/</kbd></td><td>Focus the guide search</td></tr>
+                <tr><td><kbd>Arrow keys</kbd></td><td>Nudge the selected block</td></tr>
+                <tr><td><kbd>Shift</kbd> + arrows</td><td>Nudge in larger steps</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Browser shortcuts keep their normal meaning. If a shortcut conflicts with an extension or a screen reader, use the visible control instead.</p>
+
+          <h2 id="troubleshooting">Troubleshooting</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+              <tbody>
+                <tr><td>My project disappeared</td><td>Different browser profile, private window or cleared site data</td><td>Check the browser profile; restore a project file or named version</td></tr>
+                <tr><td>A block cannot be selected</td><td>Another block is above it, or it is locked</td><td>Select it in Layers; unlock it or raise its layer order</td></tr>
+                <tr><td>The mobile layout is cramped</td><td>Desktop composition was not checked at phone width</td><td>Use Mobile view, set overrides, shorten copy and reduce padding</td></tr>
+                <tr><td>Clean URLs 404</td><td>The host has no rewrite rule and the router was not uploaded</td><td>Upload the included 404/config files or enable pretty URLs</td></tr>
+                <tr><td>A form sends nothing</td><td>No endpoint, wrong method or a blocked endpoint</td><td>Open Form endpoints, test from the published address and check the service logs</td></tr>
+                <tr><td>Images are missing after export</td><td>Local files were not included in the ZIP</td><td>Add them to Assets or upload them beside the exported pages</td></tr>
+                <tr><td>The page is slow</td><td>Large images or too many embeds</td><td>Optimise the hero, lazy-load media and remove unnecessary third parties</td></tr>
+                <tr><td>The site looks different on the host</td><td>Case-sensitive file names or a missing asset</td><td>Match file names exactly, check the browser console and the network panel</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="privacy">Privacy and limits</h2>
+          <p>WebForge has no account system, no telemetry and no AI generation. Projects are stored in the browser. The studio loads Google Fonts and any image URL you add; the published site loads whatever you include.</p>
+          <div class="callout limit"><span class="mark">!</span><div><b>What a static builder cannot do alone:</b> customer accounts, a form inbox, live booking availability, real-time inventory, payment processing, comment moderation or multi-user collaboration. Those need a backend or a service. Use the form, cart and provider handoffs rather than pretending the static site is a server.</div></div>
+          <p>There is no automatic image optimisation without using the image tools, no server-side rendering and no ecommerce checkout inside the studio. The export is intentionally plain: HTML, CSS and a small local runtime.</p>
+
+          <h2 id="glossary">Glossary</h2>
+          <dl>
+            <dt><b>Block</b></dt><dd>A single editable element: a heading, gallery, form, product card or chart.</dd>
+            <dt><b>Canvas</b></dt><dd>The positioned editing surface for a page.</dd>
+            <dt><b>Collection</b></dt><dd>A small structured content table used by a collection list or a publishing workflow.</dd>
+            <dt><b>Component</b></dt><dd>A reusable group of blocks shared across pages.</dd>
+            <dt><b>Clean URL</b></dt><dd>A public address without a file extension, such as <code>/about</code>.</dd>
+            <dt><b>Endpoint</b></dt><dd>A URL that receives a form submission or another request.</dd>
+            <dt><b>Fit mode</b></dt><dd>How a block responds to resizing: scale, reflow or crop.</dd>
+            <dt><b>Layer order</b></dt><dd>The stacking order that decides what paints on top.</dd>
+            <dt><b>Project file</b></dt><dd>The editable backup of a website, separate from the exported HTML.</dd>
+            <dt><b>Static site</b></dt><dd>A site made of files that can be served without application server code.</dd>
+          </dl>
+        </div>
+      </section>
+
+      <div class="chapter-end" id="chapterEnd">
+        <div class="chapter-pager" aria-label="Chapter navigation">
+          <a class="pager-link prev" id="pagerPrev" href="#start" hidden><span>Previous chapter</span><b></b></a>
+          <a class="pager-link next" id="pagerNext" href="#first-site"><span>Next chapter</span><b></b></a>
+        </div>
+        <div class="feedback" id="feedback">
+          <p>Was this chapter helpful?</p>
+          <div class="fb-actions">
+            <button type="button" data-feedback="yes">Yes</button>
+            <button type="button" data-feedback="no">Not really</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <aside class="docs-toc" aria-label="On this page">
+    <div class="toc-label">On this page</div>
+    <ul class="toc-list" id="pageToc"></ul>
+    <div class="toc-empty" id="tocEmpty">Choose a chapter to see its sections.</div>
+    <div class="toc-foot">
+      <a href="index">Open WebForge Studio</a><br>
+      Current build: documentation for 3.2.
+    </div>
+  </aside>
+</div>
+
+<footer class="doc-footer">
+  <span>WebForge Studio guide. No account, no telemetry, no AI generation.</span>
+  <div class="links">
+    <a href="index">Studio</a>
+    <a href="store">Templates</a>
+    <a href="guide">Guide</a>
+    <a href="#start">Back to top</a>
+  </div>
+</footer>
+
+<script src="guide.js" defer></script>
+</body>
+</html>
