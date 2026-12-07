@@ -123,8 +123,7 @@ It works from a folder, a static host or a USB stick. Keep the files together: t
 
 | File | Purpose |
 | --- | --- |
-| `favicon.svg` | Site favicon: the dark rounded square with the white WebForge W mark |
-| `assets/icon.svg` | Installable app icon |
+| `assets/favicon.svg` | Site favicon, logo mark and installable app icon: the dark rounded square with the white WebForge W |
 | `assets/screenshots/` | Desktop captures of the dashboard, library, editor, store, guide, publishing and responsive views, plus the landing hero image |
 | `tools/host.html` | Standalone preview helper for HTML snippets |
 

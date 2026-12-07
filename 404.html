@@ -59,21 +59,128 @@
   .spinner{width:14px;height:14px;border:2px solid var(--ab);border-right-color:var(--ac);border-radius:50%;animation:spin .8s linear infinite;flex:none}
   @keyframes spin{to{transform:rotate(360deg)}}
   .hide{display:none !important}
-  .foot{padding:0 22px 22px;text-align:center;font-size:10.5px;color:var(--li)}
-  .foot a{color:var(--mu);text-decoration:none;margin:0 6px}
-  .foot a:hover{color:var(--ink);text-decoration:underline}
+  .foot-wrap{max-width:1180px;margin:0 auto;padding:0 22px 22px}
   @media (max-width:620px){
     .top{padding:0 14px}.topnav{display:none}.card-top,.card-body{padding-left:20px;padding-right:20px}
-    .code{font-size:52px}.links{grid-template-columns:1fr}.main{padding:28px 12px}.foot{padding:0 12px 16px}
+    .code{font-size:52px}.links{grid-template-columns:1fr}.main{padding:28px 12px}.foot-wrap{padding:0 14px 18px}
   }
   @media (prefers-reduced-motion:reduce){.spinner{animation:none}}
+</style>
+<style>
+/* WebForge shared footer
+   Used by the landing page, guide, store, legal pages, site map and 404.
+   Colours fall back to each page's own design tokens. */
+
+.site-footer {
+  border-top: 1px solid var(--line, #e4e7ec);
+  padding: 30px 0 8px;
+  font-size: 10.5px;
+  color: var(--li, var(--faint, #9aa1ad));
+}
+
+.site-footer .sf-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 2.5fr);
+  gap: 32px;
+}
+
+.site-footer .sf-brand {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.site-footer .sf-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--ink, #101318);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.site-footer .sf-brand b {
+  display: block;
+  color: var(--ink2, var(--ink-2, #3d444f));
+  font-size: 11.5px;
+  margin-bottom: 3px;
+}
+
+.site-footer .sf-brand p {
+  line-height: 1.65;
+  max-width: 320px;
+}
+
+.site-footer .sf-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.site-footer h3 {
+  font-family: var(--mo, var(--mono, ui-monospace, monospace));
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--ink2, var(--ink-2, #3d444f));
+  margin: 2px 0 9px;
+}
+
+.site-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.site-footer li { line-height: 1.45; }
+
+.site-footer a {
+  color: var(--mu, var(--ink-3, #6d7480));
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.site-footer a:hover {
+  color: var(--ac, var(--blue, #2f5bea));
+  text-decoration: underline;
+}
+
+.site-footer .sf-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 18px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line, #e4e7ec);
+  font-family: var(--mo, var(--mono, ui-monospace, monospace));
+  font-size: 9px;
+  color: var(--li, var(--faint, #9aa1ad));
+}
+
+@media (max-width: 900px) {
+  .site-footer .sf-top { grid-template-columns: 1fr; gap: 24px; }
+  .site-footer .sf-cols { grid-template-columns: 1fr 1fr; }
+  .site-footer .sf-bottom { align-items: flex-start; }
+}
+
+@media (max-width: 420px) {
+  .site-footer .sf-brand p { max-width: none; }
+}
 </style>
 </head>
 <body>
 
 <header class="top">
   <a class="brand" href="index" data-app-link="index">
-    <span class="brandmark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="12" r="2"/></svg></span>
+    <span class="brandmark"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10l4 13 4-9 4 9 4-13"/></svg></span>
     <span class="brandname">WebForge</span>
     <span class="brandtag">Studio</span>
   </a>
@@ -112,16 +219,65 @@
   </section>
 </main>
 
-<footer class="foot">
-  <span>WebForge Studio by XPDevs</span>
-  <span><a href="index" data-app-link="index">Websites</a><a href="store" data-app-link="store">Templates</a><a href="guide" data-app-link="guide">Guide</a></span>
+<div class="foot-wrap">
+<footer class="site-footer">
+  <div class="sf-top">
+    <div class="sf-brand">
+      <span class="sf-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10l4 13 4-9 4 9 4-13"/></svg></span>
+      <div><b>WebForge Studio</b><p>A manual website builder for people who want the files. Runs in your browser, exports to the open web. Built by XPDevs.</p></div>
+    </div>
+    <div class="sf-cols">
+      <div class="sf-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index" data-app-link="index">Websites</a></li>
+          <li><a href="store" data-app-link="store">Templates</a></li>
+          <li><a href="index?view=studio" data-app-link="index">Studio</a></li>
+          <li><a href="guide" data-app-link="guide">Guide</a></li>
+        </ul>
+      </div>
+      <div class="sf-col">
+        <h3>Learn</h3>
+        <ul>
+          <li><a href="guide#start" data-app-link="guide">Your first site</a></li>
+          <li><a href="guide#responsive" data-app-link="guide">Responsive design</a></li>
+          <li><a href="guide#publish" data-app-link="guide">Export and publish</a></li>
+          <li><a href="guide#shortcuts" data-app-link="guide">Keyboard shortcuts</a></li>
+          <li><a href="guide#accessibility" data-app-link="guide">Accessibility</a></li>
+        </ul>
+      </div>
+      <div class="sf-col">
+        <h3>Project</h3>
+        <ul>
+          <li><a href="guide#what-is-webforge" data-app-link="guide">About WebForge</a></li>
+          <li><a href="https://xpdevs.github.io/" target="_blank" rel="noopener">XPDevs</a></li>
+          <li><a href="https://github.com/XPDevs" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="mailto:xpdevs.github.io.com@gmail.com">Support</a></li>
+        </ul>
+      </div>
+      <div class="sf-col">
+        <h3>Site</h3>
+        <ul>
+          <li><a href="sitemap" data-app-link="sitemap">Site map</a></li>
+          <li><a href="privacy" data-app-link="privacy">Privacy Policy</a></li>
+          <li><a href="terms" data-app-link="terms">Terms of Service</a></li>
+          <li><a href="guide#privacy" data-app-link="guide">Privacy and limits</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="sf-bottom">
+    <span>Copyright &copy; 2026 WebForge Studio. All rights reserved.</span>
+    <span>Built in the United Kingdom</span>
+  </div>
 </footer>
+</div>
 
 <script>
 (function () {
   'use strict';
 
-  var pages = { index: 'index.html', store: 'store.html', guide: 'guide.html' };
+  var pages = { index: 'index.html', store: 'store.html', guide: 'guide.html', privacy: 'privacy.html', terms: 'terms.html', sitemap: 'sitemap.html' };
   var path = location.pathname.replace(/\/+$/, '');
   var last = path.split('/').pop() || '';
   var name = last.replace(/\.html?$/i, '');
@@ -140,7 +296,10 @@
     for (var i = 0; i < links.length; i++) {
       var key = links[i].getAttribute('data-app-link');
       if (!pages[key]) continue;
-      links[i].setAttribute('href', new URL(key, base).pathname);
+      var raw = links[i].getAttribute('href') || key;
+      var hash = raw.indexOf('#') > -1 ? raw.slice(raw.indexOf('#')) : '';
+      var query = raw.indexOf('?') > -1 ? raw.slice(raw.indexOf('?')).split('#')[0] : '';
+      links[i].setAttribute('href', new URL(key, base).pathname + query + hash);
     }
   }
 

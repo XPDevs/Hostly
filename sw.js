@@ -1,13 +1,18 @@
 /* WebForge Studio service worker, v8.
    Offline-first for the studio files, network-first for pages and updates.json.
-   Clean navigation paths (/index, /store, /guide) resolve to the real .html
-   files so the address bar never has to show the extension. */
+   Clean navigation paths (/index, /store, /guide, /privacy, /terms, /sitemap)
+   resolve to the real .html files so the address bar never has to show the
+   extension. */
 
 const CACHE = 'webforge-v10';
 const CORE = [
   './index.html',
   './store.html',
   './guide.html',
+  './privacy.html',
+  './terms.html',
+  './sitemap.html',
+  './css/site-footer.css',
   './css/guide.css',
   './js/guide.js',
   './404.html',
@@ -23,13 +28,16 @@ const CORE = [
   './js/studio-update.js',
   './updates.json',
   './manifest.webmanifest',
-  './assets/icon.svg'
+  './assets/favicon.svg'
 ];
 
 const CLEAN = {
   index: './index.html',
   store: './store.html',
-  guide: './guide.html'
+  guide: './guide.html',
+  privacy: './privacy.html',
+  terms: './terms.html',
+  sitemap: './sitemap.html'
 };
 
 function cachePut(request, response) {

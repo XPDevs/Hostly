@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Template store, WebForge Studio</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101318'/%3E%3Cpath d='M8 10l4 13 4-9 4 9 4-13' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="description" content="The full WebForge Studio template library, rendered live and ready to edit and export. Every card is a working website, not a screenshot.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -148,13 +148,11 @@ img{display:block;max-width:100%}
 .dactions{display:flex;flex-direction:column;gap:7px;margin-top:18px}
 .dactions .btn{justify-content:center;height:38px;font-size:12.5px}
 .dnote{font-size:10px;color:var(--li);line-height:1.6;margin-top:10px}
-footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--li);font-size:10.5px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
-footer a{color:var(--mu);text-decoration:none}
-footer a:hover{color:var(--ink)}
 @media (max-width:1080px){.hero h1{font-size:31px}.dbody{grid-template-columns:1fr;grid-template-rows:minmax(320px,1fr) auto}.dside{border-top:1px solid var(--line);max-height:46vh}}
 @media (max-width:820px){.searchbox{width:190px}.how{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.top .wrap{height:auto;min-height:58px;padding:9px 14px;flex-wrap:wrap}.searchbox{width:100%;order:5}.tools{top:0;position:relative}}
 @media (max-width:620px){.hero{padding:24px 20px;border-radius:12px}.hero h1{font-size:26px}.dtop{height:auto;min-height:56px;padding:8px 12px;flex-wrap:wrap}.dstage{padding:8px}.wrap{padding:0 14px}}
 </style>
+<link rel="stylesheet" href="css/site-footer.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2f5bea">
 <script>
@@ -165,7 +163,7 @@ footer a:hover{color:var(--ink)}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="index">
-      <span class="brandmark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="12" r="2"/></svg></span>
+      <img class="brandmark" src="assets/favicon.svg" width="30" height="30" alt="" aria-hidden="true">
       <span class="brandname">WebForge</span>
       <span class="brandtag">Store</span>
     </a>
@@ -221,10 +219,57 @@ footer a:hover{color:var(--ink)}
     <div class="step"><b>03</b><h4>Export and own it</h4><p>A ZIP with HTML pages, a sitemap, a robots file and your editable project file. No backend and no hosting lock in.</p></div>
   </section>
 
-  <footer>
-    <span>WebForge Studio template store. Previews are rendered live at 1280 pixels and scaled to fit each card.</span>
-    <span><a href="index">Your websites</a> &nbsp; <a href="index?view=studio">Open the studio</a> &nbsp; <a href="guide">Read the guide</a></span>
-  </footer>
+  <footer class="site-footer">
+  <div class="sf-top">
+    <div class="sf-brand">
+      <img class="sf-mark" src="assets/favicon.svg" width="26" height="26" alt="" aria-hidden="true">
+      <div><b>WebForge Studio</b><p>A manual website builder for people who want the files. Runs in your browser, exports to the open web. Built by XPDevs.</p></div>
+    </div>
+    <div class="sf-cols">
+      <div class="sf-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index">Websites</a></li>
+          <li><a href="store">Templates</a></li>
+          <li><a href="index?view=studio">Studio</a></li>
+          <li><a href="guide">Guide</a></li>
+        </ul>
+      </div>
+      <div class="sf-col">
+        <h3>Learn</h3>
+        <ul>
+          <li><a href="guide#start">Your first site</a></li>
+          <li><a href="guide#responsive">Responsive design</a></li>
+          <li><a href="guide#publish">Export and publish</a></li>
+          <li><a href="guide#shortcuts">Keyboard shortcuts</a></li>
+          <li><a href="guide#accessibility">Accessibility</a></li>
+        </ul>
+      </div>
+      <div class="sf-col">
+        <h3>Project</h3>
+        <ul>
+          <li><a href="guide#what-is-webforge">About WebForge</a></li>
+          <li><a href="https://xpdevs.github.io/" target="_blank" rel="noopener">XPDevs</a></li>
+          <li><a href="https://github.com/XPDevs" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="mailto:xpdevs.github.io.com@gmail.com">Support</a></li>
+        </ul>
+      </div>
+      <div class="sf-col">
+        <h3>Site</h3>
+        <ul>
+          <li><a href="sitemap">Site map</a></li>
+          <li><a href="privacy">Privacy Policy</a></li>
+          <li><a href="terms">Terms of Service</a></li>
+          <li><a href="guide#privacy">Privacy and limits</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="sf-bottom">
+    <span>Copyright &copy; 2026 WebForge Studio. All rights reserved.</span>
+    <span>Built in the United Kingdom</span>
+  </div>
+</footer>
 </main>
 
 <div class="detail" id="detail">

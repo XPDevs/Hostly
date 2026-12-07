@@ -9,7 +9,7 @@
   "background_color": "#ffffff",
   "theme_color": "#2f5bea",
   "icons": [
-    { "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    { "src": "./assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ],
   "shortcuts": [
     { "name": "Template store", "url": "./store" },
