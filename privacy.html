@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy · WebForge Studio</title>
+<meta name="description" content="How WebForge Studio handles data: no account, no analytics, no uploads, and your websites stored in your own browser.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101318'/%3E%3Cpath d='M8 10l4 13 4-9 4 9 4-13' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/guide.css">
+</head>
+<body>
+<a class="skip-link" href="#legalMain">Skip to the privacy policy</a>
+
+<header class="doc-top">
+  <div class="doc-top-in">
+    <a class="doc-brand" href="index" aria-label="WebForge Studio home">
+      <span class="doc-brandmark" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="12" r="2"/></svg>
+      </span>
+      <span class="doc-brandname">WebForge</span>
+      <span class="doc-brandtag">Legal</span>
+    </a>
+    <nav class="doc-nav" aria-label="Main">
+      <a href="index">Websites</a>
+      <a href="store">Templates</a>
+      <a href="guide">Guide</a>
+    </nav>
+    <div class="doc-top-space"></div>
+    <a class="doc-cta" href="index">
+      Open the studio
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+    </a>
+  </div>
+</header>
+
+<main class="legal-main" id="legalMain">
+  <div class="doc-breadcrumb">
+    <a href="index">WebForge Studio</a>
+    <span class="sep">/</span>
+    <span>Privacy Policy</span>
+  </div>
+
+  <article class="legal-doc">
+    <div class="chapter-kicker"><span>Legal</span><span class="dot"></span><span>Privacy</span><span class="dot"></span><span class="time">Last updated 7 December 2026</span></div>
+    <h1>Privacy Policy</h1>
+    <p class="chapter-lead">WebForge Studio is built to keep your work on your own machine. This policy explains what the studio stores in your browser, what it never sends anywhere, and the small number of third-party requests a normal page load can make.</p>
+
+    <div class="legal-meta">
+      <span>Applies to WebForge Studio and this website</span>
+      <span>No account required</span>
+      <span>No analytics</span>
+    </div>
+
+    <div class="chapter-body">
+      <h2 id="short-version">The short version</h2>
+      <ul>
+        <li>There is no WebForge account, sign-in or user profile.</li>
+        <li>There is no analytics, advertising, session recording or tracking pixel.</li>
+        <li>Your websites stay in this browser unless you export them.</li>
+        <li>There is no WebForge application server that receives your projects.</li>
+      </ul>
+      <p>WebForge is a static website and a browser-side editor. It has no backend database, so the usual reasons a design tool collects data do not apply here.</p>
+
+      <h2 id="stored-in-browser">What is stored in your browser</h2>
+      <p>The studio uses your browser's own storage to keep the editor working between visits:</p>
+      <ul>
+        <li><strong>Projects and pages.</strong> Websites, pages, blocks, collections and imported assets are saved in IndexedDB. When a browser blocks IndexedDB, the studio falls back to local storage and says so on the dashboard.</li>
+        <li><strong>Preferences and presets.</strong> Theme settings, saved style presets, folders, tags and the last opened website are kept in local storage.</li>
+        <li><strong>Offline application files.</strong> If you allow the service worker, Cache Storage keeps the studio files on your device so it can open without a connection.</li>
+      </ul>
+      <p>That data stays on your device until you delete a website from the dashboard, clear this site's data in your browser, or uninstall the app. Clearing site data is permanent unless you exported a project file or ZIP first. Export is the backup.</p>
+
+      <h2 id="not-collected">What we do not collect</h2>
+      <ul>
+        <li>No name, email address, password or account details.</li>
+        <li>No analytics events, page views, heatmaps or session recordings.</li>
+        <li>No advertising identifiers or cross-site tracking.</li>
+        <li>No copies of your projects, pages, copy, images or exported files.</li>
+        <li>No payment details; store checkout hands off to a payment link you supply.</li>
+      </ul>
+
+      <h2 id="third-parties">Third-party requests</h2>
+      <p>The studio itself is static, but a browser still makes some requests outside the page:</p>
+      <ul>
+        <li><strong>Google Fonts.</strong> This site and the studio load the Inter, Bricolage Grotesque and JetBrains Mono stylesheets from fonts.googleapis.com, with font files served from fonts.gstatic.com. Google receives your IP address and browser details as part of that request. If you block it, the site falls back to system fonts.</li>
+        <li><strong>Links you follow.</strong> XPDevs, GitHub and any other link you choose open on their own sites under their own privacy policies.</li>
+        <li><strong>Content you add.</strong> An image, script or embed you paste into a project can load from the address you supplied when the canvas or an exported page is viewed.</li>
+        <li><strong>Forms and checkout.</strong> A form only posts to the endpoint you configure. A store checkout only opens the payment link you provide. WebForge does not receive those submissions or payments.</li>
+        <li><strong>The hosting provider.</strong> Whoever serves this website may keep standard access logs such as IP address, user agent and requested file. That is the host's processing, not a WebForge analytics system.</li>
+      </ul>
+
+      <h2 id="cookies">Cookies and local storage</h2>
+      <p>WebForge does not set advertising or analytics cookies. Browser storage is used only to run the studio: IndexedDB or local storage for projects and settings, and Cache Storage for offline files. Because that storage is functional rather than tracking, there is no tracking consent banner. Blocking site storage prevents projects from being saved.</p>
+
+      <h2 id="choices">Your choices</h2>
+      <ul>
+        <li>Delete a website from the dashboard, or clear site data in your browser settings.</li>
+        <li>Export a project file or ZIP before clearing anything you want to keep.</li>
+        <li>Use a private window if you do not want the session saved on that device.</li>
+        <li>Block or self-host the Google Fonts stylesheet; the interface remains usable with fallback fonts.</li>
+      </ul>
+
+      <h2 id="children">Children</h2>
+      <p>WebForge Studio is a general-purpose design tool, not a service directed at children. It does not ask for a name, email, age or any other personal detail.</p>
+
+      <h2 id="changes">Changes to this policy</h2>
+      <p>If this policy changes, the date at the top of the page changes with it. Meaningful changes are noted in the release notes that ship with the studio.</p>
+
+      <h2 id="contact">Contact</h2>
+      <p>Questions about privacy can go to <a href="mailto:xpdevs.github.io.com@gmail.com">xpdevs.github.io.com@gmail.com</a> or through the <a href="https://xpdevs.github.io/#contact" target="_blank" rel="noopener">XPDevs contact page</a>.</p>
+    </div>
+  </article>
+</main>
+
+<footer class="doc-footer">
+  <div class="lf-top">
+    <div class="lf-brand">
+      <span class="lf-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="12" r="2"/></svg></span>
+      <div><b>WebForge Studio</b><p>A manual website builder for people who want the files. Runs in your browser, exports to the open web. Built by XPDevs.</p></div>
+    </div>
+    <div class="lf-cols">
+      <div class="lf-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index">Websites</a></li>
+          <li><a href="store">Templates</a></li>
+          <li><a href="index?view=studio">Studio</a></li>
+          <li><a href="guide">Guide</a></li>
+        </ul>
+      </div>
+      <div class="lf-col">
+        <h3>Learn</h3>
+        <ul>
+          <li><a href="guide#start">Your first site</a></li>
+          <li><a href="guide#responsive">Responsive design</a></li>
+          <li><a href="guide#publish">Export and publish</a></li>
+          <li><a href="guide#shortcuts">Keyboard shortcuts</a></li>
+        </ul>
+      </div>
+      <div class="lf-col">
+        <h3>Project</h3>
+        <ul>
+          <li><a href="guide#what-is-webforge">About WebForge</a></li>
+          <li><a href="https://github.com/XPDevs" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://xpdevs.github.io/" target="_blank" rel="noopener">XPDevs</a></li>
+          <li><a href="mailto:xpdevs.github.io.com@gmail.com">Support</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="lf-bottom">
+    <div class="lf-legal">
+      <span>Copyright &copy; 2026 WebForge Studio. All rights reserved.</span>
+      <ul>
+        <li><a href="privacy">Privacy Policy</a></li>
+        <li><a href="terms">Terms of Service</a></li>
+        <li><a href="guide#accessibility">Accessibility</a></li>
+      </ul>
+    </div>
+    <span>Built in the United Kingdom</span>
+  </div>
+</footer>
+
+</body>
+</html>
