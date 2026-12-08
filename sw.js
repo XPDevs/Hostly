@@ -4,7 +4,7 @@
    resolve to the real .html files so the address bar never has to show the
    extension. */
 
-const CACHE = 'webforge-v10';
+const CACHE = 'webforge-v11';
 const CORE = [
   './index.html',
   './store.html',

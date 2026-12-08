@@ -1834,7 +1834,7 @@ const qa=s=>Array.from(document.querySelectorAll(s));
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 
 
-const CATS=['Layout','Text','Lists','Media','Interactive','Forms','Tables','Components','Sections','Data','Commerce','Editorial','Blog','Academic','Trust','Semantic'];
+const CATS=['Layout','Text','Lists','Media','Shapes','Interactive','Forms','Tables','Components','Sections','Data','Commerce','Editorial','Blog','Academic','Trust','Semantic'];
 /* State */
 const STORE='webforge.studio.v3';
 let pidc=1;
@@ -2232,7 +2232,7 @@ function render(){
       content.style.cssText='width:100%;height:100%;overflow:hidden;pointer-events:none;'+(sc!==1?'zoom:'+sc:'');
     }
     content.dataset.fit=el.fit||'stretch';
-    try{content.innerHTML=(REG[el.type]?.html||(x=>`<div class="wfc">${esc(x.text||'')}</div>`))(el);}
+    try{content.innerHTML=SD.fitImages((REG[el.type]?.html||(x=>`<div class="wfc">${esc(x.text||'')}</div>`))(el),el);}
     catch(err){content.innerHTML='<div class="wfc" style="padding:10px;color:#c02b2b;font-size:12px">This element needs a value.</div>';}
     wrap.appendChild(content);
 
@@ -2378,7 +2378,7 @@ function applyResize(ev){
       else{c.style.width='100%';c.style.height='100%';c.style.zoom=''}
       if(resize.texty&&resize.paintedFs!==el.fs){
         resize.paintedFs=el.fs;
-        try{c.innerHTML=(REG[el.type]?.html||(x=>`<div class="wfc">${esc(x.text||'')}</div>`))(resolveEl(el))}catch(err){}
+        try{const rv=resolveEl(el);c.innerHTML=SD.fitImages((REG[el.type]?.html||(x=>`<div class="wfc">${esc(x.text||'')}</div>`))(rv),rv)}catch(err){}
       }
     }
   }
@@ -2557,7 +2557,7 @@ const SECTIONS=[
     {k:'tsh',l:'Text shadow',ty:'text',ph:'0 2px 8px rgba(16,24,40,.2)'},{k:'fsi',l:'Italic',ty:'tog'},{k:'tdu',l:'Underline',ty:'tog'},{k:'tds',l:'Strike through',ty:'tog'}
   ]},
   {t:'Colour and surface',open:true,f:[
-    {k:'col',l:'Text colour',ty:'color'},{k:'bg',l:'Background',ty:'color'},{k:'nobg',l:'Transparent background',ty:'tog',media:true},{k:'gr',l:'Gradient or image',ty:'text',ph:'linear-gradient(135deg,#2f5bea,#8b5cf6)'},{k:'op',l:'Opacity',ty:'range',min:0,max:100,step:1,suf:'%'}
+    {k:'col',l:'Text colour',ty:'color'},{k:'bg',l:'Background',ty:'color'},{k:'nobg',l:'Transparent background',ty:'tog'},{k:'gr',l:'Gradient or image',ty:'text',ph:'linear-gradient(135deg,#2f5bea,#8b5cf6)'},{k:'op',l:'Opacity',ty:'range',min:0,max:100,step:1,suf:'%'}
   ]},
   {t:'Spacing',open:false,f:[
     {k:'pad',l:'Padding, all sides',ty:'text',ph:'24px'},
@@ -2716,7 +2716,7 @@ function initInspector(){
     if(k==='col'||k==='bg'){
       const v=n.value;
       if(n.type==='color'){qa(`[data-k="${k}"]`).forEach(o=>{if(o!==n)o.value=v});applyProp(k,v,n);}
-      else{const nv=normalizeHex(v,'');if(nv){const pick=qa(`[data-k="${k}"]`).find(o=>o.type==='color');if(pick)pick.value=nv;applyProp(k,nv,n);}}
+      else{const nv=normalizeHex(v,'');if(nv){const pick=qa(`[data-k="${k}"]`).find(o=>o.type==='color');if(pick)pick.value=nv;applyProp(k,nv,n);}else applyProp(k,v.trim(),n);}
       return;
     }
     applyProp(k,n.dataset.ty==='num'?n.value:n.value,n);
