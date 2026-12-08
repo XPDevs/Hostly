@@ -189,18 +189,26 @@ select.fin{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 .cel.locked{cursor:default}
 .cel:hover>.ring{opacity:1}
 .ring{position:absolute;inset:-1px;border:1px solid var(--ab);border-radius:2px;pointer-events:none;opacity:0;z-index:8;transition:opacity .1s}
-.cel.sel>.ring{opacity:1;border-color:var(--ac);border-width:1.5px}
+.cel.sel>.ring{opacity:1;border-color:var(--ac);border-width:calc(2px / var(--wfc-zoom,1))}
 .el-tools{display:none;position:absolute;top:-30px;left:-1px;z-index:30;background:var(--ink);border-radius:5px;padding:3px;gap:2px;align-items:center;white-space:nowrap;box-shadow:var(--sh2)}
 .cel.sel .el-tools{display:flex}
 .el-tools .tag{font-size:8.5px;font-family:var(--mo);color:rgba(255,255,255,.62);padding:0 5px;letter-spacing:.03em;text-transform:uppercase}
 .el-tools button{width:20px;height:20px;border-radius:3px;display:grid;place-items:center;color:rgba(255,255,255,.8)}
 .el-tools button:hover{background:rgba(255,255,255,.16);color:#fff}
-.rh{position:absolute;width:8px;height:8px;background:#fff;border:1.5px solid var(--ac);border-radius:1px;z-index:20;display:none}
+.rh{position:absolute;width:calc(11px / var(--wfc-zoom,1));height:calc(11px / var(--wfc-zoom,1));background:#fff;border:calc(1.5px / var(--wfc-zoom,1)) solid var(--ac);border-radius:50%;z-index:20;display:none;box-shadow:0 1px 3px rgba(16,24,40,.26);transition:transform .12s ease,box-shadow .12s ease}
+.rh::after{content:"";position:absolute;inset:calc(-4px / var(--wfc-zoom,1));border-radius:50%}
 .cel.sel .rh{display:block}
 .cel.locked .rh{display:none}
-.rh.tl{top:-4px;left:-4px;cursor:nwse-resize}.rh.tm{top:-4px;left:50%;margin-left:-4px;cursor:ns-resize}.rh.tr{top:-4px;right:-4px;cursor:nesw-resize}
-.rh.ml{top:50%;margin-top:-4px;left:-4px;cursor:ew-resize}.rh.mr{top:50%;margin-top:-4px;right:-4px;cursor:ew-resize}
-.rh.bl{bottom:-4px;left:-4px;cursor:nesw-resize}.rh.bm{bottom:-4px;left:50%;margin-left:-4px;cursor:ns-resize}.rh.br{bottom:-4px;right:-4px;cursor:nwse-resize}
+.rh:hover{transform:scale(1.18);box-shadow:0 2px 7px rgba(16,24,40,.3)}
+.cel.resizing .rh{transition:none;transform:none}
+.rh.tl{top:calc(-7px / var(--wfc-zoom,1));left:calc(-7px / var(--wfc-zoom,1));cursor:nwse-resize}.rh.tm{top:calc(-7px / var(--wfc-zoom,1));left:50%;margin-left:calc(-5.5px / var(--wfc-zoom,1));cursor:ns-resize}.rh.tr{top:calc(-7px / var(--wfc-zoom,1));right:calc(-7px / var(--wfc-zoom,1));cursor:nesw-resize}
+.rh.ml{top:50%;margin-top:calc(-5.5px / var(--wfc-zoom,1));left:calc(-7px / var(--wfc-zoom,1));cursor:ew-resize}.rh.mr{top:50%;margin-top:calc(-5.5px / var(--wfc-zoom,1));right:calc(-7px / var(--wfc-zoom,1));cursor:ew-resize}
+.rh.bl{bottom:calc(-7px / var(--wfc-zoom,1));left:calc(-7px / var(--wfc-zoom,1));cursor:nesw-resize}.rh.bm{bottom:calc(-7px / var(--wfc-zoom,1));left:50%;margin-left:calc(-5.5px / var(--wfc-zoom,1));cursor:ns-resize}.rh.br{bottom:calc(-7px / var(--wfc-zoom,1));right:calc(-7px / var(--wfc-zoom,1));cursor:nwse-resize}
+.size-badge{position:absolute;left:50%;bottom:calc(-31px / var(--wfc-zoom,1));transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:600;font-size:calc(10px / var(--wfc-zoom,1));line-height:1;font-family:var(--mo);padding:calc(5px / var(--wfc-zoom,1)) calc(8px / var(--wfc-zoom,1));border-radius:calc(4px / var(--wfc-zoom,1));white-space:nowrap;z-index:32;display:none;pointer-events:none;box-shadow:var(--sh2)}
+.size-badge.above{top:calc(-31px / var(--wfc-zoom,1));bottom:auto}
+.cel.resizing .size-badge{display:block}
+.cel.resizing .el-tools{display:none}
+body.wf-resizing,body.wf-resizing *{cursor:var(--wf-rs-cursor,nwse-resize)!important;user-select:none!important}
 .guide{position:absolute;background:#e0447a;z-index:25;pointer-events:none}
 .guide.v{width:1px;top:0;bottom:0}.guide.h{height:1px;left:0;right:0}
 
@@ -1839,7 +1847,7 @@ Object.defineProperty(state,'els',{
   get(){const p=state.pages.find(x=>x.id===state.pageId)||state.pages[0];return p?p.els:[]},
   set(v){const p=state.pages.find(x=>x.id===state.pageId)||state.pages[0];if(p)p.els=v}
 });
-let hist=[],histMeta=[],hidx=-1,idc=1,clipboard=null,saveTimer=null,drag=null,resize=null,guideTimer=null;
+let hist=[],histMeta=[],hidx=-1,idc=1,clipboard=null,saveTimer=null,drag=null,resize=null,guideTimer=null,resizeFrame=0;
 
 const FONTS=[
   {v:"'Bricolage Grotesque',Georgia,serif",n:'Bricolage Grotesque'},
@@ -1963,19 +1971,24 @@ function save(now){
 }
 function applyProject(d){
   if(!d)return false;
+  const meta=Object.assign(freshMeta(),d.meta||{});
+  /* Projects saved before stretch resizing carry the old hard-coded Scale mode on
+     every block. Move those to Stretch once, then respect whatever the user picks. */
+  const migrateSizing=meta.sizing!=='stretch';
+  const migrateEl=e=>{if(migrateSizing&&e&&e.fit==='scale')e.fit='stretch';return e};
   if(Array.isArray(d.pages)&&d.pages.length){
-    state.pages=d.pages.map(p=>({id:p.id||('p'+(pidc++)),name:p.name||'Page',slug:slugify(p.slug||p.name||'page','page'),title:p.title||'',desc:p.desc||'',css:String(p.css||''),head:String(p.head||''),els:(Array.isArray(p.els)?p.els:[]).filter(e=>e&&REG[e.type])}));
+    state.pages=d.pages.map(p=>({id:p.id||('p'+(pidc++)),name:p.name||'Page',slug:slugify(p.slug||p.name||'page','page'),title:p.title||'',desc:p.desc||'',css:String(p.css||''),head:String(p.head||''),els:(Array.isArray(p.els)?p.els:[]).filter(e=>e&&REG[e.type]).map(migrateEl)}));
     state.pageId=state.pages.some(p=>p.id===d.pageId)?d.pageId:state.pages[0].id;
   }else if(Array.isArray(d.els)){
-    const page=newPage('Home','home',d.els);
+    const page=newPage('Home','home',d.els.map(migrateEl));
     page.title=(d.meta&&d.meta.title)||'';page.desc=(d.meta&&d.meta.desc)||'';
     state.pages=[page];state.pageId=page.id;
   }else return false;
   state.name=d.name||'Untitled project';state.theme=Object.assign(freshTheme(),d.theme||{});
   state.collections=Array.isArray(d.collections)?d.collections:[];
-  state.meta=Object.assign(freshMeta(),d.meta||{});delete state.meta.title;delete state.meta.desc;
+  state.meta=meta;delete state.meta.title;delete state.meta.desc;state.meta.sizing='stretch';
   if(Array.isArray(d.components)&&d.components.length){
-    d.components.forEach(c=>{if(c&&c.id&&c.el){const i=componentsCache.findIndex(x=>x.id===c.id);if(i<0)componentsCache.push(c);else componentsCache[i]=c}});
+    d.components.forEach(c=>{if(c&&c.id&&c.el){if(migrateSizing&&c.el.fit==='scale')c.el.fit='stretch';const i=componentsCache.findIndex(x=>x.id===c.id);if(i<0)componentsCache.push(c);else componentsCache[i]=c}});
     if(storeMode==='indexeddb')componentsCache.forEach(c=>dbPut('components',c).catch(()=>{}));
   }
   idc=state.pages.reduce((m,p)=>p.els.reduce((mm,e)=>Math.max(mm,parseInt(String(e.id).replace(/\D/g,''))||0),m),0)+1;
@@ -2144,7 +2157,7 @@ function initPages(){
 /* Canvas helpers */
 function canvasW(){return state.vp==='t'?834:state.vp==='m'?390:state.theme.width}
 function selected(){return state.els.find(e=>e.id===state.sel)||null}
-function elHeight(e){return typeof e.h==='number'?e.h:(e._h||120)}
+function elHeight(e){const n=parseFloat(e.h);return isFinite(n)?n:(e._h||120)}
 function stackBottom(){return state.els.reduce((m,e)=>Math.max(m,(e.y||0)+elHeight(e)),0)}
 
 function devMode(){return state.vp==='t'||state.vp==='m'}
@@ -2218,7 +2231,7 @@ function render(){
     }else{
       content.style.cssText='width:100%;height:100%;overflow:hidden;pointer-events:none;'+(sc!==1?'zoom:'+sc:'');
     }
-    content.dataset.fit=el.fit||'scale';
+    content.dataset.fit=el.fit||'stretch';
     try{content.innerHTML=(REG[el.type]?.html||(x=>`<div class="wfc">${esc(x.text||'')}</div>`))(el);}
     catch(err){content.innerHTML='<div class="wfc" style="padding:10px;color:#c02b2b;font-size:12px">This element needs a value.</div>';}
     wrap.appendChild(content);
@@ -2234,7 +2247,7 @@ function render(){
       if(ev.target.closest('.rh')||ev.target.closest('.el-tools'))return;
       if(flow){select(el.id);return}
       if(el.locked){select(el.id);return;}
-      ev.preventDefault();select(el.id);startDrag(ev,el.id);
+      ev.preventDefault();if(state.sel!==el.id)select(el.id);startDrag(ev,el.id);
     });
     host.appendChild(wrap);
     if(flow&&sc!==1)content.style.width=(wrap.clientWidth/sc)+'px';
@@ -2249,6 +2262,7 @@ function render(){
   const bottom=flow?(host.scrollHeight+40):stackBottom();
   cv.style.minHeight=Math.max(flow?520:640,bottom+90)+'px';
   cv.style.zoom=state.zoom;
+  cv.style.setProperty('--wfc-zoom',state.zoom);
   updStatus();
 }
 
@@ -2278,12 +2292,106 @@ function startDrag(ev,id){
   drag={id,ox:(ev.clientX-r.left)/state.zoom-(el.x||0),oy:(ev.clientY-r.top)/state.zoom-(el.y||0)};
   document.body.style.cursor='grabbing';
 }
+const RESIZE_CURSORS={tl:'nwse-resize',tm:'ns-resize',tr:'nesw-resize',ml:'ew-resize',mr:'ew-resize',bl:'nesw-resize',bm:'ns-resize',br:'nwse-resize'};
 function startResize(ev,id,dir){
   ev.preventDefault();ev.stopPropagation();
   const el=state.els.find(e=>e.id===id);if(!el||el.locked)return;
   const TEXTY=/^(h1|h2|h3|h4|h5|h6|p|lead|quote|pullquote|display|academicTitle|sectionIntro|eyebrow|overline|caption|smallText|gradientTitle|dropcap|markText|abstractBlock|articleBody)$/.test(el.type);
-  resize={id,dir,x0:ev.clientX,y0:ev.clientY,w0:el.w||320,h0:elHeight(el),x:el.x,y:el.y,pct:el.scPct||100,fs0:parseFloat(el.fs)||parseFloat(REG[el.type]?.d?.fs)||16,texty:TEXTY,fit:el.fit||'scale'};
-  select(id);
+  const node=qa('.cel').find(n=>n.dataset.id===id)||null;
+  resize={id,dir,x0:ev.clientX,y0:ev.clientY,w0:el.w||320,h0:elHeight(el),x:el.x,y:el.y,pct:el.scPct||100,fs0:parseFloat(el.fs)||parseFloat(REG[el.type]?.d?.fs)||16,texty:TEXTY,fit:el.fit||'stretch',node,badge:null,ev:null,paintedFs:null,cvH:$('canvas').offsetHeight};
+  document.body.classList.add('wf-resizing');
+  document.body.style.setProperty('--wf-rs-cursor',RESIZE_CURSORS[dir]||'nwse-resize');
+  if(node){
+    node.classList.add('resizing');
+    const badge=document.createElement('div');badge.className='size-badge';
+    badge.textContent=Math.round(el.w||0)+' \u00d7 '+Math.round(resize.h0);
+    node.appendChild(badge);resize.badge=badge;
+  }
+  resize.fw=document.querySelector('[data-k="w"]');resize.fh=document.querySelector('[data-k="h"]');
+  syncPositionFields();
+}
+function applyResize(ev){
+  if(!resize)return;
+  const el=state.els.find(e=>e.id===resize.id);if(!el)return;
+  const dx=(ev.clientX-resize.x0)/state.zoom, dy=(ev.clientY-resize.y0)/state.zoom;
+  /* Resize by moving edges, not by a loose width and offset, so the edge the user
+     is not holding stays exactly where it is when the box reaches its minimum size
+     or the edge of the frame. */
+  const MINW=60,MINH=32;
+  const grabL=resize.dir.includes('l'),grabR=resize.dir.includes('r'),grabT=resize.dir.includes('t'),grabB=resize.dir.includes('b');
+  let left=resize.x,top=resize.y,right=resize.x+resize.w0,bottom=resize.y+resize.h0;
+  if(grabR)right=left+Math.max(MINW,resize.w0+dx);
+  if(grabL)left=right-Math.max(MINW,resize.w0-dx);
+  if(grabB)bottom=top+Math.max(MINH,resize.h0+dy);
+  if(grabT)top=bottom-Math.max(MINH,resize.h0-dy);
+  if(grabL&&left<0){left=0;if(right-left<MINW)left=Math.max(0,right-MINW);}
+  if(grabT&&top<0){top=0;if(bottom-top<MINH)top=Math.max(0,bottom-MINH);}
+  if(grabR&&right>canvasW()){right=Math.max(left+MINW,canvasW());}
+  /* Snap the edge being dragged to other blocks and to the frame, like Canva. */
+  let gx=null,gy=null;
+  if(!ev.shiftKey){
+    const tol=6/state.zoom,xs=[0,canvasW()],ys=[];
+    state.els.forEach(t=>{
+      if(t.id===el.id||!elVisibleHere(t))return;
+      const tw=t.w||320,th=elHeight(t),tx=t.x||0,ty=t.y||0;
+      xs.push(tx,tx+tw/2,tx+tw);ys.push(ty,ty+th/2,ty+th);
+    });
+    const near=(v,list)=>{let best=null;list.forEach(c=>{const d=Math.abs(v-c);if(d<=tol&&(best===null||d<Math.abs(v-best)))best=c});return best};
+    if(grabR){const s=near(right,xs);if(s!==null&&s-left>=MINW){right=s;gx=s}}
+    if(grabL){const s=near(left,xs);if(s!==null&&right-s>=MINW){left=s;gx=s}}
+    if(grabB){const s=near(bottom,ys);if(s!==null&&s-top>=MINH){bottom=s;gy=s}}
+    if(grabT){const s=near(top,ys);if(s!==null&&bottom-s>=MINH){top=s;gy=s}}
+  }
+  let w=right-left,h=bottom-top;
+  if(ev.shiftKey&&resize.w0&&resize.h0){
+    const ar=resize.h0/resize.w0;
+    const driveH=(grabT||grabB)&&(!(grabL||grabR)||Math.abs(dy)>Math.abs(dx));
+    if(driveH){
+      h=Math.max(MINH,h);w=Math.max(MINW,h/ar);
+      if(grabL){left=right-w;if(left<0){left=0;w=right-left;}}else right=Math.min(left+w,Math.max(left+MINW,canvasW()));
+      h=Math.max(MINH,w*ar);if(grabT)top=bottom-h;else bottom=top+h;
+    }else{
+      w=Math.max(MINW,w);h=Math.max(MINH,w*ar);
+      if(grabT)top=bottom-h;else bottom=top+h;
+    }
+  }
+  el.w=Math.round(w);el.x=Math.round(left);el.y=Math.round(top);
+      const vertical=grabT||grabB||ev.shiftKey;
+    if(vertical||typeof el.h==='number')el.h=Math.round(h);
+    /* Stretch is the default, like Canva: the frame changes and the content keeps
+       its size, reflowing or cropping inside it. Only Scale zooms the content. */
+    if(resize.fit==='scale'){
+      const ratio=vertical?h/Math.max(24,resize.h0):w/Math.max(40,resize.w0);
+      if(resize.texty)el.fs=clamp(Math.round((resize.fs0||16)*ratio),8,160);
+      else if(vertical&&el.h!=='auto')el.scPct=clamp(Math.round((resize.pct||100)*Math.min(ratio,1.6)),35,300);
+      else el.scPct=clamp(Math.round((resize.pct||100)*ratio),35,300);
+    }
+  if(el.fit===undefined)el.fit=resize.fit;
+  const node=resize.node&&resize.node.isConnected?resize.node:qa('.cel').find(n=>n.dataset.id===el.id);
+  resize.node=node;
+  if(node){
+    node.style.width=el.w+'px';node.style.height=typeof el.h==='number'?el.h+'px':'';node.style.left=el.x+'px';node.style.top=el.y+'px';
+    const c=node.querySelector('.cel-content');
+    if(c){
+      const s=(el.scPct||100)/100;
+      if(el.fit!=='reflow'&&s!==1){c.style.width=(el.w/s)+'px';c.style.height=typeof el.h==='number'?(el.h/s)+'px':'auto';c.style.zoom=s}
+      else{c.style.width='100%';c.style.height='100%';c.style.zoom=''}
+      if(resize.texty&&resize.paintedFs!==el.fs){
+        resize.paintedFs=el.fs;
+        try{c.innerHTML=(REG[el.type]?.html||(x=>`<div class="wfc">${esc(x.text||'')}</div>`))(resolveEl(el))}catch(err){}
+      }
+    }
+  }
+  if(resize.fw&&document.activeElement!==resize.fw)resize.fw.value=el.w;
+  if(resize.fh&&document.activeElement!==resize.fh)resize.fh.value=el.h;
+  if(resize.badge){
+    resize.badge.textContent=Math.round(el.w)+' \u00d7 '+Math.round(h);
+    resize.badge.classList.toggle('above',(el.y||0)+h+38>(resize.cvH||0));
+  }
+  ensureGuides();
+  if(gx!==null){guideV.style.left=gx+'px';guideV.style.display='block'}else if(guideV)guideV.style.display='none';
+  if(gy!==null){guideH.style.top=gy+'px';guideH.style.display='block'}else if(guideH)guideH.style.display='none';
+  syncPositionFields();
 }
 function onMove(ev){
   if(drag){
@@ -2323,63 +2431,17 @@ function onMove(ev){
     syncPositionFields();
   }
   if(resize){
-    const el=state.els.find(e=>e.id===resize.id);if(!el)return;
-    const dx=(ev.clientX-resize.x0)/state.zoom, dy=(ev.clientY-resize.y0)/state.zoom;
-    /* Resize by moving edges, not by a loose width and offset, so the edge the user
-       is not holding stays exactly where it is when the box reaches its minimum size
-       or the edge of the frame. */
-    const MINW=60,MINH=32;
-    const grabL=resize.dir.includes('l'),grabR=resize.dir.includes('r'),grabT=resize.dir.includes('t'),grabB=resize.dir.includes('b');
-    let left=resize.x,top=resize.y,right=resize.x+resize.w0,bottom=resize.y+resize.h0;
-    if(grabR)right=left+Math.max(MINW,resize.w0+dx);
-    if(grabL)left=right-Math.max(MINW,resize.w0-dx);
-    if(grabB)bottom=top+Math.max(MINH,resize.h0+dy);
-    if(grabT)top=bottom-Math.max(MINH,resize.h0-dy);
-    if(grabL&&left<0){left=0;if(right-left<MINW)left=Math.max(0,right-MINW);}
-    if(grabT&&top<0){top=0;if(bottom-top<MINH)top=Math.max(0,bottom-MINH);}
-    if(grabR&&right>canvasW()){right=Math.max(left+MINW,canvasW());}
-    let w=right-left,h=bottom-top;
-    if(ev.shiftKey&&resize.w0&&resize.h0){
-      const ar=resize.h0/resize.w0;
-      const driveH=(grabT||grabB)&&(!(grabL||grabR)||Math.abs(dy)>Math.abs(dx));
-      if(driveH){
-        h=Math.max(MINH,h);w=Math.max(MINW,h/ar);
-        if(grabL){left=right-w;if(left<0){left=0;w=right-left;}}else right=Math.min(left+w,Math.max(left+MINW,canvasW()));
-        h=Math.max(MINH,w*ar);if(grabT)top=bottom-h;else bottom=top+h;
-      }else{
-        w=Math.max(MINW,w);h=Math.max(MINH,w*ar);
-        if(grabT)top=bottom-h;else bottom=top+h;
-      }
-    }
-    el.w=Math.round(w);el.x=Math.round(left);el.y=Math.round(top);
-    const vertical=grabT||grabB||ev.shiftKey;
-    if(vertical||typeof el.h==='number')el.h=Math.round(h);
-    const ratio=vertical?h/Math.max(24,resize.h0):w/Math.max(40,resize.w0);
-    if(vertical&&!resize.texty&&resize.fit!=='reflow'&&el.h!=='auto'){
-      el.scPct=clamp(Math.round((resize.pct||100)*Math.min(ratio,1.6)),35,300);
-    }else if(resize.texty){
-      el.fs=clamp(Math.round((resize.fs0||16)*ratio),8,160);
-    }else if(resize.fit!=='reflow'){
-      el.scPct=clamp(Math.round((resize.pct||100)*ratio),35,300);
-    }
-    if(el.fit===undefined)el.fit=resize.fit;
-    const node=qa('.cel').find(n=>n.dataset.id===el.id);
-    if(node){
-      node.style.width=el.w+'px';node.style.height=typeof el.h==='number'?el.h+'px':'';node.style.left=el.x+'px';node.style.top=el.y+'px';
-      const c=node.querySelector('.cel-content');
-      if(c){
-        const s=(el.scPct||100)/100;
-        if(el.fit!=='reflow'&&s!==1){c.style.width=(el.w/s)+'px';c.style.height=typeof el.h==='number'?(el.h/s)+'px':'auto';c.style.zoom=s}
-        else{c.style.width='100%';c.style.height='100%';c.style.zoom=''}
-      }
-    }
-    if(resize.texty){clearTimeout(resize.t);resize.t=setTimeout(()=>{if(resize)render()},60)}
-    syncPositionFields();
+    resize.ev={clientX:ev.clientX,clientY:ev.clientY,shiftKey:ev.shiftKey};
+    if(!resizeFrame)resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;if(resize&&resize.ev)applyResize(resize.ev)});
   }
 }
 function onUp(){
+  if(resizeFrame){cancelAnimationFrame(resizeFrame);resizeFrame=0}
   if(drag||resize){
+    if(resize&&resize.node)resize.node.classList.remove('resizing');
     drag=null;resize=null;document.body.style.cursor='';
+    document.body.classList.remove('wf-resizing');
+    document.body.style.removeProperty('--wf-rs-cursor');
     clearGuides();render();syncStyle();commit();
   }
 }
@@ -2393,7 +2455,7 @@ function addEl(type,extra){
   const el={id:'e'+(idc++),type,x:40,y:Math.round(stackBottom()+24),w:d.w||600,h:d.h===undefined?'auto':d.h,zidx:1,
     visible:true,locked:false,name:'',text:d.text||'',src:d.src||'',alt:'',href:'',ph:d.ph||'',
     ff:'inherit',fs:d.fs||'',fw:d.fw||'',lh:'',ls:'',ta:d.ta||'',col:d.col||'',bg:d.bg||'',gr:d.gr||'',op:100,br:d.br||'',bd:d.bd||'',bs:d.bs||'',pad:d.pad||'',mxw:'',ov:'visible',
-    tf:'',fi:'',tr:'',bm:'',an:'',css:'',fsi:false,tdu:false,tds:false,fit:'scale',scPct:100};
+    tf:'',fi:'',tr:'',bm:'',an:'',css:'',fsi:false,tdu:false,tds:false,fit:'stretch',scPct:100};
   Object.assign(el,extra||{});
   if(extra&&extra.x===undefined&&extra.y===undefined){el.x=40;el.y=Math.round(stackBottom()+24)}
   if(el.x===undefined||el.x===null)el.x=40;
@@ -2473,12 +2535,13 @@ function syncPositionFields(){
   if(h&&document.activeElement!==h)h.value=el.h;
 }
 /* Inspector */
+const NOBG_TYPES=['img','imgRounded','figure'];
 const SECTIONS=[
   {t:'Position and size',open:true,f:[
     {k:'x',l:'X',ty:'num'},{k:'y',l:'Y',ty:'num'},{k:'w',l:'Width',ty:'num'},{k:'h',l:'Height',ty:'text',ph:'auto or 320'},{k:'zidx',l:'Stack order',ty:'num'}
   ]},
   {t:'Element sizing',open:true,f:[
-    {k:'fit',l:'When the box is resized',ty:'select',opts:[['scale','Scale the content with the box'],['reflow','Reflow the content inside'],['crop','Crop the content']]},
+    {k:'fit',l:'When the box is resized',ty:'select',opts:[['stretch','Stretch the box, keep the content size'],['scale','Scale the content with the box'],['reflow','Reflow the content inside'],['crop','Crop the content']]},
     {k:'scPct',l:'Content scale',ty:'range',min:35,max:300,step:5,suf:'%'}
   ]},
   {t:'Layer',open:false,f:[
@@ -2494,7 +2557,7 @@ const SECTIONS=[
     {k:'tsh',l:'Text shadow',ty:'text',ph:'0 2px 8px rgba(16,24,40,.2)'},{k:'fsi',l:'Italic',ty:'tog'},{k:'tdu',l:'Underline',ty:'tog'},{k:'tds',l:'Strike through',ty:'tog'}
   ]},
   {t:'Colour and surface',open:true,f:[
-    {k:'col',l:'Text colour',ty:'color'},{k:'bg',l:'Background',ty:'color'},{k:'gr',l:'Gradient or image',ty:'text',ph:'linear-gradient(135deg,#2f5bea,#8b5cf6)'},{k:'op',l:'Opacity',ty:'range',min:0,max:100,step:1,suf:'%'}
+    {k:'col',l:'Text colour',ty:'color'},{k:'bg',l:'Background',ty:'color'},{k:'nobg',l:'Transparent background',ty:'tog',media:true},{k:'gr',l:'Gradient or image',ty:'text',ph:'linear-gradient(135deg,#2f5bea,#8b5cf6)'},{k:'op',l:'Opacity',ty:'range',min:0,max:100,step:1,suf:'%'}
   ]},
   {t:'Spacing',open:false,f:[
     {k:'pad',l:'Padding, all sides',ty:'text',ph:'24px'},
@@ -2525,7 +2588,7 @@ const SECTIONS=[
   {t:'Custom CSS',open:false,f:[{k:'css',l:'Declarations',ty:'area',ph:'letter-spacing:.02em;\ntext-wrap:balance;'}]}
 ];
 let styleClip=null;
-const STYLE_KEYS=['ff','fs','fw','col','gr','bg','pad','br','bd','bs','mxw','lh','ls','ta','op','tf','fi','tr','bm','an','ov','fsi','tdu','tds','css','m','pt','pr','pb','pl','minh','maxh','miw','dis','gap','ai','jc','fdir','gcols','pos','top','right','bottom','left','bt','bright','bb','bleft','brc','obf','obp','asp','cur','tsh','bf','cp','tt','ws','wb','cols','lst','ppe','usel','fit','scPct'];
+const STYLE_KEYS=['ff','fs','fw','col','gr','bg','nobg','pad','br','bd','bs','mxw','lh','ls','ta','op','tf','fi','tr','bm','an','ov','fsi','tdu','tds','css','m','pt','pr','pb','pl','minh','maxh','miw','dis','gap','ai','jc','fdir','gcols','pos','top','right','bottom','left','bt','bright','bb','bleft','brc','obf','obp','asp','cur','tsh','bf','cp','tt','ws','wb','cols','lst','ppe','usel','fit','scPct'];
 function elementStyleSet(el){const o={};STYLE_KEYS.forEach(k=>{if(el[k]!==undefined&&el[k]!=='')o[k]=el[k]});return o}
 function copyElementStyle(){const el=selected();if(!el)return toast('Select an element first');styleClip=elementStyleSet(el);toast('Style copied')}
 function pasteElementStyle(){
@@ -2581,7 +2644,7 @@ function syncStyle(){
     <div class="stroke-note" style="margin-top:4px">Change the block without losing its position, text or style.</div>
   </div>
   ${compNote}
-  ${SECTIONS.map((s,i)=>`<div class="sec ${s.open?'':'closed'}"><button class="sec-h" type="button">${s.t}<svg class="caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="sec-b">${s.f.map(f=>fieldHTML(f,view)).join('')}</div></div>`).join('')}
+  ${SECTIONS.map((s,i)=>`<div class="sec ${s.open?'':'closed'}"><button class="sec-h" type="button">${s.t}<svg class="caret" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="sec-b">${s.f.filter(f=>!f.media||NOBG_TYPES.includes(el.type)).map(f=>fieldHTML(f,view)).join('')}</div></div>`).join('')}
   ${devicePanelHTML(el)}
   <div style="padding:12px;display:flex;flex-direction:column;gap:6px">
     <button class="btn" type="button" data-act="center">Centre on canvas</button>
@@ -2633,7 +2696,7 @@ function applyProp(k,val,node){
   }
   if(k==='h'){el.h=val===''||val==='auto'?'auto':(parseInt(val)||'auto')}
   else if(['x','y','w','zidx','fs','op','br','scPct'].includes(k)){el[k]=parseInt(val);if(isNaN(el[k]))el[k]=0}
-  else if(['visible','locked','fsi','tdu','tds'].includes(k)){el[k]=!!val}
+  else if(['visible','locked','fsi','tdu','tds','nobg'].includes(k)){el[k]=!!val}
   else if(k==='name'){el.name=val}
   else el[k]=val;
   if(k==='visible'||k==='locked'||k==='name'){render();renderLayers();commit();}
@@ -3057,7 +3120,7 @@ function newEl(type,extra){
   const d=REG[type]?.d||{};
   const el={id:'e'+(idc++),type,x:0,y:0,w:d.w||900,h:d.h===undefined?'auto':d.h,zidx:1,visible:true,locked:false,name:'',
     text:d.text||'',src:d.src||'',alt:'',href:'',ph:d.ph||'',ff:'inherit',fs:d.fs||'',fw:d.fw||'',lh:'',ls:'',ta:d.ta||'',col:d.col||'',bg:d.bg||'',gr:d.gr||'',op:100,
-    br:d.br||'',bd:d.bd||'',bs:d.bs||'',pad:d.pad||'',mxw:'',ov:'visible',tf:'',fi:'',tr:'',bm:'',an:'',css:'',fsi:false,tdu:false,tds:false,fit:'scale',scPct:100};
+    br:d.br||'',bd:d.bd||'',bs:d.bs||'',pad:d.pad||'',mxw:'',ov:'visible',tf:'',fi:'',tr:'',bm:'',an:'',css:'',fsi:false,tdu:false,tds:false,fit:'stretch',scPct:100};
   return Object.assign(el,extra||{});
 }
 function flowStack(silent){
@@ -3356,11 +3419,12 @@ function insertAsset(id,replaceOnly){
   if(canMedia&&(replaceOnly||!el.src||el.src.startsWith('data:'))){
     el.src=a.data;
     if(!el.alt)el.alt=a.name.replace(/\.[a-z0-9]+$/i,'').replace(/[-_]+/g,' ');
+    if(NOBG_TYPES.includes(el.type))el.nobg=true;
     render();renderLayers();syncStyle();commit();save();
     toast('Image set from the library');
     return;
   }
-  addEl('img',{src:a.data,alt:a.name.replace(/\.[a-z0-9]+$/i,'').replace(/[-_]+/g,' ')});
+  addEl('img',{src:a.data,alt:a.name.replace(/\.[a-z0-9]+$/i,'').replace(/[-_]+/g,' '),nobg:true});
   save();
 }
 function initLibrary(){

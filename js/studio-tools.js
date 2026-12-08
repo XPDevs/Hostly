@@ -701,7 +701,7 @@
         persistAsset(asset);
         if (ev.target.closest('#imSaveAsset')) { notify('Edited picture saved to the asset library (' + bytes(out.data.length) + ')'); return; }
         var y = state.els.reduce(function (m, e) { return Math.max(m, (e.y || 0) + (typeof e.h === 'number' ? e.h : 240)); }, 0) + 24;
-        var b = newEl('img', { src: out.data, alt: '', x: 0, y: y, w: Math.min(state.theme.width, out.w) });
+        var b = newEl('img', { src: out.data, alt: '', nobg: true, x: 0, y: y, w: Math.min(state.theme.width, out.w) });
         b.h = Math.round(Math.min(state.theme.width, out.w) * out.h / out.w);
         state.els.push(b);
         select(b.id); window.render(); renderLayers(); syncStyle(); commit(); save();
