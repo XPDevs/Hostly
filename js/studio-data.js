@@ -1516,7 +1516,7 @@ function elMarkup(el, opt) {
   const pct = Number(el.scPct);
   const sc = el.fit !== 'reflow' && pct && pct !== 100 ? Math.min(3, Math.max(.35, pct / 100)) : 1;
   const scaled = sc !== 1
-    ? `<div class="wfx" style="width:${(100 / sc).toFixed(3)}%;${typeof el.h === 'number' ? 'height:' + (100 / sc).toFixed(3) + '%;' : 'height:auto;'}zoom:${sc.toFixed(3)}">${inner}</div>`
+    ? `<div class="wfx" style="width:${((el.w || 320) / sc).toFixed(3)}px;${typeof el.h === 'number' ? 'height:' + (el.h / sc).toFixed(3) + 'px;' : 'height:auto;'}zoom:${sc.toFixed(3)}">${inner}</div>`
     : inner;
   if (opt.layout === 'flow') return `<div class="wfe"${eid}>${scaled}</div>`;
   return `<div${eid} style="position:absolute;left:${el.x || 0}px;top:${el.y || 0}px;width:${el.w || 320}px;${typeof el.h === 'number' ? 'height:' + el.h + 'px;' : ''}z-index:${el.zidx || 1}">${scaled}</div>`;

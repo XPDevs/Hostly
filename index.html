@@ -2211,7 +2211,13 @@ function render(){
     content.className='cel-content';
     const scPct=(el.fit!=='reflow'&&el.scPct)?clamp(+el.scPct,35,300):100;
     const sc=scPct/100;
-    content.style.cssText='width:'+(sc!==1?(100/sc)+'%':'100%')+';height:'+(typeof el.h==='number'&&!flow&&sc!==1?(100/sc)+'%':'100%')+';overflow:hidden;pointer-events:none;'+(sc!==1?'zoom:'+sc:'');
+    /* Browsers do not scale percentage-sized boxes with zoom, so the inner box gets
+       an explicit pixel width and is then zoomed back out to the frame. */
+    if(sc!==1&&!flow){
+      content.style.cssText='width:'+((el.w||320)/sc)+'px;height:'+(typeof el.h==='number'?(el.h/sc)+'px':'auto')+';overflow:hidden;pointer-events:none;zoom:'+sc;
+    }else{
+      content.style.cssText='width:100%;height:100%;overflow:hidden;pointer-events:none;'+(sc!==1?'zoom:'+sc:'');
+    }
     content.dataset.fit=el.fit||'scale';
     try{content.innerHTML=(REG[el.type]?.html||(x=>`<div class="wfc">${esc(x.text||'')}</div>`))(el);}
     catch(err){content.innerHTML='<div class="wfc" style="padding:10px;color:#c02b2b;font-size:12px">This element needs a value.</div>';}
@@ -2231,6 +2237,7 @@ function render(){
       ev.preventDefault();select(el.id);startDrag(ev,el.id);
     });
     host.appendChild(wrap);
+    if(flow&&sc!==1)content.style.width=(wrap.clientWidth/sc)+'px';
     el._h=wrap.offsetHeight;
   });
 
@@ -2347,7 +2354,7 @@ function onMove(ev){
     el.w=Math.round(w);el.x=Math.round(left);el.y=Math.round(top);
     const vertical=grabT||grabB||ev.shiftKey;
     if(vertical||typeof el.h==='number')el.h=Math.round(h);
-    const ratio=w/Math.max(40,resize.w0);
+    const ratio=vertical?h/Math.max(24,resize.h0):w/Math.max(40,resize.w0);
     if(vertical&&!resize.texty&&resize.fit!=='reflow'&&el.h!=='auto'){
       el.scPct=clamp(Math.round((resize.pct||100)*Math.min(ratio,1.6)),35,300);
     }else if(resize.texty){
@@ -2362,7 +2369,7 @@ function onMove(ev){
       const c=node.querySelector('.cel-content');
       if(c){
         const s=(el.scPct||100)/100;
-        if(el.fit!=='reflow'&&s!==1){c.style.width=(100/s)+'%';c.style.height=typeof el.h==='number'?(100/s)+'%':'100%';c.style.zoom=s}
+        if(el.fit!=='reflow'&&s!==1){c.style.width=(el.w/s)+'px';c.style.height=typeof el.h==='number'?(el.h/s)+'px':'auto';c.style.zoom=s}
         else{c.style.width='100%';c.style.height='100%';c.style.zoom=''}
       }
     }
@@ -2373,7 +2380,7 @@ function onMove(ev){
 function onUp(){
   if(drag||resize){
     drag=null;resize=null;document.body.style.cursor='';
-    clearGuides();render();commit();
+    clearGuides();render();syncStyle();commit();
   }
 }
 document.addEventListener('mousemove',onMove);
@@ -4446,6 +4453,15 @@ let hadDraft=false;
   templateFromQuery();
   if(location.hash==='#guide')location.replace(wfUrl('guide'));
 })().then(()=>{window.__wfReady=true;window.dispatchEvent(new Event('wf-ready'))});
+function updateNet(){
+  const pill=document.getElementById('netPill');
+  if(!pill)return;
+  const online=navigator.onLine!==false;
+  pill.textContent=online?'Online':'Offline';
+  pill.style.color=online?'':'var(--warn)';
+}
+window.addEventListener('online',updateNet);
+window.addEventListener('offline',updateNet);
 updateNet();
 if(document.getElementById('homeInstall')){
   document.getElementById('homeInstall').addEventListener('click',async()=>{
