@@ -2157,7 +2157,7 @@ function initPages(){
 /* Canvas helpers */
 function canvasW(){return state.vp==='t'?834:state.vp==='m'?390:state.theme.width}
 function selected(){return state.els.find(e=>e.id===state.sel)||null}
-function elHeight(e){return typeof e.h==='number'?e.h:(e._h||120)}
+function elHeight(e){const n=parseFloat(e.h);return isFinite(n)?n:(e._h||120)}
 function stackBottom(){return state.els.reduce((m,e)=>Math.max(m,(e.y||0)+elHeight(e)),0)}
 
 function devMode(){return state.vp==='t'||state.vp==='m'}

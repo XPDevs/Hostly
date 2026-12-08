@@ -18,7 +18,7 @@
   }
   function curPage() { return CURPAGE(); }
   function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
-  function elHeight(e) { return typeof e.h === 'number' ? e.h : (e._h || 120); }
+  function elHeight(e) { const n = parseFloat(e.h); return isFinite(n) ? n : (e._h || 120); }
 
 /* ---------- Shared helpers ---------- */
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
