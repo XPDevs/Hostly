@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="wf-version" content="3.2.0">
+<meta name="wf-version" content="3.3.3">
 <title>WebForge Studio — build a website you own</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="description" content="A local-first visual website builder. Start from a blank page or 276 templates, import an existing HTML site, add responsive rules, then export clean HTML and CSS you can host anywhere. No account, tracking or AI.">
@@ -2318,14 +2318,34 @@ function onMove(ev){
   if(resize){
     const el=state.els.find(e=>e.id===resize.id);if(!el)return;
     const dx=(ev.clientX-resize.x0)/state.zoom, dy=(ev.clientY-resize.y0)/state.zoom;
-    let w=resize.w0,h=resize.h0,x=resize.x,y=resize.y;
-    if(resize.dir.includes('r'))w=Math.max(60,resize.w0+dx);
-    if(resize.dir.includes('l')){w=Math.max(60,resize.w0-dx);x=resize.x+dx;}
-    if(resize.dir.includes('b'))h=Math.max(32,resize.h0+dy);
-    if(resize.dir.includes('t')){h=Math.max(32,resize.h0-dy);y=resize.y+dy;}
-    if(ev.shiftKey&&resize.w0&&resize.h0){h=Math.round(w*(resize.h0/resize.w0));}
-    el.w=Math.round(w);el.x=Math.round(Math.max(0,x));el.y=Math.round(Math.max(0,y));
-    const vertical=resize.dir.includes('t')||resize.dir.includes('b')||ev.shiftKey;
+    /* Resize by moving edges, not by a loose width and offset, so the edge the user
+       is not holding stays exactly where it is when the box reaches its minimum size
+       or the edge of the frame. */
+    const MINW=60,MINH=32;
+    const grabL=resize.dir.includes('l'),grabR=resize.dir.includes('r'),grabT=resize.dir.includes('t'),grabB=resize.dir.includes('b');
+    let left=resize.x,top=resize.y,right=resize.x+resize.w0,bottom=resize.y+resize.h0;
+    if(grabR)right=left+Math.max(MINW,resize.w0+dx);
+    if(grabL)left=right-Math.max(MINW,resize.w0-dx);
+    if(grabB)bottom=top+Math.max(MINH,resize.h0+dy);
+    if(grabT)top=bottom-Math.max(MINH,resize.h0-dy);
+    if(grabL&&left<0){left=0;if(right-left<MINW)left=Math.max(0,right-MINW);}
+    if(grabT&&top<0){top=0;if(bottom-top<MINH)top=Math.max(0,bottom-MINH);}
+    if(grabR&&right>canvasW()){right=Math.max(left+MINW,canvasW());}
+    let w=right-left,h=bottom-top;
+    if(ev.shiftKey&&resize.w0&&resize.h0){
+      const ar=resize.h0/resize.w0;
+      const driveH=(grabT||grabB)&&(!(grabL||grabR)||Math.abs(dy)>Math.abs(dx));
+      if(driveH){
+        h=Math.max(MINH,h);w=Math.max(MINW,h/ar);
+        if(grabL){left=right-w;if(left<0){left=0;w=right-left;}}else right=Math.min(left+w,Math.max(left+MINW,canvasW()));
+        h=Math.max(MINH,w*ar);if(grabT)top=bottom-h;else bottom=top+h;
+      }else{
+        w=Math.max(MINW,w);h=Math.max(MINH,w*ar);
+        if(grabT)top=bottom-h;else bottom=top+h;
+      }
+    }
+    el.w=Math.round(w);el.x=Math.round(left);el.y=Math.round(top);
+    const vertical=grabT||grabB||ev.shiftKey;
     if(vertical||typeof el.h==='number')el.h=Math.round(h);
     const ratio=w/Math.max(40,resize.w0);
     if(vertical&&!resize.texty&&resize.fit!=='reflow'&&el.h!=='auto'){

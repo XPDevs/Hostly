@@ -1,10 +1,11 @@
 {
-  "version": "3.3.2",
-  "build": "2026.12.08.6",
+  "version": "3.3.3",
+  "build": "2026.12.08.7",
   "channel": "stable",
   "released": "2026-12-08",
   "notes": [
-    { "type": "improved", "text": "Fixed some resizing errors on some elements" }
+    { "type": "improved", "text": "Resizing from the left or top edge now keeps the opposite edge still, so blocks no longer slide or stretch past the pointer" },
+    { "type": "improved", "text": "Resizing stops at the minimum size and the frame edge, and Shift keeps the opposite corner anchored" }
   ],
   "minVersion": "3.0.0"
 }
