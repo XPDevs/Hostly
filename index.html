@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="wf-version" content="3.3.3">
+<meta name="wf-version" content="3.4.0">
 <title>WebForge Studio — build a website you own</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="description" content="A local-first visual website builder. Start from a blank page or 276 templates, import an existing HTML site, add responsive rules, then export clean HTML and CSS you can host anywhere. No account, tracking or AI.">
@@ -641,7 +641,7 @@ body.editing #home{display:none}
 @media (max-width:900px){.home-hero{grid-template-columns:1fr}.home-search{width:170px}.home-lede h1{font-size:26px}.home-facts{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.home-whatsnew{grid-template-columns:1fr;padding:18px}}
 @media (max-width:700px){.home-top{height:auto;min-height:56px;padding:8px 12px;flex-wrap:wrap}.home-search{width:100%}.home-scroll{padding:16px 12px 44px}.home-top .ht-nav{margin-left:0}}
 
-/* 3.2 landing surface */
+/* landing surface */
 .home-top .ht-link{height:30px;padding:0 10px;border-radius:6px;font-size:12px;font-weight:600;color:var(--mu);display:inline-flex;align-items:center;text-decoration:none}
 .home-top .ht-link:hover{background:var(--sf2);color:var(--ink)}
 .home-top .ht-link.on{background:var(--sf3);color:var(--ink)}
@@ -1205,7 +1205,7 @@ html[data-ui-theme="dark"] .set-theme .shot i[data-light]{background:#f2f4f8}
     <div class="home-wrap">
       <section class="land-hero">
         <div class="land-copy">
-          <div class="home-kicker"><span class="home-version">Version 3.2</span><span id="homeKickerFacts">A local-first website studio</span></div>
+          <div class="home-kicker"><span class="home-version">Version 3.4</span><span id="homeKickerFacts">A local-first website studio</span></div>
           <h1>Build a website you actually own.</h1>
           <p class="land-sub">A complete visual studio in your browser. Start from a blank page or a finished template, import an existing site, then export clean HTML and CSS you can host anywhere. No account, no tracking, no AI and no monthly platform.</p>
           <div class="land-actions">
@@ -1250,7 +1250,7 @@ html[data-ui-theme="dark"] .set-theme .shot i[data-light]{background:#f2f4f8}
             <div class="ls-row"><span>Storage</span><b id="sideStore">IndexedDB</b></div>
             <div class="ls-row"><span>Saved</span><b id="sideSize">calculating</b></div>
             <div class="ls-row"><span>Connection</span><b id="netPill">Online</b></div>
-            <div class="ls-row"><span>Version</span><b id="sideVersion">3.2.0</b></div>
+            <div class="ls-row"><span>Version</span><b id="sideVersion">3.4.0</b></div>
             <div class="ls-row"><span>Library</span><b id="sideTpl">0 templates</b></div>
             <div class="ls-row"><span>Blocks</span><b id="sideBlocks">0</b></div>
             <div class="ls-row"><span>Actions</span><b id="sideTools">0</b></div>
@@ -1359,8 +1359,8 @@ html[data-ui-theme="dark"] .set-theme .shot i[data-light]{background:#f2f4f8}
       <section class="home-whatsnew" id="homeUpdatesCard">
         <div>
           <div class="eyebrow" style="font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)">Just shipped</div>
-          <h2>Version 3.2, a more complete studio</h2>
-          <p>Responsive breakpoint controls, a publishing studio for blog, search, store and forms, a proper documentation site, cleaner URLs and a more useful home screen. Every existing project stays where it is.</p>
+          <h2>Version 3.4, more control in one place</h2>
+          <p>One settings dialog for appearance, editor, site theme, language, export and data. Light, dark and system themes, custom language codes, icons across the studio, and dialogs that fit short windows and phones. Every existing project stays where it is.</p>
         </div>
         <div class="wn-list" id="homeWhatsNew"></div>
       </section>
@@ -1912,7 +1912,7 @@ html[data-ui-theme="dark"] .set-theme .shot i[data-light]{background:#f2f4f8}
           <p>There is no hosting, form handling or database. Forms are visual only until you connect them yourself. Export gives you the files, so you stay in control.</p>
         </div>
       </div>
-      <div class="about-ver"><span>Version 3.2, local-first studio</span><span>Made for the open web</span></div>
+      <div class="about-ver"><span>Version 3.4, local-first studio</span><span>Made for the open web</span></div>
     </div>
     <div class="modal-f">
       <button class="btn" data-open="m-shortcuts">Keyboard shortcuts</button>
@@ -4831,12 +4831,12 @@ function renderHomeFeatured(){
 function renderWhatsNew(){
   const box=$('homeWhatsNew');if(!box)return;
   const rows=[
-    ['New','Responsive breakpoint rules',()=>{if(window.WFResponsive)return WFResponsive.open();return toast('Responsive rules are still loading')}],
-    ['New','Publishing studio, blog and search',()=>{if(window.WFPro)return WFPro.open();return toast('The publishing studio is still loading')}],
-    ['New','The full studio guide',()=>location.href=wfUrl('guide')],
-    ['New','Clean URLs without .html',()=>location.href=wfUrl('guide')+'#clean-urls'],
-    ['New','HTML import, element by element',()=>window.WFImport&&WFImport.openHtml()],
-    ['Fixed','Project JSON is checked before it loads',()=>window.WFImport&&WFImport.openProject()],
+    ['New','Studio settings in one dialog',()=>openSettings()],
+    ['New','Light, dark and system themes',()=>{openSettings();selectSettingsTab('appearance')}],
+    ['New','Site theme, fonts and language',()=>{openSettings();selectSettingsTab('site')}],
+    ['New','Icons on tools, tabs and menus',()=>toast('Icons now label the main studio actions')],
+    ['Fixed','Dialogs fit short windows and phones',()=>toast('Dialogs now scroll inside the window')],
+    ['New','Backup and import in Settings',()=>{openSettings();selectSettingsTab('data')}],
     ['New','Update detection and a changelog',()=>{if(window.WFUpdate){WFUpdate.check(true);if(WFUpdate.open)WFUpdate.open()}}]
   ];
   box.innerHTML=rows.map((r,i)=>`<button type="button" data-wn="${i}"><b>${r[0]}</b><span>${esc(r[1])}</span></button>`).join('');
@@ -4861,7 +4861,7 @@ function renderHome(){
   $('sideTpl').textContent=TPL.length+' templates';
   if($('sideBlocks'))$('sideBlocks').textContent=Object.keys(REG).length+' blocks';
   if($('sideTools'))$('sideTools').textContent=(window.WFPlus&&WFPlus.count?WFPlus.count:'loading')+(window.WFPlus&&WFPlus.count?' actions':'');
-  if($('sideVersion'))$('sideVersion').textContent=(document.querySelector('meta[name="wf-version"]')||{}).content||'3.2.0';
+  if($('sideVersion'))$('sideVersion').textContent=(document.querySelector('meta[name="wf-version"]')||{}).content||'3.4.0';
   if($('homeKickerFacts'))$('homeKickerFacts').textContent=TPL.length+' templates, '+Object.keys(REG).length+' blocks, '+((window.WFPlus&&WFPlus.count)||0)+' local actions';
   $('factSaved').textContent=storeMode==='indexeddb'?'Browser':'Local';
   if($('sideStore'))$('sideStore').textContent=storeMode==='indexeddb'?'IndexedDB, this browser':'Local storage, this browser';

@@ -1,11 +1,13 @@
 {
-  "version": "3.3.3",
-  "build": "2026.12.08.7",
+  "version": "3.4.0",
+  "build": "2026.12.09.1",
   "channel": "stable",
-  "released": "2026-12-08",
+  "released": "2026-12-09",
   "notes": [
-    { "type": "improved", "text": "Resizing from the left or top edge now keeps the opposite edge still, so blocks no longer slide or stretch past the pointer" },
-    { "type": "improved", "text": "Resizing stops at the minimum size and the frame edge, and Shift keeps the opposite corner anchored" }
+    { "type": "new", "text": "Studio settings: one dialog for appearance, editor, site theme, language, export defaults and data" },
+    { "type": "new", "text": "Light, dark and system themes, compact density and reduced motion, with site fonts, radius, width and language saved in the project" },
+    { "type": "improved", "text": "Icons now label panel tabs, topbar buttons, menus, tools and the home page" },
+    { "type": "fixed", "text": "Dialogs are centred and scroll inside short windows and phones, so no footer or content is cut off" }
   ],
   "minVersion": "3.0.0"
 }
