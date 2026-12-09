@@ -1,10 +1,10 @@
-# WebForge Studio 3.2
+# WebForge Studio 3.4
 
 A manual visual website builder that runs entirely in your browser. Compose pages from real blocks, style every layer, and export plain HTML, CSS and JavaScript you can host anywhere.
 
 **No account. No backend. No AI-generated copy. No hosting lock-in.**
 
-Version 3.2 adds the complete desktop guide, clean navigation URLs, the publishing studio, responsive breakpoint rules and a clearer landing page. Projects stay in this browser until you export them.
+Version 3.4 adds a full Studio settings dialog with light, dark and system themes, site theme and language controls, icons across the studio, centred dialogs that fit short windows and phones, and more reliable exports. Projects stay in this browser until you export them.
 
 ## Contents
 
@@ -23,7 +23,7 @@ Version 3.2 adds the complete desktop guide, clean navigation URLs, the publishi
 
 | Item | Detail |
 | --- | --- |
-| **Version** | 3.2.0 |
+| **Version** | 3.4.0 |
 | **Type** | Static browser app, no backend |
 | **Templates** | 276 complete sites across 49 categories |
 | **Blocks** | 337 in the registry |
@@ -137,6 +137,7 @@ It works from a folder, a static host or a USB stick. Keep the files together: t
 - **Inspector** — edit layout, typography, spacing, colour, borders, effects and per-breakpoint overrides.
 - **Pages, theme and assets** — manage page addresses, menus, the brand palette, design tokens and imported images in one place.
 - **Command palette** — press `Ctrl K` (or `Cmd K`) to search every action instead of opening panels.
+- **Studio settings** — one dialog for appearance, editor, site theme, language, export defaults and data. Choose light, dark or system, compact density, reduced motion, fonts, radius, width and the site language.
 
 ### Sizing a block
 
@@ -292,7 +293,7 @@ On load, when the tab becomes visible after six hours, every six hours, when the
 
 ### Publishing a release
 
-1. Change `<meta name="wf-version" content="3.2.0">` in `index.html`.
+1. Change `<meta name="wf-version" content="3.4.0">` in `index.html`.
 2. Change `version`, `build`, `released` and `notes` in `updates.json`.
 
 Keep the files static; no server code is involved. Opening from `file://` reports local mode instead of trying to fetch.
