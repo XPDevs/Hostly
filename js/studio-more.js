@@ -776,8 +776,8 @@
         if (copy) copy.classList.remove('hide');
         return;
       }
-      [byId('expZip'), byId('expSite'), byId('expJson')].forEach(function (x) { if (x) x.classList.add('hide'); });
-      [byId('dlZip'), byId('dlHtml'), byId('dlJson'), byId('copyOut')].forEach(function (x) { if (x) x.classList.add('hide'); });
+      [byId('expZip'), byId('expSite'), byId('expJson'), byId('expSplit')].forEach(function (x) { if (x) x.classList.add('hide'); });
+      [byId('dlZip'), byId('dlHtml'), byId('dlJson'), byId('dlSplitZip'), byId('copyOut')].forEach(function (x) { if (x) x.classList.add('hide'); });
       renderPublish();
     });
     byId('pubCopy').addEventListener('click', async function () {
