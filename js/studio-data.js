@@ -1548,6 +1548,9 @@ function runtimeFeatures(markup) {
   };
 }
 function pruneRuntime(src, on) {
+  /* A site with no interactive blocks needs no runtime at all. Keeping the
+     helper shell here wrote an empty script.js into the export. */
+  if (!Object.keys(on || {}).some(key => on[key])) return '';
   const tailAt = src.lastIndexOf('})();');
   if (tailAt < 0) return src;
   const marks = RUNTIME_PARTS

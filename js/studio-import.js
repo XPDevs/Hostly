@@ -628,7 +628,8 @@
     var homeMenu = document.querySelector('.ht-nav');
     if (homeMenu) {
       var hb = document.createElement('button');
-      hb.type = 'button'; hb.textContent = 'Tools';
+      hb.type = 'button';
+      hb.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 01-5 5L4 17v3h3l5.7-5.7a4 4 0 015-5l-2.3 2.3-2-2 2.3-2.3z"/></svg><span>Tools</span>';
       hb.addEventListener('click', function () {
         var belt = document.getElementById('homeToolbelt');
         if (belt) belt.scrollIntoView({ behavior: 'smooth', block: 'start' });

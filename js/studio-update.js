@@ -256,7 +256,7 @@
     b.type = 'button';
     b.id = 'wfNavUpdates';
     b.className = 'wfu-nav';
-    b.textContent = 'Updates';
+    b.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>Updates</span>';
     b.title = 'Check for a newer version of the studio';
     b.addEventListener('click', openDialog);
     nav.appendChild(b);

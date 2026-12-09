@@ -39,7 +39,8 @@
     try { return localStorage.getItem('webforge.optimise') === '1'; } catch (e) { return false; }
   }
   function setOptimise(on) {
-    try { localStorage.setItem('webforge.optimise', on ? '1' : '0'); } catch (e) {}
+    if (typeof window.wfExportMin === 'function') window.wfExportMin(!!on);
+    else { try { localStorage.setItem('webforge.optimise', on ? '1' : '0'); } catch (e) {} }
     var box = byId('optMin');
     if (box) box.checked = !!on;
     var btn = byId('wOptimise');
@@ -599,7 +600,9 @@
     b.dataset.rpane = 'weight';
     b.id = 'wfWeightTab';
     b.type = 'button';
-    b.textContent = 'Weight';
+    b.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-8"/><path d="M14 7h6v6"/></svg><span class="plbl">Weight</span>';
+    b.title = 'Export weight and publish checks';
+    b.setAttribute('aria-label', 'Export weight and publish checks');
     tabs.appendChild(b);
 
     var pane = doc.createElement('div');
@@ -635,6 +638,7 @@
       var t = ev.target.closest('[data-rpane]');
       if (!t) return;
       var on = t.dataset.rpane === 'weight';
+      Array.prototype.forEach.call(tabs.querySelectorAll('.ptab'), function (x) { x.classList.toggle('on', x === t); });
       pane.hidden = !on;
       if (on) renderWeight();
     });

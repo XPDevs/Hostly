@@ -272,7 +272,8 @@ body.wf-resizing,body.wf-resizing *{cursor:var(--wf-rs-cursor,nwse-resize)!impor
 .url-box{border:1px solid var(--line);background:var(--sf2);border-radius:7px;padding:11px;font-family:var(--mo);font-size:10px;line-height:1.6;color:var(--ink2);word-break:break-all;max-height:110px;overflow:auto;margin-bottom:12px}
 .code-box{border:1px solid var(--line);border-radius:7px;background:#0e1117;color:#c9d3e3;font-family:var(--mo);font-size:10px;line-height:1.65;padding:12px;max-height:300px;overflow:auto;white-space:pre-wrap;word-break:break-word}
 .tabs-mini{display:flex;gap:4px;margin-bottom:14px;background:var(--sf3);padding:3px;border-radius:6px}
-.tabs-mini button{flex:1;height:26px;border-radius:4px;font-size:11px;font-weight:600;color:var(--mu)}
+.tabs-mini button{flex:1;height:26px;border-radius:4px;font-size:11px;font-weight:600;color:var(--mu);display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.tabs-mini button svg{flex:none}
 .tabs-mini button.on{background:#fff;color:var(--ink);box-shadow:var(--sh1)}
 .tmpl-cats{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
@@ -522,7 +523,9 @@ body.editing #home{display:none}
 .home-top{height:60px;background:var(--sf);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 20px;flex-shrink:0}
 .home-top .ht-brand{display:flex;align-items:center;gap:9px}
 .home-top .ht-nav{display:flex;gap:2px;margin-left:14px}
-.home-top .ht-nav button{height:30px;padding:0 10px;border-radius:6px;font-size:12px;font-weight:600;color:var(--mu)}
+.home-top .ht-nav button{height:30px;padding:0 10px;border-radius:6px;font-size:12px;font-weight:600;color:var(--mu);display:inline-flex;align-items:center;gap:5px}
+.home-top .ht-nav button svg{flex:none}
+.wfu-nav{display:inline-flex;align-items:center;gap:5px}
 .home-top .ht-nav button:hover{background:var(--sf2);color:var(--ink)}
 .home-top .ht-nav button.on{background:var(--sf3);color:var(--ink)}
 .home-space{flex:1}
@@ -640,6 +643,7 @@ body.editing #home{display:none}
 .home-top .ht-link{height:30px;padding:0 10px;border-radius:6px;font-size:12px;font-weight:600;color:var(--mu);display:inline-flex;align-items:center;text-decoration:none}
 .home-top .ht-link:hover{background:var(--sf2);color:var(--ink)}
 .home-top .ht-link.on{background:var(--sf3);color:var(--ink)}
+.home-top .ht-link svg{flex:none}
 .land-hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(400px,.98fr);gap:48px;align-items:center;padding:30px 0 42px}
 .land-copy{min-width:0}
 .land-hero h1{font-family:var(--dp);font-size:62px;font-weight:800;letter-spacing:-.052em;line-height:1.01;margin:10px 0 0;max-width:700px}
@@ -909,8 +913,8 @@ body.drawer-open .panel-backdrop{display:block}
 .pclose:hover{background:var(--sf2);color:var(--ink)}
 .panel-toggle.on{background:var(--acs);border-color:var(--ab);color:var(--ac)}
 
-@media (max-width:1180px){
-  #topbar .btn.ghost,#aboutBtn{display:none}
+@media (max-width:1300px){
+  #topbar .btn.ghost,#aboutBtn,#settingsBtn{display:none}
   #tbMoreWrap{display:block}
 }
 @media (max-width:1400px){
@@ -952,8 +956,8 @@ body.drawer-open .panel-backdrop{display:block}
   .pv-stage{padding:10px 8px 18px}
   .home-top{gap:8px}
   .home-top .home-space{display:none}
-  .home-top .ht-nav{margin-left:0;order:2;flex:1 1 auto}
-  .home-top .ht-nav button{padding:0 8px}
+  .home-top .ht-nav{margin-left:0;order:2;flex:1 1 auto;flex-wrap:wrap;min-width:0;width:100%;row-gap:2px}
+  .home-top .ht-nav button,.home-top .ht-link{padding:0 8px}
   .home-top .btn{order:5}
   .home-top .home-search{flex:1 1 100%;width:auto;order:6}
   .home-scroll{padding:16px 12px 48px}
@@ -1017,6 +1021,147 @@ body.drawer-open .panel-backdrop{display:block}
   .proj-wrap{max-width:110px}
   .page-switch select{max-width:74px}
 }
+
+/* ---------- icons in the panel tabs ---------- */
+.ptab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:38px;line-height:1;white-space:nowrap}
+.ptab svg{width:13px;height:13px;flex:none}
+.ptab .plbl{font-size:9px;font-weight:700;letter-spacing:.02em}
+#right .panel-tabs{padding:7px 5px;gap:2px}
+#right .panel-tabs .pclose{order:10}
+#left .panel-tabs .pclose{order:10}
+#right .panel-tabs .ptab{font-size:9px}
+#right .panel-tabs .ptab svg{width:12px;height:12px}
+#right .panel-tabs .plbl{font-size:8.5px}
+
+/* ---------- settings ---------- */
+.settings-modal{max-width:900px}
+.settings-body{display:grid;grid-template-columns:188px minmax(0,1fr);min-height:430px}
+.settings-nav{padding:12px 10px;border-right:1px solid var(--line);background:var(--sf2);display:flex;flex-direction:column;gap:2px}
+.settings-nav button{display:flex;align-items:center;gap:8px;width:100%;height:33px;padding:0 9px;border-radius:6px;font-size:11.5px;font-weight:600;color:var(--mu);text-align:left;border:1px solid transparent}
+.settings-nav button:hover{background:var(--sf);color:var(--ink)}
+.settings-nav button.on{background:var(--acs);border-color:var(--ab);color:var(--ac)}
+.settings-nav svg{flex:none}
+.settings-panes{padding:16px 18px 20px;max-height:min(68vh,580px);overflow:auto}
+.settings-pane{display:none}
+.settings-pane.on{display:block}
+.set-title{font-family:var(--dp);font-size:16px;font-weight:800;letter-spacing:-.02em;margin-bottom:2px}
+.set-sub{font-size:10.5px;color:var(--mu);line-height:1.55;margin-bottom:12px}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.set-row:last-child{border-bottom:0}
+.set-meta{min-width:0}
+.set-meta b{display:block;font-size:11.5px;font-weight:600;color:var(--ink)}
+.set-meta small{display:block;font-size:10px;color:var(--li);line-height:1.5;margin-top:2px}
+.set-field{margin-bottom:12px}
+.set-field>label{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin-bottom:5px}
+.set-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.set-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.set-theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 8px}
+.set-theme{padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--sf2);text-align:left;display:flex;flex-direction:column;gap:5px}
+.set-theme:hover{border-color:var(--ab)}
+.set-theme.on{border-color:var(--ac);background:var(--acs);box-shadow:0 0 0 2px var(--acs)}
+.set-theme .shot{height:38px;border-radius:5px;border:1px solid var(--line);overflow:hidden;display:flex;background:var(--sf)}
+.set-theme .shot i{display:block;height:100%}
+.set-theme b{font-size:11px}
+.set-theme small{font-size:9px;color:var(--mu);line-height:1.4}
+.set-note{font-size:10px;color:var(--li);line-height:1.55;margin-top:8px}
+.set-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.set-saved{margin-right:auto;font-size:10px;color:var(--ok);display:flex;align-items:center;gap:5px}
+.set-saved.dirty{color:var(--warn)}
+.set-code{font-family:var(--mo);font-size:10.5px;letter-spacing:.02em}
+.set-preview-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--sf2);font-size:10.5px;color:var(--mu);margin-top:8px}
+.set-preview-row b{font-family:var(--dp);font-size:13px;color:var(--ink)}
+.settings-f{margin-right:auto;font-size:9.5px;color:var(--li)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:4px;background:var(--acs);color:var(--ac);border:1px solid var(--ab);white-space:nowrap}
+@media (max-width:720px){
+  .settings-body{grid-template-columns:1fr}
+  .settings-nav{flex-direction:row;flex-wrap:wrap;overflow:visible;border-right:0;border-bottom:1px solid var(--line);padding:8px;gap:4px}
+  .settings-nav button{width:auto;flex:1 0 auto;padding:0 9px;justify-content:center}
+  .settings-panes{max-height:58vh;padding:13px 12px 18px}
+  .set-theme-grid,.set-grid3{grid-template-columns:1fr}
+  .set-grid2{grid-template-columns:1fr}
+}
+
+/* compact studio layout */
+body.ui-compact{--lw:264px;--rw:280px;--tbh:48px}
+body.ui-compact #topbar{height:48px;padding:0 10px}
+body.ui-compact #statusbar{height:24px}
+body.ui-compact .page-sec{padding:9px}
+body.ui-compact .sec-h{padding:8px 10px}
+body.ui-compact .sec-b{padding:2px 10px 9px}
+body.ui-compact .panel-tabs{padding:6px}
+body.ui-compact .ptab{height:34px}
+body.ui-compact .modal-h{padding:14px 16px 11px}
+body.ui-compact .modal-b{padding:14px 16px}
+
+/* reduced motion preference */
+body.wf-reduce-motion *,body.wf-reduce-motion *::before,body.wf-reduce-motion *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+
+/* ---------- dark studio theme ---------- */
+html[data-ui-theme="dark"]{
+  color-scheme:dark;
+  --ink:#e9edf4;--ink2:#b8c1cd;--mu:#93a0b1;--li:#6f7d8f;
+  --line:#2a3340;--line2:#3a4757;--bg:#0c1016;--sf:#141a22;--sf2:#19212b;--sf3:#202a36;
+  --ac:#7d97ff;--ac2:#9cafff;--acs:#1a2440;--ab:#31446e;
+  --ok:#54d494;--oks:#12291f;--warn:#e8b75f;--warns:#2a2113;--dg:#f48383;--dgs:#2c1719;
+  --sh1:0 1px 2px rgba(0,0,0,.45);--sh2:0 8px 24px rgba(0,0,0,.5);--sh3:0 26px 70px rgba(0,0,0,.62);
+}
+html[data-ui-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-ui-theme="dark"] .proj-name:focus,
+html[data-ui-theme="dark"] .page-switch select:hover,
+html[data-ui-theme="dark"] .cmdk:hover,
+html[data-ui-theme="dark"] .search input:focus,
+html[data-ui-theme="dark"] .fin:focus,
+html[data-ui-theme="dark"] .home-search input:focus,
+html[data-ui-theme="dark"] .asset-alt:focus{background:var(--sf2)}
+html[data-ui-theme="dark"] .el-card .mono,
+html[data-ui-theme="dark"] .layer .lm,
+html[data-ui-theme="dark"] .layer .la:hover,
+html[data-ui-theme="dark"] .layer .pact:hover,
+html[data-ui-theme="dark"] .pal-item .pi,
+html[data-ui-theme="dark"] .tabs-mini button.on,
+html[data-ui-theme="dark"] .seg button.on,
+html[data-ui-theme="dark"] #homeFilters button.on,
+html[data-ui-theme="dark"] .proj-tools .pv-seg button.on{background:var(--sf3);color:var(--ink)}
+html[data-ui-theme="dark"] .pal-box{background:var(--sf)}
+html[data-ui-theme="dark"] .pal-input input{color:var(--ink)}
+html[data-ui-theme="dark"] .pal-input .kbd{color:var(--ink2)}
+html[data-ui-theme="dark"] .check-row,html[data-ui-theme="dark"] .asset-row,html[data-ui-theme="dark"] .wcard,html[data-ui-theme="dark"] .land-window,html[data-ui-theme="dark"] .store-tools select{background:var(--sf)}
+html[data-ui-theme="dark"] .wcard,html[data-ui-theme="dark"] .land-window{box-shadow:0 30px 80px rgba(0,0,0,.55)}
+html[data-ui-theme="dark"] #welcome .wbox{background:radial-gradient(900px 500px at 20% 0%,#182132,#0c1016 70%)}
+html[data-ui-theme="dark"] .home-whatsnew{background:linear-gradient(120deg,#171f2b,#141a22 60%)}
+html[data-ui-theme="dark"] .wn-list button{background:var(--sf2);border-color:var(--line)}
+html[data-ui-theme="dark"] .wn-list button:hover{background:var(--sf3)}
+html[data-ui-theme="dark"] .land-empty{background:linear-gradient(135deg,#161e29,#141a22)}
+html[data-ui-theme="dark"] .land-compare td:last-child{background:#15202f}
+html[data-ui-theme="dark"] .land-windowbar{background:var(--sf2)}
+html[data-ui-theme="dark"] .land-url{background:var(--sf3);color:var(--li)}
+html[data-ui-theme="dark"] .land-dots i{background:#3c4757}
+html[data-ui-theme="dark"] .land-canvas{background:#090c11}
+html[data-ui-theme="dark"] .sd-preview{background:#090c11}
+html[data-ui-theme="dark"] .tprev{background:#090c11}
+html[data-ui-theme="dark"] .pcard .psel{background:var(--sf2);border-color:var(--line2)}
+html[data-ui-theme="dark"] .pcard .psel.on{background:var(--ac);border-color:var(--ac)}
+html[data-ui-theme="dark"] .cms-input,html[data-ui-theme="dark"] .cms-del,html[data-ui-theme="dark"] .mt-num,html[data-ui-theme="dark"] .mt-sel,html[data-ui-theme="dark"] .svg-prev,html[data-ui-theme="dark"] .tool-side-row:hover,html[data-ui-theme="dark"] .tool-side-row.on{background:var(--sf2);color:var(--ink)}
+html[data-ui-theme="dark"] .tool-side-row.on{border-color:var(--ab);color:var(--ac)}
+html[data-ui-theme="dark"] .cms-input{border-right-color:var(--line)}
+html[data-ui-theme="dark"] .wfpro-seg button.on,html[data-ui-theme="dark"] .wfpro-form-card,html[data-ui-theme="dark"] .wfpro-index-row,html[data-ui-theme="dark"] .wfpro-file-row,html[data-ui-theme="dark"] .wfpro-kpis>div,html[data-ui-theme="dark"] .wfpro-audit-block,html[data-ui-theme="dark"] .wfpro-rt{background:var(--sf)}
+html[data-ui-theme="dark"] .wfpro-index-row,html[data-ui-theme="dark"] .wfpro-file-row{border-bottom-color:var(--line)}
+html[data-ui-theme="dark"] .store-tools{background:var(--bg)}
+html[data-ui-theme="dark"] .modal-f{background:var(--sf2)}
+html[data-ui-theme="dark"] #canvas{box-shadow:0 0 0 1px var(--line),var(--sh2)}
+html[data-ui-theme="dark"] #toast{background:#e9edf4;color:#121821}
+html[data-ui-theme="dark"] #toast b{background:#3f5fd8}
+html[data-ui-theme="dark"] .el-tools,html[data-ui-theme="dark"] .size-badge{background:#080b10;color:#fff}
+html[data-ui-theme="dark"] .brandmark{background:#0b0e13}
+html[data-ui-theme="dark"] .btn.primary{background:#3f63d8;border-color:#3f63d8;color:#fff}
+html[data-ui-theme="dark"] .btn.primary:hover{background:#4d71e6;border-color:#4d71e6}
+html[data-ui-theme="dark"] .pclose{background:var(--sf);color:var(--ink2)}
+html[data-ui-theme="dark"] .ptab.on{background:#2b3a63;color:#e8eeff}
+html[data-ui-theme="dark"] .ptab.on svg{color:#e8eeff}
+html[data-ui-theme="dark"] ::-webkit-scrollbar-thumb{background:#3d4a5b;background-clip:content-box}
+html[data-ui-theme="dark"] ::-webkit-scrollbar-thumb:hover{background:#4d5c70;background-clip:content-box}
+html[data-ui-theme="dark"] .theme-note,html[data-ui-theme="dark"] .meta-box{background:var(--sf2)}
+html[data-ui-theme="dark"] .set-theme .shot i[data-light]{background:#f2f4f8}
 </style>
 <link rel="stylesheet" href="css/site-footer.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1030,17 +1175,18 @@ body.drawer-open .panel-backdrop{display:block}
       <span><span class="brandname">WebForge</span> <span class="brandtag">Studio</span></span>
     </div>
     <nav class="ht-nav" aria-label="Primary">
-      <button class="on" type="button" data-hv="all">Websites</button>
-      <a class="ht-link" href="store" data-wf-page="store">Templates</a>
-      <a class="ht-link" id="homeHelp" href="guide" data-wf-page="guide">Guide</a>
+      <button class="on" type="button" data-hv="all"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Websites</button>
+      <a class="ht-link" href="store" data-wf-page="store"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Templates</a>
+      <a class="ht-link" id="homeHelp" href="guide" data-wf-page="guide"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Guide</a>
     </nav>
     <div class="home-space"></div>
     <div class="home-search">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input id="homeSearch" placeholder="Search your websites" autocomplete="off" aria-label="Search websites">
     </div>
-    <button class="btn ghost" id="homeInstall" hidden>Install app</button>
-    <button class="btn ghost" id="homeImport">Import project</button>
+    <button class="btn ghost" id="homeInstall" hidden><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10M8 9l4 4 4-4"/><path d="M5 14v5a2 2 0 002 2h10a2 2 0 002-2v-5"/></svg>Install app</button>
+    <button class="btn ghost" id="homeSettings"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Settings</button>
+    <button class="btn ghost" id="homeImport"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9M8 13l4-4 4 4M5 5h14"/></svg>Import project</button>
     <button class="btn primary" id="homeNew">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
       New website
@@ -1104,8 +1250,8 @@ body.drawer-open .panel-backdrop{display:block}
           </div>
           <div class="side-meter" aria-hidden="true"><i id="sideMeter"></i></div>
           <div class="ls-actions">
-            <button class="btn sm" id="homeUpdates">Check for updates</button>
-            <button class="btn sm" id="homeShortcuts">Keyboard shortcuts</button>
+            <button class="btn sm" id="homeUpdates"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Check for updates</button>
+            <button class="btn sm" id="homeShortcuts"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h8"/></svg>Keyboard shortcuts</button>
           </div>
         </aside>
       </section>
@@ -1305,13 +1451,16 @@ body.drawer-open .panel-backdrop{display:block}
     <button class="icon-btn" id="undoBtn" title="Undo, Ctrl Z" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/></svg></button>
     <button class="icon-btn" id="redoBtn" title="Redo, Ctrl Y" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 000 10h3"/></svg></button>
   </div>
-  <button class="btn ghost" id="homeBtn">Websites</button>
+  <button class="btn ghost" id="homeBtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Websites</button>
   <button class="btn ghost" id="tplBtn">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
     Templates <span class="kbd" id="tplCount" style="margin-left:1px">0</span>
   </button>
-  <button class="btn ghost" data-open="m-shortcuts">Shortcuts</button>
-  <a class="btn ghost" href="guide" data-wf-page="guide">Guide</a>
+  <button class="btn ghost" data-open="m-shortcuts"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h8"/></svg>Shortcuts</button>
+  <a class="btn ghost" href="guide" data-wf-page="guide"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Guide</a>
+  <button class="icon-btn" id="settingsBtn" data-open="m-settings" title="Studio settings" aria-label="Studio settings">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+  </button>
   <button class="icon-btn" id="aboutBtn" data-open="m-about" title="About WebForge Studio" aria-label="About WebForge Studio">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
   </button>
@@ -1320,12 +1469,13 @@ body.drawer-open .panel-backdrop{display:block}
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5h.01M12 12h.01M12 19h.01"/></svg>
     </button>
     <div class="pop" id="tbMore" role="menu" aria-label="More actions">
-      <button type="button" role="menuitem" data-tbact="home">Websites</button>
-      <button type="button" role="menuitem" data-tbact="templates">Templates</button>
-      <button type="button" role="menuitem" data-tbact="search">Search actions <span class="kbd">Ctrl K</span></button>
+      <button type="button" role="menuitem" data-tbact="home"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Websites</button>
+      <button type="button" role="menuitem" data-tbact="templates"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Templates</button>
+      <button type="button" role="menuitem" data-tbact="search"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search actions <span class="kbd">Ctrl K</span></button>
       <hr>
-      <button type="button" role="menuitem" data-tbact="shortcuts">Keyboard shortcuts</button>
-      <button type="button" role="menuitem" data-tbact="about">About WebForge Studio</button>
+      <button type="button" role="menuitem" data-tbact="settings"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Studio settings</button>
+      <button type="button" role="menuitem" data-tbact="shortcuts"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h8"/></svg>Keyboard shortcuts</button>
+      <button type="button" role="menuitem" data-tbact="about"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>About WebForge Studio</button>
     </div>
   </div>
   <button class="btn primary" data-open="m-export">
@@ -1338,8 +1488,8 @@ body.drawer-open .panel-backdrop{display:block}
 <div id="workspace">
   <aside id="left">
     <div class="panel-tabs">
-      <button class="ptab on" data-pane="insert">Insert</button>
-      <button class="ptab" data-pane="style">Style</button>
+      <button class="ptab on" data-pane="insert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg><span class="plbl">Insert</span></button>
+      <button class="ptab" data-pane="style"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="plbl">Style</span></button>
       <button class="pclose" data-closepanel="left" aria-label="Close the panel"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="pane" id="pane-insert">
@@ -1402,12 +1552,12 @@ body.drawer-open .panel-backdrop{display:block}
       </button>
       <div class="stage-space"></div>
       <div class="seg hide" id="alignTools">
-        <button data-align="l" title="Align left edges">Left</button>
-        <button data-align="cx" title="Centre horizontally">Centre</button>
-        <button data-align="r" title="Align right edges">Right</button>
-        <button data-align="t" title="Align top edges">Top</button>
-        <button data-align="cy" title="Centre vertically">Middle</button>
-        <button data-align="b" title="Align bottom edges">Bottom</button>
+        <button data-align="l" title="Align left edges" aria-label="Align left edges"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 3v18M8 7h10M8 12h13M8 17h7"/></svg></button>
+        <button data-align="cx" title="Centre horizontally" aria-label="Centre horizontally"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M6 7h12M4 12h16M7 17h10"/></svg></button>
+        <button data-align="r" title="Align right edges" aria-label="Align right edges"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 3v18M6 7h10M3 12h13M9 17h7"/></svg></button>
+        <button data-align="t" title="Align top edges" aria-label="Align top edges"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4h18M7 8v10M12 8v13M17 8v7"/></svg></button>
+        <button data-align="cy" title="Centre vertically" aria-label="Centre vertically"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M7 6v12M12 4v16M17 7v10"/></svg></button>
+        <button data-align="b" title="Align bottom edges" aria-label="Align bottom edges"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M7 6v10M12 3v13M17 9v7"/></svg></button>
       </div>
       <button class="btn sm panel-toggle" id="rightToggle" aria-controls="right" aria-expanded="false"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg><span class="ptxt">Inspector</span></button>
       <div class="menu-wrap" id="stageMoreWrap">
@@ -1446,12 +1596,12 @@ body.drawer-open .panel-backdrop{display:block}
 
   <aside id="right">
     <div class="panel-tabs">
-      <button class="ptab on" data-rpane="layers">Layers</button>
-      <button class="ptab" data-rpane="pages">Pages</button>
-      <button class="ptab" data-rpane="page">Page</button>
-      <button class="ptab" data-rpane="theme">Theme</button>
-      <button class="ptab" data-rpane="assets">Assets</button>
-      <button class="ptab" data-rpane="check">Check</button>
+      <button class="ptab on" data-rpane="layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg><span class="plbl">Layers</span></button>
+      <button class="ptab" data-rpane="pages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3h8l4 4v12a2 2 0 01-2 2H8a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M16 3v5h5"/></svg><span class="plbl">Pages</span></button>
+      <button class="ptab" data-rpane="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11l5 5v11H4z"/><path d="M8 12h8M8 16h5"/></svg><span class="plbl">Page</span></button>
+      <button class="ptab" data-rpane="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2 0-2 1-2 2.5-2H18a3 3 0 003-3 9 9 0 00-9-11z"/><circle cx="7.5" cy="10" r=".6" fill="currentColor"/><circle cx="10" cy="7" r=".6" fill="currentColor"/><circle cx="14" cy="7.5" r=".6" fill="currentColor"/></svg><span class="plbl">Theme</span></button>
+      <button class="ptab" data-rpane="assets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-7 7"/></svg><span class="plbl">Assets</span></button>
+      <button class="ptab" data-rpane="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span class="plbl">Check</span></button>
       <button class="pclose" data-closepanel="right" aria-label="Close the panel"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     </div>
     <div class="pane" id="pane-layers">
@@ -1460,9 +1610,9 @@ body.drawer-open .panel-backdrop{display:block}
         <input id="layerSearch" placeholder="Filter layers" autocomplete="off">
       </div>
       <div class="layers-tools">
-        <button class="btn sm" id="layerUp" title="Move layer forward">Forward</button>
-        <button class="btn sm" id="layerDown" title="Move layer back">Backward</button>
-        <button class="btn sm" id="layerLock" title="Lock or unlock selected layer">Lock</button>
+        <button class="btn sm" id="layerUp" title="Move layer forward"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Forward</button>
+        <button class="btn sm" id="layerDown" title="Move layer back"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Backward</button>
+        <button class="btn sm" id="layerLock" title="Lock or unlock selected layer"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Lock</button>
       </div>
       <div class="layers-list" id="layerList"></div>
     </div>
@@ -1470,22 +1620,22 @@ body.drawer-open .panel-backdrop{display:block}
       <div class="page-sec">
         <h4>Pages</h4>
         <div style="display:flex;gap:6px;margin-bottom:9px">
-          <button class="btn sm" id="addPage" style="flex:1">New page</button>
-          <button class="btn sm" id="duplicatePage" style="flex:1">Duplicate</button>
+          <button class="btn sm" id="addPage" style="flex:1"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New page</button>
+          <button class="btn sm" id="duplicatePage" style="flex:1"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg>Duplicate</button>
         </div>
         <div class="layers-list" id="pagesList" style="padding:0"></div>
-        <button class="btn sm" id="openFind" style="width:100%;margin-top:8px">Find and replace</button>
+        <button class="btn sm" id="openFind" style="width:100%;margin-top:8px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Find and replace</button>
         <div style="display:flex;gap:6px;margin-top:8px">
-          <button class="btn sm" id="pageUp" style="flex:1" title="Move this page earlier in the menu">Move up</button>
-          <button class="btn sm" id="pageDown" style="flex:1" title="Move this page later in the menu">Move down</button>
+          <button class="btn sm" id="pageUp" style="flex:1" title="Move this page earlier in the menu"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Up</button>
+          <button class="btn sm" id="pageDown" style="flex:1" title="Move this page later in the menu"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Down</button>
         </div>
         <div class="theme-note">Every page shares the site theme, fonts and custom CSS. Each keeps its own title, description and layers.</div>
       </div>
       <div class="page-sec">
         <h4>For coursework</h4>
         <div class="theme-note" style="margin-top:0">Load the college project to get four finished pages with a working menu, then replace the writing with your own. The report and lab report templates are built for submissions.</div>
-        <button class="btn" id="collegeBtn" style="width:100%;margin-top:8px">Load the college project</button>
-        <button class="btn" id="pagesPrint" style="width:100%;margin-top:6px">Print every page</button>
+        <button class="btn" id="collegeBtn" style="width:100%;margin-top:8px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Load the college project</button>
+        <button class="btn" id="pagesPrint" style="width:100%;margin-top:6px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print every page</button>
       </div>
     </div>
     <div class="pane" id="pane-page" hidden>
@@ -1533,16 +1683,16 @@ body.drawer-open .panel-backdrop{display:block}
       <div class="page-sec">
         <h4>History</h4>
         <div class="stack6" id="histList"></div>
-        <button class="btn sm" id="openVersionsBtn" style="width:100%;margin-top:7px">Named versions</button>
+        <button class="btn sm" id="openVersionsBtn" style="width:100%;margin-top:7px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4L12 22l-9-9V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Named versions</button>
         <div class="theme-note">Every edit creates a restore point for this session. Select one to step back without losing later work in the list.</div>
       </div>
       <div class="page-sec">
         <h4>Backup</h4>
         <div class="btn-row2">
-          <button class="btn sm" id="backupDownload">Project file</button>
-          <button class="btn sm" id="backupImport">Import file</button>
+          <button class="btn sm" id="backupDownload"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4M5 19h14"/></svg>Project file</button>
+          <button class="btn sm" id="backupImport"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9M8 13l4-4 4 4M5 5h14"/></svg>Import file</button>
         </div>
-        <button class="btn sm" id="backupReset" style="width:100%;margin-top:6px">Reset this page</button>
+        <button class="btn sm" id="backupReset" style="width:100%;margin-top:6px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Reset this page</button>
       </div>
       <div class="page-sec">
         <h4>Advanced</h4>
@@ -1657,10 +1807,10 @@ body.drawer-open .panel-backdrop{display:block}
     </div>
     <div class="modal-b">
       <div class="tabs-mini">
-        <button class="on" data-exp="zip">ZIP package</button>
-        <button data-exp="site">Website file</button>
-        <button data-exp="json">Project file</button>
-        <button data-exp="split">Separate files</button>
+        <button class="on" data-exp="zip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M10 4v4M14 8v4M10 12v4M14 16v4"/></svg>ZIP package</button>
+        <button data-exp="site"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18 15 15 0 010-18z"/></svg>Website file</button>
+        <button data-exp="json"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6a2 2 0 00-2 2v4l-2 2 2 2v4a2 2 0 002 2h2M16 4h2a2 2 0 012 2v4l2 2-2 2v4a2 2 0 01-2 2h-2"/></svg>Project file</button>
+        <button data-exp="split"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2H3v20h18V10l-8-8z"/><path d="M13 2v8h8"/></svg>Separate files</button>
       </div>
       <div id="expZip">
         <div class="exp-stat">
@@ -1689,9 +1839,9 @@ body.drawer-open .panel-backdrop{display:block}
       <div id="expSplit" class="hide">
         <div class="note-b"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><span>Download the page, the stylesheet and the script as separate files. Every page links to the same styles.css and script.js, so a multi-page site stays small.</span></div>
         <div class="stack6" style="margin-top:9px">
-          <button class="btn" type="button" id="dlSplitHtml">Download the HTML</button>
-          <button class="btn" type="button" id="dlSplitCss">Download styles.css</button>
-          <button class="btn" type="button" id="dlSplitJs">Download script.js</button>
+          <button class="btn" type="button" id="dlSplitHtml"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4M5 19h14"/></svg>Download the HTML</button>
+          <button class="btn" type="button" id="dlSplitCss"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4M5 19h14"/></svg>Download styles.css</button>
+          <button class="btn" type="button" id="dlSplitJs"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4M5 19h14"/></svg>Download script.js</button>
         </div>
         <div class="tool-note" style="margin-top:8px">The page keeps the style and script links, so keep all three files in the same folder. A site with no script has no script.js.</div>
         <div class="zip-list" id="splitPrev"></div>
@@ -1699,11 +1849,11 @@ body.drawer-open .panel-backdrop{display:block}
     </div>
     <div class="modal-f">
       <button class="btn" data-close="m-export">Close</button>
-      <button class="btn" id="copyOut">Copy</button>
-      <button class="btn hide" id="dlJson">Download project</button>
-      <button class="btn primary hide" id="dlHtml">Download HTML</button>
-      <button class="btn primary hide" id="dlSplitZip">Download all files (ZIP)</button>
-      <button class="btn primary" id="dlZip">Download ZIP</button>
+      <button class="btn" id="copyOut"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg>Copy</button>
+      <button class="btn hide" id="dlJson"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4M5 19h14"/></svg>Download project</button>
+      <button class="btn primary hide" id="dlHtml"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4M5 19h14"/></svg>Download HTML</button>
+      <button class="btn primary hide" id="dlSplitZip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M10 4v4M14 8v4M10 12v4M14 16v4"/></svg>Download all files (ZIP)</button>
+      <button class="btn primary" id="dlZip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M10 4v4M14 8v4M10 12v4M14 16v4"/></svg>Download ZIP</button>
     </div>
   </div>
 </div>
@@ -1788,6 +1938,149 @@ body.drawer-open .panel-backdrop{display:block}
   </div>
 </div>
 
+<div class="overlay" id="m-settings">
+  <div class="modal wide settings-modal">
+    <div class="modal-h">
+      <div><h2>Studio settings</h2><p>Every setting saves in this browser and applies as you change it. The site theme and language travel with the exported site.</p></div>
+      <button class="icon-btn close" data-close="m-settings" aria-label="Close settings"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="settings-body">
+      <nav class="settings-nav" id="settingsNav" aria-label="Settings sections">
+        <button type="button" class="on" data-set-tab="general"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>General</button>
+        <button type="button" data-set-tab="appearance"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Appearance</button>
+        <button type="button" data-set-tab="editor"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Editor</button>
+        <button type="button" data-set-tab="site"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2 0-2 1-2 2.5-2H18a3 3 0 003-3 9 9 0 00-9-11z"/><circle cx="7.5" cy="10" r=".6" fill="currentColor"/><circle cx="10" cy="7" r=".6" fill="currentColor"/><circle cx="14" cy="7.5" r=".6" fill="currentColor"/></svg>Site theme</button>
+        <button type="button" data-set-tab="language"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18 15 15 0 010-18z"/></svg>Language</button>
+        <button type="button" data-set-tab="export"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4M5 19h14"/></svg>Export</button>
+        <button type="button" data-set-tab="data"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>Data</button>
+      </nav>
+      <div class="settings-panes" id="settingsPanes">
+        <section class="settings-pane on" data-set-pane="general">
+          <h3 class="set-title">General</h3>
+          <p class="set-sub">The basics for this website and this browser.</p>
+          <div class="set-field"><label>Project name</label><input class="fin" id="setProjectName" placeholder="Untitled project" autocomplete="off"></div>
+          <div class="set-row">
+            <div class="set-meta"><b>Saved in this browser</b><small id="setStorageInfo">Reading storage.</small></div>
+            <span class="badge" id="setStorageBadge">Local</span>
+          </div>
+          <div class="set-row">
+            <div class="set-meta"><b>Keyboard shortcuts</b><small>See every key the studio listens for.</small></div>
+            <button class="btn sm" type="button" data-open="m-shortcuts">Open</button>
+          </div>
+          <div class="set-row">
+            <div class="set-meta"><b>About WebForge Studio</b><small>Version, privacy and the honest limits.</small></div>
+            <button class="btn sm" type="button" data-open="m-about">Open</button>
+          </div>
+        </section>
+        <section class="settings-pane" data-set-pane="appearance">
+          <h3 class="set-title">Appearance</h3>
+          <p class="set-sub">Change the studio around the canvas. The exported site keeps its own theme.</p>
+          <div class="set-field"><label>Studio theme</label></div>
+          <div class="set-theme-grid" id="setThemeGrid">
+            <button type="button" class="set-theme" data-set-theme="light"><span class="shot"><i style="width:28%;background:#dfe4ec"></i><i style="flex:1;background:#f7f9fc"></i><i style="width:22%;background:#eef1f6"></i></span><b>Light</b><small>Bright workspace</small></button>
+            <button type="button" class="set-theme" data-set-theme="dark"><span class="shot"><i style="width:28%;background:#0f141b"></i><i style="flex:1;background:#1a222c"></i><i style="width:22%;background:#141a22"></i></span><b>Dark</b><small>Low light workspace</small></button>
+            <button type="button" class="set-theme" data-set-theme="system"><span class="shot"><i style="width:50%;background:#f2f4f8"></i><i style="width:50%;background:#161e28"></i></span><b>System</b><small>Follow this device</small></button>
+          </div>
+          <div class="set-row">
+            <div class="set-meta"><b>Layout density</b><small>Compact fits more controls on a small screen.</small></div>
+            <div class="seg" id="setDensity"><button type="button" data-set-density="comfortable" class="on">Comfortable</button><button type="button" data-set-density="compact">Compact</button></div>
+          </div>
+          <div class="set-row">
+            <div class="set-meta"><b>Reduce motion</b><small>Turn off panel and canvas animation.</small></div>
+            <button type="button" class="tg on" id="setMotion" role="switch" aria-checked="true" aria-label="Reduce motion"></button>
+          </div>
+        </section>
+        <section class="settings-pane" data-set-pane="editor">
+          <h3 class="set-title">Editor</h3>
+          <p class="set-sub">These match the buttons above the canvas.</p>
+          <div class="set-row">
+            <div class="set-meta"><b>Layout grid</b><small>Show the measure grid behind the page.</small></div>
+            <button type="button" class="tg on" id="setGrid" role="switch" aria-checked="true" aria-label="Layout grid"></button>
+          </div>
+          <div class="set-row">
+            <div class="set-meta"><b>Smart guides</b><small>Snap blocks to edges and to each other.</small></div>
+            <button type="button" class="tg on" id="setSnap" role="switch" aria-checked="true" aria-label="Smart guides"></button>
+          </div>
+          <div class="set-row">
+            <div class="set-meta"><b>Canvas dots</b><small>Draw the dotted canvas background.</small></div>
+            <button type="button" class="tg on" id="setDots" role="switch" aria-checked="true" aria-label="Canvas dots"></button>
+          </div>
+          <div class="set-row">
+            <div class="set-meta"><b>Fit the canvas on open</b><small>Scale the page to the window when the studio opens.</small></div>
+            <button type="button" class="tg on" id="setFit" role="switch" aria-checked="true" aria-label="Fit the canvas on open"></button>
+          </div>
+          <div class="set-actions"><button class="btn sm" type="button" id="setResetView"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Reset the view</button></div>
+        </section>
+        <section class="settings-pane" data-set-pane="site">
+          <h3 class="set-title">Site theme</h3>
+          <p class="set-sub">These values go into the exported CSS. The full panel has presets and tokens.</p>
+          <div class="set-field"><label>Accent colour</label><div class="color-row"><div class="sw"><input type="color" id="setAccent" value="#2f5bea"></div><input class="fin set-code" id="setAccentHex" value="#2f5bea" maxlength="7"></div></div>
+          <div class="set-grid2">
+            <div class="set-field"><label>Heading font</label><select class="fin" id="setHeadFont"></select></div>
+            <div class="set-field"><label>Body font</label><select class="fin" id="setBodyFont"></select></div>
+          </div>
+          <div class="set-field"><label>Corner radius <span id="setRadiusVal" style="float:right;font-family:var(--mo);font-weight:500">10</span></label><div class="rng"><input type="range" id="setRadius" min="0" max="24" value="10"></div></div>
+          <div class="set-field"><label>Content width <span id="setWidthVal" style="float:right;font-family:var(--mo);font-weight:500">1280</span></label><div class="rng"><input type="range" id="setWidth" min="720" max="1440" step="20" value="1280"></div></div>
+          <div class="set-field"><label>Page background</label><div class="color-row"><div class="sw"><input type="color" id="setSiteBg" value="#ffffff"></div><input class="fin set-code" id="setSiteBgHex" value="#ffffff" maxlength="7"></div></div>
+          <div class="set-preview-row"><span style="width:22px;height:22px;border-radius:50%;background:var(--ac);border:3px solid var(--acs)" id="setAccentDot"></span><b id="setPreviewHead">Heading</b><span>and body text on a tinted card.</span></div>
+          <div class="set-actions"><button class="btn sm" type="button" id="setOpenTheme">Open the full theme panel</button></div>
+        </section>
+        <section class="settings-pane" data-set-pane="language">
+          <h3 class="set-title">Language</h3>
+          <p class="set-sub">The site language sets the html lang value in every export. Extra languages hold translated text for each block.</p>
+          <div class="set-field"><label>Site language</label><input class="fin set-code" id="setLang" list="setLangList" placeholder="en" autocomplete="off"><datalist id="setLangList"><option value="en"><option value="en-GB"><option value="fr"><option value="de"><option value="es"><option value="pt"><option value="it"><option value="nl"><option value="pl"><option value="cy"><option value="ga"><option value="sv"><option value="tr"><option value="ru"><option value="uk"><option value="ar"><option value="he"><option value="hi"><option value="ja"><option value="ko"><option value="zh"></datalist></div>
+          <div class="set-row">
+            <div class="set-meta"><b id="setLangTitle">Extra languages</b><small id="setLangNote">No other languages yet.</small></div>
+            <button class="btn sm" type="button" id="setOpenLanguages">Manage languages</button>
+          </div>
+          <div class="set-note">Switch the editing language from the selector in the top bar. Text you change while another language is selected is saved for that language only.</div>
+          <div class="set-row">
+            <div class="set-meta"><b>Site language in the export</b><small>Example: &lt;html lang="<span id="setLangExample">en</span>"&gt;</small></div>
+          </div>
+        </section>
+        <section class="settings-pane" data-set-pane="export">
+          <h3 class="set-title">Export</h3>
+          <p class="set-sub">Set the defaults for every download. The export window shows the same options.</p>
+          <div class="set-field"><label>File name</label><input class="fin" id="setExpName" placeholder="mysite"></div>
+          <div class="set-row"><div class="set-meta"><b>Fill the browser window</b><small>Keep blocks at the left and right edges.</small></div><input type="checkbox" id="setOptFluid" checked style="width:16px;height:16px;accent-color:var(--ac)"></div>
+          <div class="set-row"><div class="set-meta"><b>Separate CSS and JS files</b><small>Write styles.css and script.js beside the page.</small></div><input type="checkbox" id="setOptSplit" style="width:16px;height:16px;accent-color:var(--ac)"></div>
+          <div class="set-row"><div class="set-meta"><b>Reduce the file size</b><small>Strip comments and extra whitespace.</small></div><input type="checkbox" id="setOptMin" style="width:16px;height:16px;accent-color:var(--ac)"></div>
+          <div class="set-row"><div class="set-meta"><b>Include the project file</b><small>Keep every layer and page in the ZIP.</small></div><input type="checkbox" id="setOptProject" checked style="width:16px;height:16px;accent-color:var(--ac)"></div>
+          <div class="set-row"><div class="set-meta"><b>Include a README</b><small>Page list, colours, fonts and notes.</small></div><input type="checkbox" id="setOptReadme" checked style="width:16px;height:16px;accent-color:var(--ac)"></div>
+          <div class="set-row"><div class="set-meta"><b>Single file site</b><small>Put every page in one routed HTML file.</small></div><input type="checkbox" id="setOptSingle" style="width:16px;height:16px;accent-color:var(--ac)"></div>
+          <div class="set-actions"><button class="btn sm" type="button" id="setOpenExport"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4M5 19h14"/></svg>Open export</button></div>
+        </section>
+        <section class="settings-pane" data-set-pane="data">
+          <h3 class="set-title">Data</h3>
+          <p class="set-sub">Your work stays in this browser. Keep a project file for a safe copy.</p>
+          <div class="set-row">
+            <div class="set-meta"><b>Project backup</b><small>Download every page, layer, theme value and setting.</small></div>
+            <button class="btn sm" type="button" id="setBackup"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4M5 19h14"/></svg>Download</button>
+          </div>
+          <div class="set-row">
+            <div class="set-meta"><b>Import a project</b><small>Open a WebForge project file from this device.</small></div>
+            <button class="btn sm" type="button" id="setImport"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9M8 13l4-4 4 4M5 5h14"/></svg>Import</button>
+          </div>
+          <div class="set-row">
+            <div class="set-meta"><b>Recent blocks</b><small>Clear the short list of blocks you used last.</small></div>
+            <button class="btn sm" type="button" id="setClearRecent">Clear</button>
+          </div>
+          <div class="set-row">
+            <div class="set-meta"><b>Studio settings</b><small>Put theme, density, editor and export options back to the defaults.</small></div>
+            <button class="btn sm danger" type="button" id="setResetPrefs">Reset</button>
+          </div>
+          <div class="set-note">A reset of the studio settings does not change your website. Export a project file before you clear browser data.</div>
+        </section>
+      </div>
+    </div>
+    <div class="modal-f">
+      <span class="settings-f" id="setFooter">Studio: Light</span>
+      <button class="btn" data-close="m-settings">Close</button>
+      <button class="btn primary" id="setDone">Done</button>
+    </div>
+  </div>
+</div>
+
 <div class="overlay" id="m-shortcuts">
   <div class="modal">
     <div class="modal-h">
@@ -1861,6 +2154,21 @@ const newPage=(name,slug,els)=>({id:'p'+(pidc++),name,slug,title:'',desc:'',els:
 const firstPage=newPage('Home','home');
 const freshTheme=()=>({accent:'#2f5bea',ink:'#101318',mu:'#6d7480',line:'#e4e7ec',tint:'#f8f9fb',head:"'Bricolage Grotesque',Georgia,serif",body:'Inter,system-ui,sans-serif',radius:10,width:1280,bg:'#ffffff',bgImage:''});
 const freshMeta=()=>({lang:'en',favicon:'',og:'',css:'',head:'',author:'',org:'',version:'',date:'',notes:''});
+const PREF_KEY='webforge.studio.settings.v1';
+const DEFAULT_PREFS={uiTheme:'light',density:'comfortable',motion:true,grid:true,snap:true,dots:true,fit:true,expFluid:true,expSplit:false,expMin:false,expProject:true,expReadme:true,expSingle:false,expName:''};
+let prefs=Object.assign({},DEFAULT_PREFS);
+function loadPrefs(){
+  let saved=null;
+  try{saved=JSON.parse(localStorage.getItem(PREF_KEY)||'null')}catch(e){}
+  if(saved&&typeof saved==='object')prefs=Object.assign({},DEFAULT_PREFS,saved);
+  if(!saved){try{prefs.expMin=localStorage.getItem('webforge.optimise')==='1'}catch(e){}}
+  if(!['light','dark','system'].includes(prefs.uiTheme))prefs.uiTheme='light';
+  if(!['comfortable','compact'].includes(prefs.density))prefs.density='comfortable';
+  try{localStorage.setItem('webforge.optimise',prefs.expMin?'1':'0')}catch(e){}
+}
+function savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify(prefs))}catch(e){}}
+function systemDark(){try{return window.matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
+function uiThemeIsDark(){return prefs.uiTheme==='dark'||(prefs.uiTheme==='system'&&systemDark())}
 let state={name:'Untitled project',pages:[firstPage],pageId:firstPage.id,vp:'d',zoom:1,autofit:true,grid:true,snap:true,sel:null,multi:[],theme:freshTheme(),meta:freshMeta(),collections:[]};
 Object.defineProperty(state,'els',{
   get(){const p=state.pages.find(x=>x.id===state.pageId)||state.pages[0];return p?p.els:[]},
@@ -1930,6 +2238,7 @@ function applyTheme(){
   qa('#accentSwatches .swatch').forEach(b=>b.classList.toggle('on',b.dataset.c.toLowerCase()===t.accent.toLowerCase()));
   qa('#fontPairs .font-pair').forEach(b=>b.classList.toggle('on',b.dataset.h===t.head));
   if(typeof syncTokenUI==='function')syncTokenUI();
+  if(typeof syncSettingsSite==='function')syncSettingsSite();
 }
 
 /* Components */
@@ -3026,8 +3335,8 @@ function initViewControls(){
   $('zoomOut').addEventListener('click',()=>{state.autofit=false;state.zoom=clamp(Math.round((state.zoom-.1)*10)/10,.25,1.5);render()});
   $('zoomFit').addEventListener('click',fitZoom);
   $('zoomVal').addEventListener('click',()=>{state.autofit=false;state.zoom=1;render()});
-  $('gridBtn').addEventListener('click',()=>{state.grid=!state.grid;$('gridBtn').classList.toggle('on',state.grid);render()});
-  $('snapBtn').addEventListener('click',()=>{state.snap=!state.snap;$('snapBtn').classList.toggle('on',state.snap);toast(state.snap?'Smart guides on':'Smart guides off')});
+  $('gridBtn').addEventListener('click',()=>{state.grid=!state.grid;$('gridBtn').classList.toggle('on',state.grid);prefs.grid=state.grid;savePrefs();syncSettingsUI();render()});
+  $('snapBtn').addEventListener('click',()=>{state.snap=!state.snap;$('snapBtn').classList.toggle('on',state.snap);prefs.snap=state.snap;savePrefs();syncSettingsUI();toast(state.snap?'Smart guides on':'Smart guides off')});
   qa('#alignTools [data-align]').forEach(b=>b.addEventListener('click',()=>alignSel(b.dataset.align)));
   $('leftToggle').addEventListener('click',()=>{$('left').classList.contains('open')?closePanels():openPanel('left')});
   $('rightToggle').addEventListener('click',()=>{$('right').classList.contains('open')?closePanels():openPanel('right')});
@@ -3209,7 +3518,14 @@ function sitemapText(pages,origin){
   const urls=(pages||[]).map((pg,i)=>'  <url><loc>'+base+'/'+(i===0?'':(pg.slug||'page')+'.html')+'</loc><lastmod>'+d+'</lastmod><priority>'+(i===0?'1.0':'0.7')+'</priority></url>').join('\n');
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls+'\n</urlset>\n';
 }
-function optimiseOn(){try{return localStorage.getItem('webforge.optimise')==='1'}catch(e){return false}}
+function optimiseOn(){return !!prefs.expMin}
+window.wfExportMin=function(on){
+  prefs.expMin=!!on;
+  try{localStorage.setItem('webforge.optimise',prefs.expMin?'1':'0')}catch(e){}
+  savePrefs();
+  if($('optMin'))$('optMin').checked=prefs.expMin;
+  if(typeof syncSettingsUI==='function')syncSettingsUI();
+};
 /* Remove CSS comments and spare whitespace without touching text inside
    quotes, so content:"a  b" and quoted data URIs keep their exact value. */
 function minifyCss(css){
@@ -3488,6 +3804,7 @@ function syncPage(){
   $('pgSlug').value=p.slug||'';
   $('pgTitle').value=p.title||'';
   $('pgDesc').value=p.desc||'';
+  if($('pgLang')&&m.lang&&!Array.from($('pgLang').options).some(o=>o.value===m.lang)){const o=document.createElement('option');o.value=m.lang;o.textContent=m.lang;$('pgLang').appendChild(o)}
   $('pgLang').value=m.lang||'en';
   $('pgOg').value=m.og||'';
   $('pgFav').value=m.favicon||'';
@@ -3900,6 +4217,7 @@ function initMenus(){
     else if(act==='templates')$('tplBtn').click();
     else if(act==='search')openPalette();
     else if(act==='shortcuts')openModal('m-shortcuts');
+    else if(act==='settings')openSettings();
     else if(act==='about')openModal('m-about');
   }));
   qa('#stageMore [data-stageact]').forEach(b=>b.addEventListener('click',()=>{
@@ -3955,6 +4273,7 @@ const ACTIONS=[
   {g:'Site',l:'Fill in missing titles',k:'',r:fixAuditTitles},
   {g:'File',l:'Open export',k:'',r:()=>openModal('m-export')},
   {g:'File',l:'Keyboard shortcuts',k:'',r:()=>openModal('m-shortcuts')},
+  {g:'File',l:'Studio settings',k:'Ctrl ,',r:()=>openSettings()},
   {g:'File',l:'Preview the page',k:'',r:openPreview},
   {g:'Theme',l:'Forge blue accent',k:'',r:()=>{state.theme.accent='#2f5bea';applyTheme();render();save()}},
   {g:'Theme',l:'Ink accent',k:'',r:()=>{state.theme.accent='#101318';applyTheme();render();save()}},
@@ -4027,7 +4346,7 @@ function importProject(){
 }
 
 /* Keyboard */
-const SHORTCUTS=[['Undo','Ctrl','Z'],['Redo','Ctrl','Y'],['Command palette','Ctrl','K'],['Duplicate','Ctrl','D'],['Copy','Ctrl','C'],['Paste','Ctrl','V'],['Delete selection','Del'],['Deselect','Esc'],['Nudge by one pixel','Arrow keys'],['Nudge by ten pixels','Shift','Arrow keys'],['Bring forward','Ctrl',']'],['Send backward','Ctrl','['],['Preview','Ctrl','Enter'],['Download HTML','Ctrl','S'],['Download ZIP','Ctrl','Shift','S'],['Close any panel','Esc'],['Open template store','Palette'],['Run site check','Palette'],['Find and replace','Ctrl','Shift F']];
+const SHORTCUTS=[['Undo','Ctrl','Z'],['Redo','Ctrl','Y'],['Command palette','Ctrl','K'],['Duplicate','Ctrl','D'],['Copy','Ctrl','C'],['Paste','Ctrl','V'],['Delete selection','Del'],['Deselect','Esc'],['Nudge by one pixel','Arrow keys'],['Nudge by ten pixels','Shift','Arrow keys'],['Bring forward','Ctrl',']'],['Send backward','Ctrl','['],['Preview','Ctrl','Enter'],['Download HTML','Ctrl','S'],['Download ZIP','Ctrl','Shift','S'],['Close any panel','Esc'],['Open template store','Palette'],['Run site check','Palette'],['Find and replace','Ctrl','Shift F'],['Studio settings','Ctrl',',']];
 function initKeys(){
   $('shortcutList').innerHTML=SHORTCUTS.map(s=>`<div class="shortcut-row"><span>${s[0]}</span><div class="keys">${s.slice(1).map(k=>`<span class="kbd">${k}</span>`).join('')}</div></div>`).join('');
   document.addEventListener('keydown',e=>{
@@ -4042,6 +4361,7 @@ function initKeys(){
       if(!typing)clearSel();return;
     }
     if(meta&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette();return}
+    if(meta&&e.key===','){e.preventDefault();openSettings();return}
     if($('palette').classList.contains('open')){
       if(e.key==='ArrowDown'){e.preventDefault();palIdx=Math.min(palIdx+1,palItems.length-1);markPal()}
       if(e.key==='ArrowUp'){e.preventDefault();palIdx=Math.max(palIdx-1,0);markPal()}
@@ -4084,17 +4404,141 @@ function markPal(){
   const cur=qa('.pal-item')[palIdx];if(cur)cur.scrollIntoView({block:'nearest'});
 }
 
+/* ---------- Studio settings ---------- */
+function setSwitch(id,on){
+  const b=$(id);if(!b)return;
+  b.classList.toggle('on',!!on);
+  b.setAttribute('aria-checked',on?'true':'false');
+}
+function applyPrefs(){
+  const dark=uiThemeIsDark();
+  document.documentElement.setAttribute('data-ui-theme',dark?'dark':'light');
+  document.body.classList.toggle('ui-compact',prefs.density==='compact');
+  document.body.classList.toggle('wf-reduce-motion',!prefs.motion);
+  state.grid=!!prefs.grid;state.snap=!!prefs.snap;
+  const gb=$('gridBtn'),sb=$('snapBtn');
+  if(gb)gb.classList.toggle('on',state.grid);
+  if(sb)sb.classList.toggle('on',state.snap);
+  const sc=$('scroll');if(sc)sc.classList.toggle('dots',!!prefs.dots);
+  if($('optFluid'))$('optFluid').checked=!!prefs.expFluid;
+  if($('optSplit'))$('optSplit').checked=!!prefs.expSplit;
+  if($('optProject'))$('optProject').checked=!!prefs.expProject;
+  if($('optReadme'))$('optReadme').checked=!!prefs.expReadme;
+  if($('optSingle'))$('optSingle').checked=!!prefs.expSingle;
+  if($('optMin'))$('optMin').checked=!!prefs.expMin;
+  if($('expName')&&prefs.expName)$('expName').value=prefs.expName;
+  try{localStorage.setItem('webforge.optimise',prefs.expMin?'1':'0')}catch(e){}
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute('content',dark?'#0c1016':'#101318');
+  syncSettingsUI();syncSettingsSite();
+}
+function syncSettingsUI(){
+  if(!$('settingsNav'))return;
+  qa('#setThemeGrid [data-set-theme]').forEach(b=>b.classList.toggle('on',b.dataset.setTheme===prefs.uiTheme));
+  qa('#setDensity [data-set-density]').forEach(b=>b.classList.toggle('on',b.dataset.setDensity===prefs.density));
+  setSwitch('setMotion',prefs.motion);setSwitch('setGrid',prefs.grid);setSwitch('setSnap',prefs.snap);setSwitch('setDots',prefs.dots);setSwitch('setFit',prefs.fit);
+  const setVal=(id,v)=>{const el=$(id);if(el&&document.activeElement!==el)el.value=v};
+  setVal('setProjectName',state.name||'');
+  setVal('setExpName',prefs.expName||'');
+  setVal('setLang',state.meta.lang||'en');
+  const map={setOptFluid:'expFluid',setOptSplit:'expSplit',setOptMin:'expMin',setOptProject:'expProject',setOptReadme:'expReadme',setOptSingle:'expSingle'};
+  Object.keys(map).forEach(id=>{const el=$(id);if(el)el.checked=!!prefs[map[id]]});
+  const langs=Array.isArray(state.meta.langs)?state.meta.langs.filter(Boolean):[];
+  if($('setLangNote'))$('setLangNote').textContent=langs.length?langs.length+' extra language'+(langs.length===1?'':'s')+': '+langs.map(L=>L.code+(L.label?' ('+L.label+')':'')).join(', '):'No other languages yet.';
+  if($('setLangExample'))$('setLangExample').textContent=state.meta.lang||'en';
+  if($('setStorageInfo'))$('setStorageInfo').textContent=(storeMode==='indexeddb'?'IndexedDB in this browser':'Local storage in this browser')+', '+projectList().length+' website'+(projectList().length===1?'':'s')+'.';
+  if($('setStorageBadge'))$('setStorageBadge').textContent=storeMode==='indexeddb'?'IndexedDB':'Local';
+  if($('setFooter'))$('setFooter').textContent='Studio: '+(prefs.uiTheme==='system'?'System':prefs.uiTheme==='dark'?'Dark':'Light')+' · Density: '+prefs.density+' · Site: '+(state.meta.lang||'en');
+}
+function syncSettingsSite(){
+  if(!$('setAccent'))return;
+  const t=state.theme||{},
+        setVal=(id,v)=>{const el=$(id);if(el&&document.activeElement!==el)el.value=v};
+  setVal('setAccent',t.accent||'#2f5bea');setVal('setAccentHex',t.accent||'#2f5bea');
+  setVal('setSiteBg',t.bg||'#ffffff');setVal('setSiteBgHex',t.bg||'#ffffff');
+  const fillFont=(id,value)=>{const el=$(id);if(!el)return;if(value&&!Array.from(el.options).some(o=>o.value===value)){const o=document.createElement('option');o.value=value;o.textContent=value.split(',')[0].replace(/['"]/g,'');el.appendChild(o)}if(document.activeElement!==el)el.value=value||''};
+  fillFont('setHeadFont',t.head);fillFont('setBodyFont',t.body);
+  if($('setRadius'))$('setRadius').value=t.radius;
+  if($('setRadiusVal'))$('setRadiusVal').textContent=t.radius;
+  if($('setWidth'))$('setWidth').value=t.width;
+  if($('setWidthVal'))$('setWidthVal').textContent=t.width;
+  if($('setPreviewHead'))$('setPreviewHead').style.fontFamily=t.head||'inherit';
+  if($('setAccentDot'))$('setAccentDot').style.background=t.accent||'#2f5bea';
+}
+function selectSettingsTab(name){
+  qa('#settingsNav [data-set-tab]').forEach(b=>b.classList.toggle('on',b.dataset.setTab===name));
+  qa('[data-set-pane]').forEach(p=>p.classList.toggle('on',p.dataset.setPane===name));
+  if($('settingsPanes'))$('settingsPanes').scrollTop=0;
+}
+function openSettings(tab){
+  syncSettingsUI();syncSettingsSite();
+  if(tab)selectSettingsTab(tab);
+  openModal('m-settings');
+}
+function initSettings(){
+  if(!$('settingsNav'))return;
+  qa('#settingsNav [data-set-tab]').forEach(b=>b.addEventListener('click',()=>selectSettingsTab(b.dataset.setTab)));
+  ['setHeadFont','setBodyFont'].forEach(id=>{const el=$(id);if(!el)return;el.innerHTML=FONTS.map(f=>'<option value="'+esc(f.v)+'">'+esc(f.n)+'</option>').join('')});
+  qa('[data-open="m-settings"]').forEach(b=>b.addEventListener('click',()=>{syncSettingsUI();syncSettingsSite()}));
+  $('setDone').addEventListener('click',()=>closeModal('m-settings'));
+  $('setProjectName').addEventListener('input',e=>{state.name=e.target.value||'Untitled project';syncPage();syncSeo();save()});
+  $('setProjectName').addEventListener('change',()=>commit());
+  qa('#setThemeGrid [data-set-theme]').forEach(b=>b.addEventListener('click',()=>{prefs.uiTheme=b.dataset.setTheme;savePrefs();applyPrefs();toast('Studio theme set to '+b.dataset.setTheme)}));
+  qa('#setDensity [data-set-density]').forEach(b=>b.addEventListener('click',()=>{prefs.density=b.dataset.setDensity;savePrefs();applyPrefs();toast('Layout density set to '+b.dataset.setDensity)}));
+  $('setMotion').addEventListener('click',()=>{prefs.motion=!prefs.motion;savePrefs();applyPrefs()});
+  $('setGrid').addEventListener('click',()=>{prefs.grid=!prefs.grid;savePrefs();applyPrefs();render()});
+  $('setSnap').addEventListener('click',()=>{prefs.snap=!prefs.snap;savePrefs();applyPrefs();toast(prefs.snap?'Smart guides on':'Smart guides off')});
+  $('setDots').addEventListener('click',()=>{prefs.dots=!prefs.dots;savePrefs();applyPrefs()});
+  $('setFit').addEventListener('click',()=>{prefs.fit=!prefs.fit;savePrefs();applyPrefs();if(prefs.fit)fitZoom();else{state.autofit=false;state.zoom=1;render()}});
+  $('setResetView').addEventListener('click',()=>{prefs.grid=true;prefs.snap=true;prefs.dots=true;prefs.fit=true;state.grid=true;state.snap=true;savePrefs();applyPrefs();fitZoom();toast('The canvas view is back to the defaults')});
+  const setAccent=v=>{state.theme.accent=normalizeHex(v,state.theme.accent);applyTheme();render();save()};
+  $('setAccent').addEventListener('input',e=>setAccent(e.target.value));
+  $('setAccentHex').addEventListener('change',e=>setAccent(e.target.value));
+  const setBg=v=>{state.theme.bg=normalizeHex(v,state.theme.bg);applyTheme();render();save()};
+  $('setSiteBg').addEventListener('input',e=>setBg(e.target.value));
+  $('setSiteBgHex').addEventListener('change',e=>setBg(e.target.value));
+  $('setHeadFont').addEventListener('change',e=>{state.theme.head=e.target.value;applyTheme();render();save();commit();syncSettingsSite()});
+  $('setBodyFont').addEventListener('change',e=>{state.theme.body=e.target.value;applyTheme();render();save();commit()});
+  $('setRadius').addEventListener('input',e=>{state.theme.radius=+e.target.value;applyTheme();render();save();syncSettingsSite()});
+  $('setRadius').addEventListener('change',()=>commit());
+  $('setWidth').addEventListener('input',e=>{state.theme.width=+e.target.value;applyTheme();render();save();syncSettingsSite()});
+  $('setWidth').addEventListener('change',()=>commit());
+  $('setOpenTheme').addEventListener('click',()=>{closeModal('m-settings');const t=qa('.ptab[data-rpane="theme"]')[0];if(t)t.click();openPanel('right')});
+  $('setLang').addEventListener('change',e=>{
+    const v=String(e.target.value||'').trim();
+    if(!/^[a-z]{2,3}(-[a-zA-Z0-9]{2,8})?$/.test(v)){toast('Use a language code like en, en-GB or fr');syncSettingsUI();return}
+    state.meta.lang=v;syncPage();save();commit();syncSettingsUI();toast('Site language set to '+v);
+  });
+  $('setOpenLanguages').addEventListener('click',()=>{closeModal('m-settings');if(window.WFTools&&WFTools.languages)WFTools.languages();else toast('The language tool is still loading')});
+  $('setOpenExport').addEventListener('click',()=>{closeModal('m-settings');openModal('m-export');prepareExport()});
+  const expMap={setOptFluid:'expFluid',setOptSplit:'expSplit',setOptMin:'expMin',setOptProject:'expProject',setOptReadme:'expReadme',setOptSingle:'expSingle'};
+  Object.keys(expMap).forEach(id=>{const el=$(id);if(!el)return;el.addEventListener('change',()=>{prefs[expMap[id]]=el.checked;savePrefs();applyPrefs();if(typeof refreshExportPreview==='function')refreshExportPreview()})});
+  $('setExpName').addEventListener('input',e=>{prefs.expName=e.target.value;savePrefs();if($('expName'))$('expName').value=e.target.value});
+  $('setBackup').addEventListener('click',()=>{download((slug()||'site')+'.forge.json',projectJson(),'application/json');toast('Project file downloaded')});
+  $('setImport').addEventListener('click',()=>{closeModal('m-settings');importProject()});
+  $('setClearRecent').addEventListener('click',()=>{try{localStorage.removeItem('webforge.recent')}catch(e){};toast('Recent blocks cleared')});
+  $('setResetPrefs').addEventListener('click',()=>{
+    askConfirm({title:'Reset the studio settings',msg:'Theme, density, motion, editor and export options go back to their defaults. Your website and its site theme are not changed.',ok:'Reset settings',onOk:()=>{prefs=Object.assign({},DEFAULT_PREFS);savePrefs();applyPrefs();render();toast('Studio settings reset')}});
+  });
+  const exportBack={optFluid:'expFluid',optSplit:'expSplit',optProject:'expProject',optReadme:'expReadme',optSingle:'expSingle'};
+  Object.keys(exportBack).forEach(id=>{const el=$(id);if(!el)return;el.addEventListener('change',()=>{prefs[exportBack[id]]=el.checked;savePrefs();syncSettingsUI()})});
+  if($('optMin'))$('optMin').addEventListener('change',()=>window.wfExportMin($('optMin').checked));
+  if($('expName'))$('expName').addEventListener('input',e=>{prefs.expName=e.target.value;savePrefs();syncSettingsUI()});
+  try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(prefs.uiTheme==='system')applyPrefs()})}catch(e){}
+}
+
 /* Startup */
 function initApp(){
+  applyPrefs();
   applyTheme();
   buildInsert();
-  initInspector();initLayers();initViewControls();initOutput();initPanels();initPages();initPalette();initModals();initMenus();initKeys();initConfirm();initWorkspaceExtras();initWelcome();initTokens();initComponents();initLibrary();initFind();
+  initInspector();initLayers();initViewControls();initOutput();initPanels();initPages();initPalette();initModals();initMenus();initKeys();initConfirm();initWorkspaceExtras();initWelcome();initTokens();initComponents();initLibrary();initFind();initSettings();
   renderLayers();renderPages();syncPage();
   render();
   $('alignTools').classList.add('hide');
   $('vpWidth').textContent=canvasW();
   $('tplCount').textContent=TPL.length;
-  fitZoom();
+  if(prefs.fit)fitZoom();else{state.autofit=false;state.zoom=1;render()}
   initHome();
   let rz=null;
   window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{
@@ -4547,6 +4991,7 @@ function initHome(){
   window.addEventListener('wfplus-ready',polishStudioLabels);
   setTimeout(polishStudioLabels,600);
   $('homeShortcuts').addEventListener('click',()=>openModal('m-shortcuts'));
+  if($('homeSettings'))$('homeSettings').addEventListener('click',()=>openSettings());
   $('homeSearch').addEventListener('input',renderHome);
   $('homeFilters').addEventListener('click',ev=>{
     const b=ev.target.closest('[data-hf]');if(!b)return;
@@ -4793,6 +5238,7 @@ function initWelcome(){
 SD.bind({state,pageHref,curPage});
 let hadDraft=false;
 (async function boot(){
+  loadPrefs();
   await initStorage();
   const list=projectList();
   if(!list.length){
