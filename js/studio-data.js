@@ -1733,11 +1733,18 @@ function elMarkup(el, opt) {
   /* A block resized on the canvas keeps its content scale in the export. */
   const pct = Number(el.scPct);
   const sc = el.fit !== 'reflow' && pct && pct !== 100 ? Math.min(3, Math.max(.35, pct / 100)) : 1;
+  /* A fluid page keeps the design width as its reference, but writes the
+     horizontal position as a percentage. A block at the left edge stays at the
+     left edge of a wide window instead of sitting in a centred 1280px column. */
+  const designW = Number(opt.width) || 0;
+  const fluid = !!(opt.fluid && designW > 0);
   const scaled = sc !== 1
-    ? `<div class="wfx" style="width:${((el.w || 320) / sc).toFixed(3)}px;${typeof el.h === 'number' ? 'height:' + (el.h / sc).toFixed(3) + 'px;' : 'height:auto;'}zoom:${sc.toFixed(3)}">${inner}</div>`
+    ? `<div class="wfx" style="width:${fluid ? (100 / sc).toFixed(3) + '%' : ((el.w || 320) / sc).toFixed(3) + 'px'};${typeof el.h === 'number' ? 'height:' + (el.h / sc).toFixed(3) + 'px;' : 'height:auto;'}zoom:${sc.toFixed(3)}">${inner}</div>`
     : inner;
   if (opt.layout === 'flow') return `<div class="wfe"${eid}>${scaled}</div>`;
-  return `<div${eid} style="position:absolute;left:${el.x || 0}px;top:${el.y || 0}px;width:${el.w || 320}px;${typeof el.h === 'number' ? 'height:' + el.h + 'px;' : ''}z-index:${el.zidx || 1}">${scaled}</div>`;
+  const left = fluid ? ((el.x || 0) / designW * 100).toFixed(4) + '%' : (el.x || 0) + 'px';
+  const width = fluid ? ((el.w || 320) / designW * 100).toFixed(4) + '%' : (el.w || 320) + 'px';
+  return `<div${eid} style="position:absolute;left:${left};top:${el.y || 0}px;width:${width};${typeof el.h === 'number' ? 'height:' + el.h + 'px;' : ''}z-index:${el.zidx || 1}">${scaled}</div>`;
 }
 function sortEls(page) {
   return (page.els || []).filter(e => e.visible !== false)
@@ -1752,7 +1759,7 @@ function pageSection(page, opt) {
   const body = opt.layout === 'flow'
     ? `<div class="page flow">${list.map(e => elMarkup(e, opt)).join('\n')}</div>`
     : `<div class="page" style="min-height:${maxH}px">\n${list.map(e => elMarkup(e, opt)).join('\n')}\n</div>`;
-  return `<section class="wf-page${opt.active ? ' on' : ''}" data-slug="${esc(page.slug)}" data-title="${esc(page.title || page.name)}" data-desc="${esc(page.desc || '')}">${body}</section>`;
+  return `<section class="wf-page${opt.active ? ' on' : ''}${opt.fluid ? ' wf-fluid' : ''}" data-slug="${esc(page.slug)}" data-title="${esc(page.title || page.name)}" data-desc="${esc(page.desc || '')}">${body}</section>`;
 }
 function themeCSS(theme, extra, ctx) {
   const t = Object.assign(freshTheme(), theme || {});
@@ -1769,6 +1776,7 @@ body{font-family:${t.body};background:${t.bg};color:${t.ink || '#101318'};-webki
 img{max-width:100%;height:auto;display:block}
 a{color:${t.accent}}
 .wf-page{display:none;width:100%;max-width:${t.width}px;margin:0 auto;background:${t.bg}}
+.wf-page.wf-fluid{max-width:none;margin:0}
 .wf-page.on{display:block}
 .wf-page .page{position:relative;width:100%}
 .wf-page .page.flow{display:flex;flex-direction:column;gap:0;padding:22px 20px 34px}
@@ -1844,6 +1852,17 @@ function buildDoc(o) {
 }
 
 /* Build a full document. mode: site (all pages, hash routing), page (one page), flow (stacked preview). */
+/* Page CSS belongs to one page. A single file site holds every page in one
+   document, so prefix each page's rules with its own section. The folder export
+   already writes one page per file and needs no prefix. */
+function scopePageCss(css, slug) {
+  if (!css) return '';
+  const scope = '.wf-page[data-slug="' + String(slug || '').replace(/"/g, '\\"') + '"]';
+  if (typeof window !== 'undefined' && window.WFImport && typeof window.WFImport.scopeCss === 'function') {
+    try { return window.WFImport.scopeCss(css, scope); } catch (e) {}
+  }
+  return css;
+}
 function buildDocNow(o) {
   o = o || {};
   const theme = o.theme || freshTheme();
@@ -1855,11 +1874,12 @@ function buildDocNow(o) {
   const title = o.title || (page && (page.title || page.name)) || 'Untitled project';
   const desc = o.desc !== undefined ? o.desc : ((page && page.desc) || '');
   const rules = deviceRules(pages);
-  const pageCss = pages.map(p => p.css || '').filter(Boolean).join('\n');
+  const pageCss = pages.map(p => (!p.css ? '' : (mode === 'site' && pages.length > 1 ? scopePageCss(p.css, p.slug) : p.css))).filter(Boolean).join('\n');
   const pageHead = pages.map(p => (p && p.head) || '').filter(Boolean).join('\n');
   const bodyScript = (meta && meta.script) ? `<script>${meta.script}</script>` : '';
+  const layout = { fluid: !!o.fluid, width: Number(theme.width) || 1280 };
   if (mode === 'site') {
-    const bodyHtml = pages.map((p, i) => pageSection(p, { active: i === 0 })).join('\n');
+    const bodyHtml = pages.map((p, i) => pageSection(p, Object.assign({}, layout, { active: i === 0 }))).join('\n');
     const runtime = siteRuntime(bodyHtml);
     const ctx = cssContext(bodyHtml + '\n' + runtime + '\n' + bodyScript);
     return `<!DOCTYPE html>
@@ -1889,7 +1909,7 @@ ${bodyHtml}
 </body>
 </html>`;
   }
-  const bodyHtml = pageSection(page, { active: true });
+  const bodyHtml = pageSection(page, Object.assign({}, layout, { active: true }));
   const runtime = siteRuntime(bodyHtml);
   const ctx = cssContext(bodyHtml + '\n' + runtime + '\n' + bodyScript);
   return `<!DOCTYPE html>
