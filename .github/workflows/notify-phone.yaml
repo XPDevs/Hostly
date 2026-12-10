@@ -1,50 +1,59 @@
-# Drop this in .github/workflows/notify-phone.yml.
-# Add the topic name as a repository secret named NTFY_TOPIC
-# (Settings -> Secrets and variables -> Actions).
-#
-# This workflow notifies on both success and failure of the CI workflow.
-name: Notify phone on CI result
-
+name: Notify phone on updates
 on:
+  # 1. Listen for multiple workflows (CI, Pages, etc.)
   workflow_run:
-    workflows: ["CI"]
+    workflows: ["CI", "pages-build-deployment"]
     types: [completed]
+  # 2. Listen for direct pushes to the repository
+  push:
+    branches: [ main ] # Change to your default branch if different
 
 jobs:
   notify:
-    if: github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure'
+    # Only run if the triggering event was a workflow failure/success
+    if: >
+      github.event_name == 'push' ||
+      github.event.workflow_run.conclusion == 'success' ||
+      github.event.workflow_run.conclusion == 'failure'
     runs-on: ubuntu-latest
     steps:
       - name: Ring the phone
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           REPO: ${{ github.repository }}
-          BRANCH: ${{ github.event.workflow_run.head_branch }}
-          RUN_URL: ${{ github.event.workflow_run.html_url }}
-          RUN_ID: ${{ github.event.workflow_run.id }}
-          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          BRANCH: ${{ github.event.workflow_run.head_branch || github.ref_name }}
+          RUN_URL: ${{ github.event.workflow_run.html_url || github.event.compare }}
+          RUN_ID: ${{ github.event.workflow_run.id || github.run_id }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion || 'push' }}
+          WORKFLOW_NAME: ${{ github.event.workflow_run.name || 'Direct Push' }}
         run: |
           set -euo pipefail
           if [ -z "${NTFY_TOPIC:-}" ]; then
             echo "NTFY_TOPIC secret is not set; skipping." >&2
             exit 0
           fi
-          # Build the envelope with Python's json module so quotes and newlines are
-          # escaped correctly, then publish the body to the topic.
+          
           ENVELOPE=$(python3 - <<'PY'
           import json, os, time
-
+          
           conclusion = os.environ.get("CONCLUSION", "unknown")
+          workflow_name = os.environ.get("WORKFLOW_NAME", "Workflow")
           ok = conclusion == "success"
+          is_push = conclusion == "push"
 
-          if ok:
-              title = "CI passed"
+          if is_push:
+              title = "New Push"
+              message = f"{os.environ['REPO']} was updated on {os.environ['BRANCH']}."
+              priority = 3
+              tags = ["git", "push"]
+          elif ok:
+              title = f"{workflow_name} passed"
               message = f"{os.environ['REPO']} passed on {os.environ['BRANCH']}."
               priority = 3
               tags = ["ci", "success"]
           else:
-              title = "CI failed"
-              message = f"{os.environ['REPO']} {conclusion} on {os.environ['BRANCH']}. See {os.environ['RUN_URL']}"
+              title = f"{workflow_name} failed"
+              message = f"{os.environ['REPO']} failed on {os.environ['BRANCH']}. See {os.environ['RUN_URL']}"
               priority = 4
               tags = ["ci", "failure"]
 
@@ -63,6 +72,7 @@ jobs:
           }, separators=(",", ":")))
           PY
           )
+          
           curl --fail --silent --show-error --retry 3 --max-time 20 \
             -H 'Content-Type: application/json' \
             --data-binary "$ENVELOPE" \
