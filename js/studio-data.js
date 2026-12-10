@@ -1777,10 +1777,13 @@ function elMarkup(el, opt) {
   const scaled = sc !== 1
     ? `<div class="wfx" style="width:${fluid ? (100 / sc).toFixed(3) + '%' : ((el.w || 320) / sc).toFixed(3) + 'px'};${typeof el.h === 'number' ? 'height:' + (el.h / sc).toFixed(3) + 'px;' : 'height:auto;'}zoom:${sc.toFixed(3)}">${inner}</div>`
     : inner;
-  if (opt.layout === 'flow') return `<div class="wfe"${eid}>${scaled}</div>`;
+  /* A text colour chosen in the style tab wins over the block's own colours. */
+  const forced = el.forceCol && el.col ? ' wfx-col' : '';
+  const colStyle = forced ? 'color:' + esc(el.col) + ';' : '';
+  if (opt.layout === 'flow') return `<div class="wfe${forced}"${eid}${colStyle ? ' style="' + colStyle + '"' : ''}>${scaled}</div>`;
   const left = fluid ? ((el.x || 0) / designW * 100).toFixed(4) + '%' : (el.x || 0) + 'px';
   const width = fluid ? ((el.w || 320) / designW * 100).toFixed(4) + '%' : (el.w || 320) + 'px';
-  return `<div${eid} style="position:absolute;left:${left};top:${el.y || 0}px;width:${width};${typeof el.h === 'number' ? 'height:' + el.h + 'px;' : ''}z-index:${el.zidx || 1}">${scaled}</div>`;
+  return `<div${eid}${forced ? ' class="wfx-col"' : ''} style="position:absolute;left:${left};top:${el.y || 0}px;width:${width};${typeof el.h === 'number' ? 'height:' + el.h + 'px;' : ''}z-index:${el.zidx || 1};${colStyle}">${scaled}</div>`;
 }
 function sortEls(page) {
   return (page.els || []).filter(e => e.visible !== false)
@@ -1831,7 +1834,8 @@ ${block}
 ${runtime}
 ${responsive}
 ${tokens}
-${extra || ''}`;
+${extra || ''}
+.wfx-col *{color:inherit!important}`;
 }
 function headBlock(theme, meta, title, desc, css, deviceRulesCSS, ctx) {
   const m = meta || {};
