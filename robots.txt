@@ -1,0 +1,5 @@
+# WebForge Studio
+User-agent: *
+Allow: /
+
+Sitemap: https://xpdevs.github.io/WebForge/sitemap.xml
