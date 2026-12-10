@@ -1699,14 +1699,35 @@ function pruneCss(css, ctx) {
   });
   return kept.join('\n');
 }
-/* Only request the Google fonts this site sets or renders. */
-function fontFamilies(theme, markup, css) {
+/* The font families this site sets or renders. */
+const FONT_FAMILIES = {
+  bricolage: { family: 'Bricolage Grotesque', weights: '400 800', google: 'family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700;800' },
+  inter: { family: 'Inter', weights: '400 700', google: 'family=Inter:wght@400;500;600;700' },
+  mono: { family: 'JetBrains Mono', weights: '400 500', google: 'family=JetBrains+Mono:wght@400;500' }
+};
+function fontKeys(theme, markup, css) {
   const t = theme || {};
-  const families = [];
-  if (/Bricolage Grotesque/.test(String(t.head || '') + ' ' + markup)) families.push('family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700;800');
-  if (/\bInter\b/.test(String(t.body || '') + ' ' + markup)) families.push('family=Inter:wght@400;500;600;700');
-  if (/var\(--wf-mono/.test(css) || /JetBrains Mono/.test(markup)) families.push('family=JetBrains+Mono:wght@400;500');
+  const keys = [];
+  if (/Bricolage Grotesque/.test(String(t.head || '') + ' ' + markup)) keys.push('bricolage');
+  if (/\bInter\b/.test(String(t.body || '') + ' ' + markup)) keys.push('inter');
+  if (/var\(--wf-mono/.test(css) || /JetBrains Mono/.test(markup)) keys.push('mono');
+  return keys;
+}
+/* Only request the Google fonts a host needs when the page cannot carry them. */
+function fontFamilies(theme, markup, css) {
+  const families = fontKeys(theme, markup, css).map(k => FONT_FAMILIES[k].google);
   return families.length ? 'https://fonts.googleapis.com/css2?' + families.join('&') + '&display=swap' : '';
+}
+/* An exported page carries its fonts as data URLs. It needs no font service
+   and no extra files, and it also works from a blob or a single file. */
+function embeddedFontCss(theme, markup, css) {
+  const data = typeof window !== 'undefined' && window.WFFontData;
+  if (!data) return '';
+  return fontKeys(theme, markup, css).map(k => {
+    const f = FONT_FAMILIES[k], src = data[k];
+    if (!f || !src) return '';
+    return `@font-face{font-family:'${f.family}';font-style:normal;font-weight:${f.weights};font-display:swap;src:url(${src}) format('woff2')}`;
+  }).filter(Boolean).join('\n');
 }
 
 /* ---------- Markup ---------- */
@@ -1804,6 +1825,8 @@ function headBlock(theme, meta, title, desc, css, deviceRulesCSS, ctx) {
   const m = meta || {};
   const style = themeCSS(theme, (css || '') + (m.css || '') + (deviceRulesCSS || ''), ctx);
   const fontHref = fontFamilies(theme, ctx ? ctx.raw : '', style);
+  const embed = !!(ctx && ctx.localFonts === 'embed');
+  const fontCss = embed ? embeddedFontCss(theme, ctx.raw, style) : '';
   return `<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
@@ -1811,10 +1834,13 @@ ${desc ? `<meta name="description" content="${esc(desc)}">` : ''}
 ${m.author ? `<meta name="author" content="${esc(m.author)}">` : ''}
 ${m.og ? `<meta property="og:image" content="${esc(m.og)}">` : ''}
 ${m.favicon ? `<link rel="icon" href="${esc(m.favicon)}">` : ''}
-${fontHref ? `<link rel="preconnect" href="https://fonts.googleapis.com">
+${embed ? '' : fontHref ? (ctx && ctx.localFonts
+? `<link rel="stylesheet" href="css/fonts.css">`
+: `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="${fontHref}" rel="stylesheet">` : ''}
+<link href="${fontHref}" rel="stylesheet">`) : ''}
 <style>
+${fontCss}
 ${style}
 </style>
 ${m.head || ''}`;
@@ -1884,7 +1910,7 @@ function buildDocNow(o) {
   if (mode === 'site') {
     const bodyHtml = pages.map((p, i) => pageSection(p, Object.assign({}, layout, { active: i === 0 }))).join('\n');
     const runtime = siteRuntime(bodyHtml);
-    const ctx = cssContext(bodyHtml + '\n' + runtime + '\n' + bodyScript);
+    const ctx = Object.assign(cssContext(bodyHtml + '\n' + runtime + '\n' + bodyScript), { localFonts: o.localFonts || false });
     return `<!DOCTYPE html>
 <html lang="${esc(lang)}">
 <head>
@@ -1901,7 +1927,7 @@ ${bodyScript}
   }
   if (mode === 'flow') {
     const bodyHtml = pageSection(page, { layout: 'flow', active: true });
-    const ctx = cssContext(bodyHtml + '\n' + siteRuntime(bodyHtml));
+    const ctx = Object.assign(cssContext(bodyHtml + '\n' + siteRuntime(bodyHtml)), { localFonts: o.localFonts || false });
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1914,7 +1940,7 @@ ${bodyHtml}
   }
   const bodyHtml = pageSection(page, Object.assign({}, layout, { active: true }));
   const runtime = siteRuntime(bodyHtml);
-  const ctx = cssContext(bodyHtml + '\n' + runtime + '\n' + bodyScript);
+  const ctx = Object.assign(cssContext(bodyHtml + '\n' + runtime + '\n' + bodyScript), { localFonts: o.localFonts || false });
   return `<!DOCTYPE html>
 <html lang="${esc(lang)}">
 <head>
@@ -1956,7 +1982,7 @@ function previewDoc(t, pageIndex, opts) {
   const prev = PREVIEW_PAGES;
   PREVIEW_PAGES = pages.map(p => ({ slug: p.slug, name: p.name }));
   try {
-    return buildDoc({ theme, meta: { lang: 'en' }, pages: [page], page, mode: 'flow', title: (page && page.title) || t.name, desc: t.desc || '' });
+    return buildDoc({ theme, meta: { lang: 'en' }, pages: [page], page, mode: 'flow', title: (page && page.title) || t.name, desc: t.desc || '', localFonts: true });
   } finally { PREVIEW_PAGES = prev; }
 }
 

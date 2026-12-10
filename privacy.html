@@ -22,9 +22,8 @@
 <meta name="twitter:image" content="https://xpdevs.github.io/WebForge/assets/og-image.png">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="css/guide.css">
 <link rel="stylesheet" href="css/site-footer.css">
 </head>
@@ -98,9 +97,9 @@
       </ul>
 
       <h2 id="third-parties">Third-party requests</h2>
-      <p>The studio itself is static, but a browser still makes some requests outside the page:</p>
+      <p>The studio is static. These are the requests that can leave the page:</p>
       <ul>
-        <li><strong>Google Fonts.</strong> This site and the studio load the Inter, Bricolage Grotesque and JetBrains Mono stylesheets from fonts.googleapis.com, with font files served from fonts.gstatic.com. Google receives your IP address and browser details as part of that request. If you block it, the site falls back to system fonts.</li>
+        <li><strong>Fonts.</strong> The Inter, Bricolage Grotesque and JetBrains Mono files are served from this site. Exported pages carry the font data inside the page. No font request goes to Google or any other font service.</li>
         <li><strong>Links you follow.</strong> XPDevs, GitHub and any other link you choose open on their own sites under their own privacy policies.</li>
         <li><strong>Content you add.</strong> An image, script or embed you paste into a project can load from the address you supplied when the canvas or an exported page is viewed.</li>
         <li><strong>Forms and checkout.</strong> A form only posts to the endpoint you configure. A store checkout only opens the payment link you provide. WebForge does not receive those submissions or payments.</li>
@@ -108,14 +107,14 @@
       </ul>
 
       <h2 id="cookies">Cookies and local storage</h2>
-      <p>WebForge does not set advertising or analytics cookies. Browser storage is used only to run the studio: IndexedDB or local storage for projects and settings, and Cache Storage for offline files. Because that storage is functional rather than tracking, there is no tracking consent banner. Blocking site storage prevents projects from being saved.</p>
+      <p>WebForge does not set advertising or analytics cookies. Browser storage is used only to run the studio: IndexedDB or local storage for projects and settings, and Cache Storage for offline files. If you choose a backup folder, the browser writes backup files to that folder; they are never uploaded. Because that storage is functional rather than tracking, there is no tracking consent banner. Blocking site storage prevents projects from being saved.</p>
 
       <h2 id="choices">Your choices</h2>
       <ul>
         <li>Delete a website from the dashboard, or clear site data in your browser settings.</li>
         <li>Export a project file or ZIP before clearing anything you want to keep.</li>
         <li>Use a private window if you do not want the session saved on that device.</li>
-        <li>Block or self-host the Google Fonts stylesheet; the interface remains usable with fallback fonts.</li>
+        <li>Use Settings, Data to keep a folder backup and ask the browser to keep the library.</li>
       </ul>
 
       <h2 id="children">Children</h2>

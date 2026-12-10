@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="wf-version" content="3.4.0">
+<meta name="wf-version" content="3.4.1">
 <title>WebForge Studio — build a website you own</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="description" content="A local-first visual website builder. Start from a blank page or 276 templates, import an existing HTML site, add responsive rules, then export clean HTML and CSS you can host anywhere. No account, tracking or AI.">
@@ -22,9 +22,8 @@
 <meta name="twitter:title" content="WebForge Studio — build a website you own">
 <meta name="twitter:description" content="A complete website studio in your browser. No account, no tracking, no AI. Export clean static files and host them anywhere.">
 <meta name="twitter:image" content="https://xpdevs.github.io/WebForge/assets/og-image.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
 :root{
   --ink:#101318;--ink2:#3d444f;--mu:#6d7480;--li:#9aa1ad;
@@ -780,6 +779,11 @@ body.editing #home{display:none}
 /* realistic preview */
 #preview{position:fixed;inset:0;z-index:130;background:#0f1217;display:none;flex-direction:column}
 #preview.open{display:flex}
+#review{position:fixed;inset:0;z-index:160;background:#fff;display:none;flex-direction:column}
+#review.open{display:flex}
+.rv-top{min-height:52px;display:flex;align-items:center;gap:8px;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.rv-top b{font-family:var(--dp);font-size:15px}
+#rvFrame{flex:1;width:100%;border:0;background:#fff}
 .pv-top{height:54px;background:#171b22;border-bottom:1px solid #252b35;display:flex;align-items:center;gap:8px;padding:0 14px;flex-shrink:0;color:#e7ebf2}
 .pv-top .pv-seg{display:flex;background:#0f1217;border:1px solid #2a313c;border-radius:7px;padding:2px}
 .pv-top .pv-seg button{height:26px;padding:0 10px;border-radius:5px;font-size:11px;font-weight:600;color:#9aa5b5}
@@ -1227,7 +1231,7 @@ html[data-ui-theme="dark"] .set-theme .shot i[data-light]{background:#f2f4f8}
     <div class="home-wrap">
       <section class="land-hero">
         <div class="land-copy">
-          <div class="home-kicker"><span class="home-version">Version 3.4</span><span id="homeKickerFacts">A local-first website studio</span></div>
+          <div class="home-kicker"><span class="home-version">Version 3.4.1</span><span id="homeKickerFacts">A local-first website studio</span></div>
           <h1>Build a website you actually own.</h1>
           <p class="land-sub">A complete visual studio in your browser. Start from a blank page or a finished template, import an existing site, then export clean HTML and CSS you can host anywhere. No account, no tracking, no AI and no monthly platform.</p>
           <div class="land-actions">
@@ -1272,7 +1276,7 @@ html[data-ui-theme="dark"] .set-theme .shot i[data-light]{background:#f2f4f8}
             <div class="ls-row"><span>Storage</span><b id="sideStore">IndexedDB</b></div>
             <div class="ls-row"><span>Saved</span><b id="sideSize">calculating</b></div>
             <div class="ls-row"><span>Connection</span><b id="netPill">Online</b></div>
-            <div class="ls-row"><span>Version</span><b id="sideVersion">3.4.0</b></div>
+            <div class="ls-row"><span>Version</span><b id="sideVersion">3.4.1</b></div>
             <div class="ls-row"><span>Library</span><b id="sideTpl">0 templates</b></div>
             <div class="ls-row"><span>Blocks</span><b id="sideBlocks">0</b></div>
             <div class="ls-row"><span>Actions</span><b id="sideTools">0</b></div>
@@ -1381,7 +1385,7 @@ html[data-ui-theme="dark"] .set-theme .shot i[data-light]{background:#f2f4f8}
       <section class="home-whatsnew" id="homeUpdatesCard">
         <div>
           <div class="eyebrow" style="font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)">Just shipped</div>
-          <h2>Version 3.4, more control in one place</h2>
+          <h2>Version 3.4.1, more control in one place</h2>
           <p>One settings dialog for appearance, editor, site theme, language, export and data. Light, dark and system themes, custom language codes, icons across the studio, and dialogs that fit short windows and phones. Every existing project stays where it is.</p>
         </div>
         <div class="wn-list" id="homeWhatsNew"></div>
@@ -1502,6 +1506,7 @@ html[data-ui-theme="dark"] .set-theme .shot i[data-light]{background:#f2f4f8}
       <button type="button" role="menuitem" data-tbact="home"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Websites</button>
       <button type="button" role="menuitem" data-tbact="templates"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Templates</button>
       <button type="button" role="menuitem" data-tbact="search"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search actions <span class="kbd">Ctrl K</span></button>
+      <button type="button" role="menuitem" data-tbact="review"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Review this site</button>
       <hr>
       <button type="button" role="menuitem" data-tbact="settings"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Studio settings</button>
       <button type="button" role="menuitem" data-tbact="shortcuts"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h8"/></svg>Keyboard shortcuts</button>
@@ -1934,7 +1939,7 @@ html[data-ui-theme="dark"] .set-theme .shot i[data-light]{background:#f2f4f8}
           <p>There is no hosting, form handling or database. Forms are visual only until you connect them yourself. Export gives you the files, so you stay in control.</p>
         </div>
       </div>
-      <div class="about-ver"><span>Version 3.4, local-first studio</span><span>Made for the open web</span></div>
+      <div class="about-ver"><span>Version 3.4.1, local-first studio</span><span>Made for the open web</span></div>
     </div>
     <div class="modal-f">
       <button class="btn" data-open="m-shortcuts">Keyboard shortcuts</button>
@@ -2088,6 +2093,18 @@ html[data-ui-theme="dark"] .set-theme .shot i[data-light]{background:#f2f4f8}
             <button class="btn sm" type="button" id="setBackup"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M8 11l4 4 4-4M5 19h14"/></svg>Download</button>
           </div>
           <div class="set-row">
+            <div class="set-meta"><b>Folder backup</b><small id="backupNote">Keep an automatic copy outside this browser. Chrome and Edge.</small></div>
+            <div class="set-actions"><button class="btn sm" type="button" id="setBackupDir">Choose folder</button><button class="btn sm" type="button" id="setBackupNow">Back up now</button></div>
+          </div>
+          <div class="set-row">
+            <div class="set-meta"><b>Restore a backup</b><small>Adds the websites and files in a backup file. Nothing is removed.</small></div>
+            <div class="set-actions"><button class="btn sm" type="button" id="setRestoreBackup">Restore file</button><input type="file" id="backupFileInput" accept="application/json,.json" hidden></div>
+          </div>
+          <div class="set-row">
+            <div class="set-meta"><b>Browser storage</b><small id="persistNote">Checking...</small></div>
+            <button class="btn sm" type="button" id="setPersistBtn">Keep data</button>
+          </div>
+          <div class="set-row">
             <div class="set-meta"><b>Import a project</b><small>Open a WebForge project file from this device.</small></div>
             <button class="btn sm" type="button" id="setImport"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9M8 13l4-4 4 4M5 5h14"/></svg>Import</button>
           </div>
@@ -2163,7 +2180,22 @@ html[data-ui-theme="dark"] .set-theme .shot i[data-light]{background:#f2f4f8}
   <div class="pv-stage" id="pvStage"><div class="pv-device" id="pvDevice"><div class="pv-chrome"><i></i><i></i><i></i><span class="pv-url" id="pvUrl">yoursite.example</span></div><div class="pv-bezel"><iframe id="pvFrame" title="Live site preview" sandbox="allow-scripts allow-forms"></iframe></div></div></div>
 </div>
 
+<div id="review" aria-hidden="true">
+  <div class="rv-top">
+    <b id="rvTitle">Review</b>
+    <select id="rvPage" aria-label="Review page"></select>
+    <button class="btn sm" type="button" id="rvPrev">Previous</button>
+    <button class="btn sm" type="button" id="rvNext">Next</button>
+    <span class="home-space"></span>
+    <span class="pv-label" id="rvMeta"></span>
+    <button class="btn sm" type="button" id="rvOpen">Open in a tab</button>
+    <button class="btn sm" type="button" id="rvClose">Close</button>
+  </div>
+  <iframe id="rvFrame" title="Site review" sandbox="allow-scripts allow-forms"></iframe>
+</div>
+
 <div id="toast"><b></b><span id="toastMsg">Ready</span></div>
+<script src="js/studio-fonts.js"></script>
 <script src="js/studio-data.js"></script>
 <script src="js/studio-content.js"></script>
 <script src="js/studio-templates.js"></script>
@@ -2376,6 +2408,7 @@ function commit(){
   if(hist.length>80){hist.shift();histMeta.shift()}
   hidx=hist.length-1;
   updHistButtons();save();
+  try{if(window.wfPersistUndo)wfPersistUndo()}catch(e){}
   updStatus();
   if(typeof renderHistory==='function')renderHistory();
   if($('pane-assets')&&!$('pane-assets').hidden)renderAssets();
@@ -3527,18 +3560,19 @@ function pageHref(slug){
   return isHomePage(state.pages.find(p=>p.slug===slug))?'index.html':slug+'.html';
 }
 function fluidOn(){const b=document.getElementById('optFluid');return !b||!!b.checked}
+function lazyImages(html){return String(html).replace(/<img (?![^>]*\bloading=)/gi,'<img loading="lazy" decoding="async" ')}
 function buildHtml(){
   const start=curPage();
   const pages=resolvePages(state.pages);
-  return SD.buildDoc({mode:'site',theme:state.theme,meta:state.meta,pages:pages,page:resolveEl(start),
-    title:start.title||state.name||'Untitled project',desc:start.desc||'',fluid:fluidOn()});
+  return lazyImages(SD.buildDoc({mode:'site',theme:state.theme,meta:state.meta,pages:pages,page:resolveEl(start),
+    title:start.title||state.name||'Untitled project',desc:start.desc||'',fluid:fluidOn(),localFonts:'embed'}));
 }
 function buildPageDoc(page){
   const prevSlug=ACTIVE_PREVIEW_SLUG;
   ACTIVE_PREVIEW_SLUG=page.slug;SD.setActiveSlug(page.slug);EXPORT_MODE='file';
   try{
-    return SD.buildDoc({mode:'page',theme:state.theme,meta:state.meta,pages:[resolveEl(page)],page:resolveEl(page),
-      title:page.title||page.name,desc:page.desc||'',fluid:fluidOn()});
+    return lazyImages(SD.buildDoc({mode:'page',theme:state.theme,meta:state.meta,pages:[resolveEl(page)],page:resolveEl(page),
+      title:page.title||page.name,desc:page.desc||'',fluid:fluidOn(),localFonts:'embed'}));
   }finally{ACTIVE_PREVIEW_SLUG=prevSlug;SD.setActiveSlug(prevSlug||'');EXPORT_MODE='hash'}
 }
 let ACTIVE_PREVIEW_SLUG='';
@@ -3624,6 +3658,43 @@ function fitPreview(){
   frame.style.height=h+'px';
   $('pvSize').textContent=pvDev+' by '+h;
 }
+/* Full-screen review. Clean, read-only and usable on a phone. */
+let rvSlug='';
+function reviewHtml(slug){
+  const page=state.pages.find(p=>p.slug===slug)||curPage();
+  return lazyImages(SD.buildDoc({mode:'site',theme:state.theme,meta:state.meta,pages:resolvePages(state.pages),page:resolveEl(page),
+    title:page.title||state.name||'Untitled project',desc:page.desc||'',fluid:fluidOn()}));
+}
+function reviewPage(slug){
+  if(slug)rvSlug=slug;
+  const sel=$('rvPage');
+  if(sel&&state.pages.some(p=>p.slug===rvSlug))sel.value=rvSlug;
+  $('rvFrame').srcdoc=reviewHtml(rvSlug);
+  const i=state.pages.findIndex(p=>p.slug===rvSlug);
+  if($('rvPrev'))$('rvPrev').disabled=i<=0;
+  if($('rvNext'))$('rvNext').disabled=i<0||i>=state.pages.length-1;
+  if($('rvMeta'))$('rvMeta').textContent=(i+1)+' of '+state.pages.length;
+}
+function openReview(){
+  if(!state.pages.length)return toast('Add a page first');
+  if(!state.pages.some(p=>p.slug===rvSlug))rvSlug=curPage().slug;
+  $('rvTitle').textContent=state.name||'Review';
+  $('rvPage').innerHTML=state.pages.map(p=>`<option value="${esc(p.slug)}">${esc(p.name)}</option>`).join('');
+  $('review').classList.add('open');$('review').setAttribute('aria-hidden','false');
+  reviewPage(rvSlug);
+}
+function closeReview(){
+  $('review').classList.remove('open');$('review').setAttribute('aria-hidden','true');
+  $('rvFrame').srcdoc='';
+}
+(function(){
+  const close=$('rvClose');if(close)close.addEventListener('click',closeReview);
+  const open=$('rvOpen');if(open)open.addEventListener('click',previewTab);
+  const sel=$('rvPage');if(sel)sel.addEventListener('change',()=>reviewPage(sel.value));
+  const prev=$('rvPrev');if(prev)prev.addEventListener('click',()=>{const i=state.pages.findIndex(p=>p.slug===rvSlug);if(i>0)reviewPage(state.pages[i-1].slug)});
+  const next=$('rvNext');if(next)next.addEventListener('click',()=>{const i=state.pages.findIndex(p=>p.slug===rvSlug);if(i>=0&&i<state.pages.length-1)reviewPage(state.pages[i+1].slug)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('review').classList.contains('open'))closeReview()});
+})();
 function previewTab(){
   try{
     const blob=new Blob([buildHtml()],{type:'text/html'});
@@ -4130,6 +4201,33 @@ function hashStr(str){
 function readAsDataURL(file){
   return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(file)});
 }
+/* Shrink large photos and convert them to WebP before they enter the library.
+   This keeps the browser store and every export much smaller. */
+async function optimiseImage(file){
+  try{
+    if(!/^image\//.test(file.type)||/svg|gif|avif/i.test(file.type)){
+      return {data:await readAsDataURL(file),size:file.size,type:file.type||'application/octet-stream',name:file.name};
+    }
+    const url=URL.createObjectURL(file);
+    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+    const max=1600,scale=Math.min(1,max/Math.max(img.width||1,img.height||1));
+    if(scale===1&&file.size<=420*1024){
+      URL.revokeObjectURL(url);
+      return {data:await readAsDataURL(file),size:file.size,type:file.type,name:file.name};
+    }
+    const w=Math.max(1,Math.round((img.width||1)*scale)),h=Math.max(1,Math.round((img.height||1)*scale));
+    const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+    const ctx=cv.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,w,h);
+    URL.revokeObjectURL(url);
+    let data=cv.toDataURL('image/webp',0.85),type='image/webp';
+    if(!/^data:image\/webp/.test(data)){data=cv.toDataURL('image/jpeg',0.85);type='image/jpeg'}
+    const size=Math.round((data.length-data.indexOf(',')-1)*0.75);
+    const name=file.name.replace(/\.[a-z0-9]+$/i,'')+(type==='image/webp'?'.webp':'.jpg');
+    return {data,size,type,name};
+  }catch(e){
+    try{return {data:await readAsDataURL(file),size:file.size,type:file.type||'application/octet-stream',name:file.name}}catch(e2){return null}
+  }
+}
 function assetUsage(){
   const map={};
   const add=v=>{if(!v||typeof v!=='string')return;if(!map[v])map[v]={count:0};map[v].count++};
@@ -4188,12 +4286,14 @@ function initLibrary(){
     if(!files.length)return;
     let added=0,dupes=0,skipped=0;
     for(const f of files){
-      if(f.size>6*1024*1024){skipped++;continue}
+      if(f.size>25*1024*1024){skipped++;continue}
       try{
-        const data=await readAsDataURL(f);
+        const opt=await optimiseImage(f);
+        if(!opt){skipped++;continue}
+        const data=opt.data;
         const hash=hashStr(data);
         if(assetsCache.some(a=>a.hash===hash)){dupes++;continue}
-        persistAsset({id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:f.name,type:f.type||'application/octet-stream',size:f.size,data,hash,created:Date.now()});
+        persistAsset({id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:opt.name,type:opt.type||'application/octet-stream',size:opt.size,data,hash,created:Date.now()});
         added++;
       }catch(err){skipped++}
     }
@@ -4213,6 +4313,24 @@ function initLibrary(){
     }
   });
 }
+
+/* Paste an image straight onto the canvas. */
+document.addEventListener('paste',async e=>{
+  const wrap=$('workspace');
+  if(!wrap||wrap.offsetParent===null)return;
+  const t=e.target;
+  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+  const items=e.clipboardData&&e.clipboardData.items;
+  if(!items)return;
+  let file=null;
+  for(let i=0;i<items.length;i++){const item=items[i];if(item.kind==='file'&&/^image\//.test(item.type)){file=item.getAsFile();break}}
+  if(!file)return;
+  e.preventDefault();
+  const opt=await optimiseImage(file);
+  if(!opt)return toast('The pasted image could not be read');
+  const a={id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:opt.name,type:opt.type,size:opt.size,data:opt.data,hash:hashStr(opt.data),created:Date.now()};
+  persistAsset(a);renderLibrary();insertAsset(a.id);
+});
 
 /* ---------- Find and replace ---------- */
 let findRows=[];
@@ -4355,6 +4473,7 @@ function initMenus(){
     if(act==='home')$('homeBtn').click();
     else if(act==='templates')$('tplBtn').click();
     else if(act==='search')openPalette();
+    else if(act==='review')openReview();
     else if(act==='shortcuts')openModal('m-shortcuts');
     else if(act==='settings')openSettings();
     else if(act==='about')openModal('m-about');
@@ -4893,13 +5012,13 @@ function projectDoc(p,pageIdx){
   const page=pages[pageIdx||0];
   if(!page)return '<!DOCTYPE html><html><body></body></html>';
   return SD.buildDoc({mode:'page',theme:Object.assign(SD.freshTheme(),p.theme||{}),meta:Object.assign({},p.meta||{},{script:''}),pages:[page],page,
-    title:page.title||p.name,desc:page.desc||'',linkMode:'file',homeSlug:(pages[0]||{}).slug,collections:p.collections||[],fluid:true});
+    title:page.title||p.name,desc:page.desc||'',linkMode:'file',homeSlug:(pages[0]||{}).slug,collections:p.collections||[],fluid:true,localFonts:true});
 }
 function projectFiles(p){
   const pages=(p&&p.pages)||[];
   const theme=Object.assign(SD.freshTheme(),p.theme||{});
   const out=pages.map((pg,i)=>({name:i===0?'index.html':(pg.slug||'page')+'.html',
-    text:SD.buildDoc({mode:'page',theme,meta:p.meta||{},pages:[pg],page:pg,title:pg.title||pg.name,desc:pg.desc||'',linkMode:'file',homeSlug:(pages[0]||{}).slug,collections:p.collections||[],fluid:true})}));
+    text:SD.buildDoc({mode:'page',theme,meta:p.meta||{},pages:[pg],page:pg,title:pg.title||pg.name,desc:pg.desc||'',linkMode:'file',homeSlug:(pages[0]||{}).slug,collections:p.collections||[],fluid:true,localFonts:'embed'})}));
   out.push({name:'robots.txt',text:'User-agent: *\nAllow: /\nSitemap: sitemap.xml\n'});
   out.push({name:'sitemap.xml',text:sitemapText(pages,'https://example.com')});
   if(!optimiseOn())return out;
@@ -4992,7 +5111,7 @@ function renderHome(){
   $('sideTpl').textContent=TPL.length+' templates';
   if($('sideBlocks'))$('sideBlocks').textContent=Object.keys(REG).length+' blocks';
   if($('sideTools'))$('sideTools').textContent=(window.WFPlus&&WFPlus.count?WFPlus.count:'loading')+(window.WFPlus&&WFPlus.count?' actions':'');
-  if($('sideVersion'))$('sideVersion').textContent=(document.querySelector('meta[name="wf-version"]')||{}).content||'3.4.0';
+  if($('sideVersion'))$('sideVersion').textContent=(document.querySelector('meta[name="wf-version"]')||{}).content||'3.4.1';
   if($('homeKickerFacts'))$('homeKickerFacts').textContent=TPL.length+' templates, '+Object.keys(REG).length+' blocks, '+((window.WFPlus&&WFPlus.count)||0)+' local actions';
   $('factSaved').textContent=storeMode==='indexeddb'?'Browser':'Local';
   if($('sideStore'))$('sideStore').textContent=storeMode==='indexeddb'?'IndexedDB, this browser':'Local storage, this browser';
@@ -5100,6 +5219,7 @@ function openProjectById(id){
   hist=[snapshot()];histMeta=[{t:new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),p:curPage()?curPage().name:'Page',n:state.els.length}];hidx=0;
   applyTheme();showEditor();$('projName').value=state.name;
   syncPage();renderPages();render();renderLayers();syncStyle();updHistButtons();fitZoom();
+  try{if(window.wfRestoreUndo)wfRestoreUndo()}catch(e){}
   toast('Opened '+state.name);
 }
 function polishStudioLabels(){
@@ -5430,5 +5550,6 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
 <script src="js/studio-update.js"></script>
 <script src="js/studio-responsive.js"></script>
 <script src="js/studio-pro.js"></script>
+<script src="js/studio-backup.js"></script>
 </body>
 </html>

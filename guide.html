@@ -22,9 +22,8 @@
 <meta name="twitter:image" content="https://xpdevs.github.io/WebForge/assets/og-image.png">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="css/guide.css">
 <link rel="stylesheet" href="css/site-footer.css">
 <noscript><style>.doc-chapter{display:block !important}.docs-side,.docs-toc{display:none !important}</style></noscript>
@@ -241,15 +240,15 @@
           <h2 id="what-you-own">What you own</h2>
           <p>You own the exported files, the editable project file and the content you wrote. The studio does not claim a licence over your work and does not need to stay installed for the site to keep working.</p>
           <ul>
-            <li><strong>Your project</strong> is saved in IndexedDB in this browser. You can download a project file at any time from the Export dialog.</li>
+            <li><strong>Your project</strong> is saved in IndexedDB in this browser. You can download a project file at any time from the Export dialog, or write automatic folder backups from Settings, Data.</li>
             <li><strong>Your pages</strong> export as HTML with their CSS inline. You can open them in any editor, put them in Git, or hand them to another developer.</li>
             <li><strong>Your content</strong> is ordinary text, images and links. There is no proprietary content database behind the export.</li>
             <li><strong>Your domain and hosting</strong> stay in your name. The deployment assistant gives you the files and steps; it does not take ownership of the account.</li>
           </ul>
-          <p>There is no account system and no analytics. The studio does not receive a copy of your project or a record of what you clicked. Google Fonts is requested when the studio loads, and images you add from a URL are loaded from that address; those requests are the only routine network activity in the editor.</p>
+          <p>There is no account system and no analytics. The studio does not receive a copy of your project or a record of what you clicked. Fonts are served from this site, so no request goes to a font service. Images you add from a URL are loaded from that address; those requests are the only routine network activity in the editor.</p>
 
           <h2 id="what-you-need">What you need</h2>
-          <p>A modern desktop browser is enough. Chrome, Edge, Firefox and Safari all work. A mouse or trackpad makes layout work much easier; the interface is designed for a screen at least 1100 pixels wide.</p>
+          <p>A modern desktop browser is enough. Chrome, Edge, Firefox and Safari all work. A mouse or trackpad makes layout work much easier; the interface is designed for a screen at least 1100 pixels wide. Review mode opens a finished site full screen on a phone or tablet.</p>
           <div class="table-wrap">
             <table>
               <thead><tr><th>You need</th><th>Why</th><th>Notes</th></tr></thead>
@@ -1034,9 +1033,9 @@
           </div>
 
           <h2 id="privacy">Privacy and limits</h2>
-          <p>WebForge has no account system, no telemetry and no AI generation. Projects are stored in the browser. The studio loads Google Fonts and any image URL you add; the published site loads whatever you include.</p>
+          <p>WebForge has no account system, no telemetry and no AI generation. Projects are stored in the browser. The studio serves its fonts from this site and loads any image URL you add; the published site loads whatever you include.</p>
           <div class="callout limit"><span class="mark">!</span><div><b>What a static builder cannot do alone:</b> customer accounts, a form inbox, live booking availability, real-time inventory, payment processing, comment moderation or multi-user collaboration. Those need a backend or a service. Use the form, cart and provider handoffs rather than pretending the static site is a server.</div></div>
-          <p>There is no automatic image optimisation without using the image tools, no server-side rendering and no ecommerce checkout inside the studio. The export is intentionally plain: HTML, CSS and a small local runtime.</p>
+          <p>Photos are resized and converted to WebP on upload, but there is no responsive image set. There is no server-side rendering and no ecommerce checkout inside the studio. The export is intentionally plain: HTML, CSS and a small local runtime.</p>
 
           <h2 id="glossary">Glossary</h2>
           <dl>
