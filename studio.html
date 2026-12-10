@@ -2369,7 +2369,7 @@ function detachComponent(el){
 }
 
 /* Persistence */
-function projectData(){return {name:state.name,pages:state.pages,pageId:state.pageId,theme:state.theme,meta:state.meta,collections:state.collections||[]}}
+function projectData(){return {id:activeProjectId,updated:Date.now(),name:state.name,pages:state.pages,pageId:state.pageId,theme:state.theme,meta:state.meta,collections:state.collections||[]}}
 function save(now){
   clearTimeout(saveTimer);
   $('saveState').textContent='Saving';
@@ -2381,6 +2381,9 @@ function save(now){
       return;
     }
     try{if(typeof syncRegistry==='function')syncRegistry();}catch(e){}
+    /* A full save writes the website list at once. A reload cannot catch a
+       half finished debounce and open an older copy. */
+    if(now){clearTimeout(persistTimer);try{persistNow()}catch(e){}}
     $('saveState').textContent='Saved locally';
   };
   now?write():saveTimer=setTimeout(write,650);
@@ -2413,6 +2416,7 @@ function applyProject(d){
     WFRoutes.ensurePageNums(state.pages);
     pageNum=state.pages.reduce((m,p)=>Math.max(m,Number(p.num)||0),0)+1;
   }else if(Array.isArray(d.els)){
+    pageNum=1;
     const page=newPage('Home','home',d.els.map(migrateEl));
     page.title=(d.meta&&d.meta.title)||'';page.desc=(d.meta&&d.meta.desc)||'';
     state.pages=[page];state.pageId=page.id;
@@ -5029,7 +5033,14 @@ function loadProject(id){
   const p=projectList().find(x=>x.id===id);
   if(!p)return false;
   activeProjectId=id;
-  applyProject({name:p.name,pages:p.pages,pageId:p.pageId,theme:p.theme,meta:p.meta,collections:p.collections});
+  let source={name:p.name,pages:p.pages,pageId:p.pageId,theme:p.theme,meta:p.meta,collections:p.collections};
+  /* The draft is written the moment you save, so it is the newest copy of the
+     project you used last. The list write follows it a moment later. */
+  try{
+    const draft=JSON.parse(localStorage.getItem(STORE)||'null');
+    if(draft&&draft.id===id&&Array.isArray(draft.pages)&&draft.pages.length)source=draft;
+  }catch(e){}
+  applyProject(source);
   rememberActive();
   return true;
 }
@@ -5226,12 +5237,14 @@ function quickTemplates(){
 function newBlankProject(){
   save(true);
   activeProjectId=makeId();
+  pageNum=1;
   const home=newPage('Home','home');
   state.pages=[home];state.pageId=home.id;state.sel=null;state.multi=[];state.name='Untitled website';state.vp='d';
   state.theme=freshTheme();state.meta=freshMeta();state.collections=[];
   hist=[];histMeta=[];hidx=-1;
   applyTheme();$('projName').value=state.name;
   showEditor();syncPage();renderPages();render();renderLayers();syncStyle();commit();save(true);fitZoom();
+  syncStudioUrl();
   qa('.ptab[data-pane="insert"]')[0].click();
   toast('Blank website ready');
 }
@@ -5246,6 +5259,7 @@ function newProjectFromTemplate(t){
   $('projName').value=state.name;
   showEditor();syncRegistry();
   syncPage();renderPages();render();renderLayers();syncStyle();updHistButtons();fitZoom();commit();save(true);
+  syncStudioUrl();
   toast(t.name+' added to your websites');
 }
 function openProjectById(id){
@@ -5567,8 +5581,9 @@ let hadDraft=false;
   await initStorage();
   if(projectList().length){WFRoutes.ensureProjectNums(projectList());writeProjects(projectList())}
   const list=projectList();
+  const wantsNew=new URLSearchParams(location.search).has('new')||/^#\/new\b/.test(location.hash);
   if(!list.length){
-    if(settingsCache.initialized){
+    if(settingsCache.initialized||wantsNew){
       activeProjectId='';
       state.name='Untitled website';
     }else{

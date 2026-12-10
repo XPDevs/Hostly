@@ -9,7 +9,7 @@ const KEYS = ['h2', 'statsBanner', 'heroImage', 'datasetTable', 'newsletterSignu
   const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
   page.on('pageerror', (e) => console.log('PAGEERROR', e.message));
   await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
-  await page.goto('http://127.0.0.1:3100/?new');
+  await page.goto('http://127.0.0.1:3100/studio.html?new');
   await page.waitForFunction(() => window.__wfReady === true, null, { timeout: 30000 });
   await page.waitForFunction(() => typeof state !== 'undefined' && state.pages.length >= 1, null, { timeout: 30000 });
 

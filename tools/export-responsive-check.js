@@ -12,7 +12,7 @@ const HEIGHT = 900;
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-  await page.goto(BASE + '/?new', { waitUntil: 'load' });
+  await page.goto(BASE + '/studio.html?new', { waitUntil: 'load' });
   await page.waitForFunction(() => window.__wfReady === true, null, { timeout: 30000 });
   await page.waitForFunction(() => typeof TPL !== 'undefined' && TPL.length > 0, null, { timeout: 30000 });
 

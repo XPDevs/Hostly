@@ -5,7 +5,7 @@ const STUDIO = () => typeof state !== 'undefined' && state.pages.length >= 1;
 
 test.describe('Save and scripts', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/?new');
+    await page.goto('/studio.html?new');
     await page.waitForFunction(READY, null, { timeout: 30000 });
     await page.waitForFunction(STUDIO, null, { timeout: 30000 });
   });

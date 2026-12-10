@@ -24,7 +24,7 @@ test.describe('Responsive layout', () => {
   test('the app header keeps its main button on screen', async ({ page }) => {
     for (const width of [320, 390, 768, 1024, 1280, 1440, 1681, 1920]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto('/', { waitUntil: 'load' });
+      await page.goto('/studio.html', { waitUntil: 'load' });
       await page.waitForFunction(READY, null, { timeout: 30000 });
       const size = await page.evaluate(() => {
         const button = document.getElementById('homeNew').getBoundingClientRect();
@@ -38,7 +38,7 @@ test.describe('Responsive layout', () => {
   });
 
   test('exported template pages fit phones and tablets', async ({ page }) => {
-    await page.goto('/?new', { waitUntil: 'load' });
+    await page.goto('/studio.html?new', { waitUntil: 'load' });
     await page.waitForFunction(READY, null, { timeout: 30000 });
     await page.waitForFunction(() => typeof TPL !== 'undefined' && TPL.length > 0, null, { timeout: 30000 });
 

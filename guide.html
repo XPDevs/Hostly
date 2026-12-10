@@ -584,7 +584,7 @@
           <p>Every navigation block should have a current-page state. The exported runtime can mark the active link from the current route, so visitors can see where they are.</p>
 
           <h2 id="clean-urls">Clean URLs</h2>
-          <p>The studio uses clean addresses in its own navigation: <code>index</code>, <code>store</code> and <code>guide</code>, not <code>index.html</code>, <code>store.html</code> and <code>guide.html</code>. The files on disk still have the extension; the address people see does not.</p>
+          <p>The app uses clean addresses in its own navigation: <code>index</code>, <code>studio</code>, <code>store</code> and <code>guide</code>, not <code>index.html</code>, <code>studio.html</code>, <code>store.html</code> and <code>guide.html</code>. The files on disk still have the extension; the address people see does not. The studio keeps its own file name and adds a numbered route, such as <code>studio.html#/project/2/page/3</code>, so a reload always returns to the same page.</p>
           <p>For a static site, clean URLs need one of three things:</p>
           <ol>
             <li><strong>A host with pretty URLs</strong> — Netlify, Cloudflare Pages and Vercel can serve <code>/about</code> from <code>about.html</code>.</li>

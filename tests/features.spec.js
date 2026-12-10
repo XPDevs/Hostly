@@ -8,7 +8,7 @@ test.describe('Recovery, review and images', () => {
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
 
-    await page.goto('/?new');
+    await page.goto('/studio.html?new');
     await page.waitForFunction(READY, null, { timeout: 30000 });
     await page.waitForFunction(STUDIO, null, { timeout: 30000 });
 
@@ -25,7 +25,7 @@ test.describe('Recovery, review and images', () => {
   });
 
   test('undo history survives a reload', async ({ page }) => {
-    await page.goto('/?new');
+    await page.goto('/studio.html?new');
     await page.waitForFunction(READY, null, { timeout: 30000 });
     await page.waitForFunction(STUDIO, null, { timeout: 30000 });
 
@@ -53,7 +53,7 @@ test.describe('Recovery, review and images', () => {
   });
 
   test('large photos are resized and exported with lazy images', async ({ page }) => {
-    await page.goto('/?new');
+    await page.goto('/studio.html?new');
     await page.waitForFunction(READY, null, { timeout: 30000 });
 
     const result = await page.evaluate(async () => {
@@ -81,7 +81,7 @@ test.describe('Recovery, review and images', () => {
   });
 
   test('paste from the clipboard adds an image block', async ({ page }) => {
-    await page.goto('/?new');
+    await page.goto('/studio.html?new');
     await page.waitForFunction(READY, null, { timeout: 30000 });
     await page.waitForFunction(STUDIO, null, { timeout: 30000 });
 
@@ -106,7 +106,7 @@ test.describe('Recovery, review and images', () => {
   });
 
   test('exported pages carry the local fonts', async ({ page }) => {
-    await page.goto('/?new');
+    await page.goto('/studio.html?new');
     await page.waitForFunction(READY, null, { timeout: 30000 });
 
     const html = await page.evaluate(() => buildHtml());
@@ -122,14 +122,14 @@ test.describe('Recovery, review and images', () => {
     page.on('request', (request) => {
       if (/fonts\.(googleapis|gstatic)\.com/.test(request.url())) fonts.push(request.url());
     });
-    await page.goto('/');
+    await page.goto('/studio.html');
     await page.waitForFunction(READY, null, { timeout: 30000 });
     await page.waitForTimeout(700);
     expect(fonts).toEqual([]);
   });
 
   test('backup and storage controls are in the data settings', async ({ page }) => {
-    await page.goto('/?new');
+    await page.goto('/studio.html?new');
     await page.waitForFunction(READY, null, { timeout: 30000 });
 
     await expect(page.locator('#setBackupDir')).toHaveCount(1);

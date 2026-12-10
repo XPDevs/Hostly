@@ -118,6 +118,12 @@ main{flex:1;padding:34px 0 50px}
 .foot a{text-decoration:none;color:var(--ink2);font-weight:600}
 .foot a:hover{color:var(--ac)}
 
+@media (max-width:980px){
+  .nav a span{display:none}
+  .nav a{padding:0 9px}
+  .top .btn span{display:none}
+  .top .btn{padding:0 10px}
+}
 @media (max-width:900px){
   .hero{flex-direction:column;align-items:flex-start}
   .facts{width:100%}
@@ -125,12 +131,8 @@ main{flex:1;padding:34px 0 50px}
   .list-head .note{display:none}
 }
 @media (max-width:720px){
-  .nav a span{display:none}
-  .nav a{padding:0 8px}
   .nav{order:3;margin-left:0;flex:1}
   .top-in{flex-wrap:wrap;height:auto;padding:8px 0;row-gap:6px}
-  .top .btn span{display:none}
-  .top .btn{padding:0 10px}
   main{padding:22px 0 40px}
   .hero h1{font-size:31px}
   .grid{grid-template-columns:1fr}
@@ -147,29 +149,29 @@ main{flex:1;padding:34px 0 50px}
       <span><span class="brandname">WebForge</span> <span class="brandtag">Studio</span></span>
     </a>
     <nav class="nav" aria-label="Primary">
-      <a class="on" href="index.html" aria-current="page">
+      <a class="on" href="index.html" aria-current="page" title="Websites">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
         <span>Websites</span>
       </a>
-      <a href="store.html">
+      <a href="store.html" title="Templates">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
         <span>Templates</span>
       </a>
-      <a href="guide.html">
+      <a href="guide.html" title="Guide">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
         <span>Guide</span>
       </a>
-      <a href="studio.html">
+      <a href="studio.html" title="Studio">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/></svg>
         <span>Studio</span>
       </a>
     </nav>
     <div class="top-space"></div>
-    <a class="btn" href="studio.html">
+    <a class="btn" href="studio.html" title="Open the studio">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
       <span>Open the studio</span>
     </a>
-    <a class="btn primary" href="studio.html#/new">
+    <a class="btn primary" href="studio.html#/new" title="New website">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
       <span>New website</span>
     </a>
