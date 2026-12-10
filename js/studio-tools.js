@@ -394,7 +394,7 @@
     var parts = opts.split && kids.length > 1 ? kids : null;
     var blocks = parts ? parts.map(function (n) { return n.outerHTML; }) : [(parsed.body.innerHTML || '').trim()];
     return {
-      page: { id: 'p' + (pidc++), name: title || name, slug: slugify(name || title || 'page', 'page'), title: title || name, desc: desc, css: css, els: [] },
+      page: { id: 'p' + (pidc++), num: (typeof pageNum === 'number' ? pageNum++ : 0), name: title || name, slug: slugify(name || title || 'page', 'page'), title: title || name, desc: desc, css: css, els: [] },
       blocks: blocks.filter(function (b) { return b; })
     };
   }

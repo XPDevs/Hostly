@@ -184,7 +184,7 @@ img{display:block;max-width:100%}
     <nav class="topnav">
       <a href="index">All websites</a>
       <a class="on" href="store" aria-current="page">Templates</a>
-      <a href="index?view=studio" id="studioLink">Studio</a>
+      <a href="studio" id="studioLink">Studio</a>
       <a href="guide" id="guideLink">Guide</a>
     </nav>
     <span class="spacer"></span>
@@ -245,7 +245,7 @@ img{display:block;max-width:100%}
         <ul>
           <li><a href="index">Websites</a></li>
           <li><a href="store">Templates</a></li>
-          <li><a href="index?view=studio">Studio</a></li>
+          <li><a href="studio">Studio</a></li>
           <li><a href="guide">Guide</a></li>
         </ul>
       </div>
@@ -540,7 +540,7 @@ $('dside').addEventListener('click',function(ev){
   if(use){applyTemplate(+use.dataset.use);return}
   if(ev.target.closest('#dback2'))closeDetail();
 });
-$('newSite').addEventListener('click',function(){location.href='index?new=1'});
+$('newSite').addEventListener('click',function(){location.href='studio?new=1'});
 window.addEventListener('resize',function(){if(current>=0)renderDetailFrame()});
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){if(current>=0)closeDetail();return}
