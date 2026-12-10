@@ -7,16 +7,14 @@ on:
     workflows: ["CI", "pages-build-deployment"]
     types: [completed]
 
-# This is the magic that stops multiple calls. 
-# If a push triggers 3 workflows, this will cancel the older runs and only the final one will survive.
+# FIX 1: Group by the specific commit SHA so duplicates cancel each other out
 concurrency:
-  group: notify-phone
+  group: notify-${{ github.event.workflow_run.head_sha || github.sha }}
   cancel-in-progress: true
 
 jobs:
   notify:
     runs-on: ubuntu-latest
-    # Needed to read the status of other workflows via the GitHub API
     permissions:
       actions: read 
     steps:
@@ -29,12 +27,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          
+          # FIX 2: Wait 15 seconds. This ensures that if 3 workflows were triggered, 
+          # the concurrency block above cancels 2 of them before we do anything.
+          echo "Waiting for concurrent runs to cancel..."
+          sleep 15
+
           if [ -z "${NTFY_TOPIC:-}" ]; then
             echo "NTFY_TOPIC secret is not set; skipping." >&2
             exit 0
           fi
 
-          # We use Python to poll the GitHub API until all workflows for this commit are done
           python3 - <<'PY' > payload.json
           import os, time, json, urllib.request
           
@@ -50,7 +53,6 @@ jobs:
           }
           
           def get_runs():
-              # Query the API for all workflow runs for this specific commit
               url = f"https://api.github.com/repos/{repo}/actions/runs?head_sha={sha}"
               req = urllib.request.Request(url, headers=headers)
               try:
@@ -60,7 +62,7 @@ jobs:
                   print(f"API Error: {e}", file=os.sys.stderr)
                   return {"workflow_runs": []}
           
-          # Wait for up to 5 minutes (30 attempts * 10s) for workflows to finish
+          # Wait up to 5 minutes for all workflows to finish
           for attempt in range(30):
               data = get_runs()
               runs = data.get("workflow_runs", [])
@@ -68,10 +70,8 @@ jobs:
               active_runs = {}
               for r in runs:
                   name = r["name"]
-                  # Ignore this current notification workflow
                   if name == "Notify phone on updates":
                       continue
-                  # Keep only the latest run for each workflow name
                   if name not in active_runs or r["id"] > active_runs[name]["id"]:
                       active_runs[name] = r
               
@@ -96,10 +96,9 @@ jobs:
                   passed.append(name)
               else:
                   failed.append(name)
-                  # If something failed, provide the link to that specific run
                   run_url = r["html_url"]
           
-          # Build the conversational message
+          # Generate conversational messages
           if not active_runs:
               title = f"New update on {branch}"
               message = f"Someone just pushed a new commit ({sha[:7]}) to the {branch} branch. No automated workflows ran for this update."
@@ -121,7 +120,6 @@ jobs:
               message = f"Heads up! The latest commit ({sha[:7]}) to {branch} had some mixed results. {failed_text} failed, but {passed_text} passed. Check the details here: {run_url}"
               priority = 4
           
-          # Build the final ntfy JSON payload
           payload = {
               "v": 2,
               "type": "call",
@@ -131,13 +129,12 @@ jobs:
               "priority": priority,
               "tags": ["github", "success" if not failed else "failure"],
               "timestamp": int(time.time() * 1000),
-              "id": f"gha-{sha}" # Using SHA ensures deduplication
+              "id": f"gha-{sha}" 
           }
           
           print(json.dumps(payload, separators=(",", ":")))
           PY
 
-          # Send the payload to ntfy
           curl --fail --silent --show-error --retry 3 --max-time 20 \
             -H 'Content-Type: application/json' \
             --data-binary @payload.json \
