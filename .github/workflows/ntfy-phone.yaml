@@ -1,0 +1,69 @@
+# Drop this in .github/workflows/notify-phone.yml.
+# Add the topic name as a repository secret named NTFY_TOPIC
+# (Settings -> Secrets and variables -> Actions).
+#
+# This workflow notifies on both success and failure of the CI workflow.
+name: Notify phone on CI result
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+
+jobs:
+  notify:
+    if: github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ring the phone
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          set -euo pipefail
+          if [ -z "${NTFY_TOPIC:-}" ]; then
+            echo "NTFY_TOPIC secret is not set; skipping." >&2
+            exit 0
+          fi
+          # Build the envelope with Python's json module so quotes and newlines are
+          # escaped correctly, then publish the body to the topic.
+          ENVELOPE=$(python3 - <<'PY'
+          import json, os, time
+
+          conclusion = os.environ.get("CONCLUSION", "unknown")
+          ok = conclusion == "success"
+
+          if ok:
+              title = "CI passed"
+              message = f"{os.environ['REPO']} passed on {os.environ['BRANCH']}."
+              priority = 3
+              tags = ["ci", "success"]
+          else:
+              title = "CI failed"
+              message = f"{os.environ['REPO']} {conclusion} on {os.environ['BRANCH']}. See {os.environ['RUN_URL']}"
+              priority = 4
+              tags = ["ci", "failure"]
+
+          print(json.dumps({
+              "v": 2,
+              "type": "call",
+              "title": title,
+              "name": "GitHub Actions",
+              "message": message,
+              "about": f"{os.environ['REPO']} {conclusion}",
+              "source": "github-actions",
+              "priority": priority,
+              "tags": tags,
+              "timestamp": int(time.time() * 1000),
+              "id": f"gha-{os.environ['RUN_ID']}",
+          }, separators=(",", ":")))
+          PY
+          )
+          curl --fail --silent --show-error --retry 3 --max-time 20 \
+            -H 'Content-Type: application/json' \
+            --data-binary "$ENVELOPE" \
+            "https://ntfy.sh/$NTFY_TOPIC"
