@@ -1437,6 +1437,12 @@ function padSelectors(scope) {
 }
 function compactTablet(scope) {
   return `
+${scope} .wfc{overflow-wrap:break-word}
+${scope} .wfc .row{flex-wrap:wrap!important}
+${scope} .wfc .links{flex-wrap:wrap!important;min-width:0!important}
+${scope} .wfc .nav{flex-wrap:wrap!important}
+${scope} .wfc .stat{min-width:0!important;white-space:normal!important}
+${scope} .wfc .split>*{min-width:0!important}
 ${scope} .wfc .g4{grid-template-columns:1fr 1fr!important}
 ${scope} .wfc [style*="grid-template-columns:repeat(4"]{grid-template-columns:1fr 1fr!important}
 ${scope} .wfc .split{grid-template-columns:1fr!important}
@@ -1449,12 +1455,18 @@ ${padSelectors(scope)}{padding-left:22px!important;padding-right:22px!important}
 }
 function compactMobile(scope) {
   return `
-${scope} .wfc{font-size:14px}
+${scope} .wfc{font-size:14px;overflow-wrap:break-word}
 ${scope} .wfc .g2,${scope} .wfc .g3,${scope} .wfc .g4{grid-template-columns:1fr!important}
 ${scope} .wfc [style*="grid-template-columns"]{grid-template-columns:1fr!important}
 ${scope} .wfc [style*="display:flex"]{flex-wrap:wrap!important}
 ${scope} .wfc .split{grid-template-columns:1fr!important;min-height:0!important}
-${scope} .wfc .split>*{padding:0!important}
+${scope} .wfc .split>*{padding:0!important;min-width:0!important}
+${scope} .wfc .row{flex-wrap:wrap!important}
+${scope} .wfc .row>*{min-width:0}
+${scope} .wfc .links{flex-wrap:wrap!important;min-width:0!important}
+${scope} .wfc .nav{flex-wrap:wrap!important}
+${scope} .wfc .stat{min-width:0!important;flex:1 1 132px!important;white-space:normal!important;border-right:0!important}
+${scope} .wfc .input,${scope} .wfc .select,${scope} .wfc .textarea{min-width:0!important;max-width:100%!important}
 ${scope} .wfc .hero{padding:34px 4px!important}
 ${scope} .wfc .hero h1{font-size:31px!important;line-height:1.08!important}
 ${scope} .wfc .hero p{font-size:15px!important}
