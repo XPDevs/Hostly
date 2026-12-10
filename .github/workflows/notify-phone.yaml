@@ -7,7 +7,7 @@ on:
     workflows: ["CI", "pages-build-deployment"]
     types: [completed]
 
-# FIX 1: Group by the specific commit SHA so duplicates cancel each other out
+# Keep concurrency to cancel duplicates, but the script below does the heavy lifting
 concurrency:
   group: notify-${{ github.event.workflow_run.head_sha || github.sha }}
   cancel-in-progress: true
@@ -27,12 +27,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          
-          # FIX 2: Wait 15 seconds. This ensures that if 3 workflows were triggered, 
-          # the concurrency block above cancels 2 of them before we do anything.
-          echo "Waiting for concurrent runs to cancel..."
-          sleep 15
-
           if [ -z "${NTFY_TOPIC:-}" ]; then
             echo "NTFY_TOPIC secret is not set; skipping." >&2
             exit 0
@@ -62,27 +56,47 @@ jobs:
                   print(f"API Error: {e}", file=os.sys.stderr)
                   return {"workflow_runs": []}
           
-          # Wait up to 5 minutes for all workflows to finish
-          for attempt in range(30):
+          start_time = time.time()
+          last_run_id = 0
+          settle_time = 0
+
+          # We will poll the API for up to 10 minutes
+          while time.time() - start_time < 600:
               data = get_runs()
               runs = data.get("workflow_runs", [])
               
               active_runs = {}
               for r in runs:
                   name = r["name"]
+                  # Ignore this current notification workflow
                   if name == "Notify phone on updates":
                       continue
+                  # Keep only the latest run for each workflow name
                   if name not in active_runs or r["id"] > active_runs[name]["id"]:
                       active_runs[name] = r
               
               in_progress = False
-              for name, r in active_runs.items():
+              max_id = 0
+              for r in active_runs.values():
                   if r["status"] != "completed":
                       in_progress = True
-                      break
+                  if r["id"] > max_id:
+                      max_id = r["id"]
               
-              if not in_progress:
-                  break
+              if in_progress:
+                  # If something is running, reset the settle timer and keep waiting
+                  settle_time = 0
+              else:
+                  # If nothing is running, check if a new workflow just finished
+                  if max_id > last_run_id:
+                      settle_time = 0
+                      last_run_id = max_id
+                  else:
+                      # Nothing is running, and no new workflows have started.
+                      # Wait 30 seconds to ensure nothing else is queued up.
+                      settle_time += 10
+                      if settle_time >= 30:
+                          break
               
               time.sleep(10)
           
@@ -98,26 +112,26 @@ jobs:
                   failed.append(name)
                   run_url = r["html_url"]
           
-          # Generate conversational messages
+          # Build the conversational message
           if not active_runs:
               title = f"New update on {branch}"
               message = f"Someone just pushed a new commit ({sha[:7]}) to the {branch} branch. No automated workflows ran for this update."
               priority = 3
           elif not failed:
               title = f"All good on {branch}"
-              passed_text = ", ".join(passed)
+              passed_text = " and ".join(passed)
               message = f"The latest commit ({sha[:7]}) to the {branch} branch passed all checks. Everything is looking good. ({passed_text} succeeded)."
               priority = 3
           elif not passed:
               title = f"Issues on {branch}"
-              failed_text = ", ".join(failed)
+              failed_text = " and ".join(failed)
               message = f"Uh oh. The latest commit ({sha[:7]}) to the {branch} branch failed. Check it out here: {run_url} (Failed: {failed_text})."
               priority = 4
           else:
               title = f"Mixed results on {branch}"
-              passed_text = ", ".join(passed)
-              failed_text = ", ".join(failed)
-              message = f"Heads up! The latest commit ({sha[:7]}) to {branch} had some mixed results. {failed_text} failed, but {passed_text} passed. Check the details here: {run_url}"
+              passed_text = " and ".join(passed)
+              failed_text = " and ".join(failed)
+              message = f"Heads up! The latest commit ({sha[:7]}) to {branch} had mixed results. {failed_text} failed, but {passed_text} succeeded. Check the details here: {run_url}"
               priority = 4
           
           payload = {
