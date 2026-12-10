@@ -1,13 +1,17 @@
 {
-  "version": "3.4.0",
-  "build": "2026.12.09.1",
+  "version": "3.4.1",
+  "build": "2026.12.10.1",
   "channel": "stable",
-  "released": "2026-12-09",
+  "released": "2026-12-10",
   "notes": [
-    { "type": "new", "text": "Studio settings: one dialog for appearance, editor, site theme, language, export defaults and data" },
-    { "type": "new", "text": "Light, dark and system themes, compact density and reduced motion, with site fonts, radius, width and language saved in the project" },
-    { "type": "improved", "text": "Icons now label panel tabs, topbar buttons, menus, tools and the home page" },
-    { "type": "fixed", "text": "Dialogs are centred and scroll inside short windows and phones, so no footer or content is cut off" }
+    { "type": "new", "text": "Folder backups: choose a folder once and the studio writes a full library copy there while work changes" },
+    { "type": "new", "text": "Restore a backup file, and ask the browser to keep the library when space gets low" },
+    { "type": "new", "text": "Review mode shows the built site full screen with page controls, ready for a phone or tablet" },
+    { "type": "improved", "text": "Large photos are resized and converted to WebP before they enter the asset library" },
+    { "type": "improved", "text": "Paste an image from the clipboard straight onto the canvas" },
+    { "type": "improved", "text": "Undo history survives a reload for seven days" },
+    { "type": "improved", "text": "Fonts are served from this site, so no request goes to Google" },
+    { "type": "new", "text": "Home screen icons for iOS and Android, with a maskable icon" }
   ],
   "minVersion": "3.0.0"
 }

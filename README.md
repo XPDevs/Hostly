@@ -25,11 +25,11 @@ Version 3.4 adds a full Studio settings dialog with light, dark and system theme
 
 | Item | Detail |
 | --- | --- |
-| **Version** | 3.4.0 |
+| **Version** | 3.4.1 |
 | **Type** | Static browser app, no backend |
 | **Licence** | GNU General Public License, version 3 |
 | **Templates** | 276 complete sites across 49 categories |
-| **Blocks** | 337 in the registry |
+| **Blocks** | 382 in the registry |
 | **Library size** | 469 finished pages and 3,334 placed blocks |
 | **Studio+ actions** | 190 across 12 categories |
 | **Storage** | IndexedDB, with local storage fallback |
@@ -57,14 +57,15 @@ Everything the studio and this website can do, grouped by area. Every step runs 
 - Drag, resize from eight handles, hold Shift to resize proportionally, and edit text in place.
 - Smart guides, layout grid, marquee selection, Shift click multi-select, lock, hide and layer order.
 - Six alignment tools: left edges, centre horizontally, right edges, top edges, centre vertically and bottom edges.
-- Undo and redo, 80 steps of history, autosave in this browser and a status bar with the selection and history count.
+- Undo and redo, 80 steps of history, autosave in this browser and a status bar with the selection and history count. Undo history survives a reload for seven days.
+- Review mode shows the built site full screen with page controls, so a finished site can be checked on a phone or tablet.
 - Command palette (Ctrl K) that searches project, edit, view, site, file, theme and Studio+ actions, and every block.
 - Preview overlay at 1440, 1280, 834 and 390 pixels, with a page picker, refresh, open in a tab and print.
 - 20 keyboard shortcuts: Undo (Ctrl Z), Redo (Ctrl Y), command palette (Ctrl K), duplicate (Ctrl D), copy (Ctrl C), paste (Ctrl V), delete (Del), deselect (Esc), nudge one pixel (arrow keys), nudge ten pixels (Shift and arrow keys), bring forward (Ctrl ]), send backward (Ctrl [), preview (Ctrl Enter), download HTML (Ctrl S), download ZIP (Ctrl Shift S), close any panel (Esc), open template store (palette), run site check (palette), find and replace (Ctrl Shift F) and studio settings (Ctrl ,).
 
 ### Blocks, templates and components
 
-- 337 blocks in 17 insert categories: Layout, Text, Lists, Media, Shapes, Interactive, Forms, Tables, Components, Sections, Data, Commerce, Editorial, Blog, Academic, Trust and Semantic.
+- 382 blocks in 17 insert categories: Layout, Text, Lists, Media, Shapes, Interactive, Forms, Tables, Components, Sections, Data, Commerce, Editorial, Blog, Academic, Trust and Semantic.
 - Search blocks by name, with live thumbnails and a category filter.
 - 276 templates in 49 categories, each a real editable site rather than a picture.
 - Components: turn any selection into a reusable block, edit one copy and every copy on every page follows, and detach a copy to break the link.
@@ -106,6 +107,7 @@ Everything the studio and this website can do, grouped by area. Every step runs 
 ### Assets and media
 
 - Upload images, SVG and web fonts (WOFF, WOFF2, TTF, OTF), held in the browser database.
+- Large photos are resized to 1600 pixels and converted to WebP before they enter the library. Paste an image from the clipboard to add it to the canvas.
 - Asset library with file size, usage count, unused filter and delete.
 - Media list for the current page with alt text editing and image replacement.
 - Exports carry the image data itself, so a site never depends on a missing file.
@@ -182,6 +184,8 @@ Ten local tools in one dialog. Nothing is uploaded.
 - Project statistics, session activity, storage report and an autosave pause.
 - Project file backup, import and reset this page.
 - Storage in IndexedDB with a local storage fallback, a saved size meter and storage warnings.
+- Folder backups: choose a folder once and the studio writes a full library copy there while work changes. Restore a backup file to merge its websites and assets back.
+- A storage protection request, so the browser keeps the library when disk space gets low.
 
 ### Updates and offline use
 
@@ -213,7 +217,10 @@ Ten local tools in one dialog. Nothing is uploaded.
 - Landing page, template store, guide, site map, privacy policy, terms of service and a designed 404 page.
 - Clean addresses without `.html`, with redirect rules for Netlify, Cloudflare Pages and Vercel, and a fallback router.
 - Shared four column footer and a site map of every public page, guide chapter and legal page.
-- Installable app manifest, theme colour, icons and security headers.
+- Installable app manifest, theme colour and security headers.
+- Home screen icons for iOS and Android, including a maskable icon.
+- Fonts are served from this site. No request goes to a Google font service.
+- Exported pages carry the font files as data, so a downloaded or published site also loads no remote font.
 - Privacy and terms pages written for this project.
 
 ### Licence and source
@@ -261,7 +268,7 @@ These are captures of the running studio in a desktop browser, not mockups. The 
 3. Start from a blank canvas or choose one of the 276 templates.
 4. Edit the page, preview it at desktop, tablet and mobile widths, then export the files.
 
-It works from a folder, a static host or a USB stick. Keep the files together: the store needs `js/studio-data.js`, `js/studio-content.js` and `js/studio-templates.js`, while the studio also loads the remaining `js/studio-*.js` files. Stylesheets live in `css/`, scripts in `js/` and the app icon in `assets/`.
+It works from a folder, a static host or a USB stick. Keep the files together: the store needs `js/studio-data.js`, `js/studio-content.js` and `js/studio-templates.js`, while the studio also loads the remaining `js/studio-*.js` files. Stylesheets live in `css/`, scripts in `js/`, and the fonts and app icons in `assets/`.
 
 ## Project structure
 
@@ -284,7 +291,8 @@ It works from a folder, a static host or a USB stick. Keep the files together: t
 | `css/guide.css` | Guide layout, sidebar, contents, legal pages, site map and print styles |
 | `css/site-footer.css` | Shared four-column footer used across the site |
 | `js/guide.js` | Guide search, active section tracking, pager and keyboard shortcuts |
-| `js/studio-data.js` | Shared block registry (337 blocks), templates, theme tokens and the renderer used by the studio, store and exports |
+| `js/studio-data.js` | Shared block registry (382 blocks), templates, theme tokens and the renderer used by the studio, store and exports |
+| `js/studio-fonts.js` | Generated font data that exported pages carry inline, built by `npm run fonts` |
 | `js/studio-content.js` | Extra blocks, templates and colour themes |
 | `js/studio-templates.js` | 180 generated sector templates: 24 sectors by page format, each with its own palette, copy and 1 to 4 pages |
 | `js/studio-more.js` | Folders, tags, bulk actions, named versions, size report, weight panel and publish checklist |
@@ -294,6 +302,12 @@ It works from a folder, a static host or a USB stick. Keep the files together: t
 | `js/studio-pro.js` | Publishing studio: blog posts, store settings, form endpoints, site search, audits and a handoff report |
 | `js/studio-responsive.js` | Desktop, tablet and mobile overrides with live preview and exported media rules |
 | `js/studio-update.js` | Version and service worker update detection |
+| `js/studio-backup.js` | Folder backups, backup restore, storage protection and undo history that survives a reload |
+| `css/fonts.css` | Local Inter, Bricolage Grotesque and JetBrains Mono font faces |
+
+### Tests
+
+Run `npm install` once, then `npm test`. Playwright starts a local server, opens the studio in Chromium and checks the landing page, a blank project, block add and undo, the project file, review mode, undo after a reload, image resizing and the backup controls.
 
 ### Hosting and configuration
 
@@ -316,14 +330,18 @@ It works from a folder, a static host or a USB stick. Keep the files together: t
 | --- | --- |
 | `assets/favicon.svg` | Site favicon, logo mark and installable app icon: the dark rounded square with the white WebForge W |
 | `assets/screenshots/` | Desktop captures of the dashboard, library, editor, store, guide, publishing and responsive views, plus the landing hero image |
+| `assets/fonts/` | WOFF2 font files served from this site instead of a font service |
+| `assets/apple-touch-icon.png`, `assets/icon-*.png` | Home screen icons for iOS and Android |
 | `tools/host.html` | Standalone preview helper for HTML snippets |
+| `tests/` | Playwright browser smoke tests for the studio, review mode, undo recovery and image resizing |
+| `package.json` | Test dependency and the `npm test` script |
 
 ## Building a site
 
 ### Editor
 
 - **Canvas** — a positioned editing surface for each page. Select, drag, resize and layer blocks directly on the page.
-- **Blocks** — 337 reusable elements, from headings and grids to dashboards, menus, booking forms, tables, charts, galleries, academic sections, product cards, site search, countdowns and carousels.
+- **Blocks** — 382 reusable elements, from headings and grids to dashboards, menus, booking forms, tables, charts, galleries, academic sections, product cards, site search, countdowns and carousels.
 - **Layers** — reorder, lock, hide and protect elements without hunting on the canvas.
 - **Inspector** — edit layout, typography, spacing, colour, borders, effects and per-breakpoint overrides.
 - **Pages, theme and assets** — manage page addresses, menus, the brand palette, design tokens and imported images in one place.
@@ -350,7 +368,7 @@ Every template is data, not a screenshot. The store previews and the studio canv
 
 - **276 templates** across **49 categories**.
 - **469 finished pages** and **3,334 blocks** in use.
-- **337 blocks** in the registry.
+- **382 blocks** in the registry.
 - Templates are starting points: they become a new project and leave your existing websites alone.
 
 ### Responsive rules
@@ -459,7 +477,7 @@ The same model is written into exported websites: when a site uses its fallback 
 | **Is anything uploaded?** | No. There is no WebForge application server, database or account. |
 | **Do I need an account?** | No. |
 | **Is there analytics or tracking?** | No analytics, advertising, session recording or tracking pixels. |
-| **What leaves the browser?** | The Google Fonts stylesheet, links you follow, and content or form endpoints you add yourself. |
+| **What leaves the browser?** | Links you follow, and content or form endpoints you add yourself. The fonts are served from this site. |
 | **What happens to form data?** | It posts only to the endpoint you configure. The studio does not store it. |
 | **What happens to checkout?** | It hands off to the payment link you provide. The studio does not process payments. |
 
@@ -470,7 +488,7 @@ See [Privacy Policy](privacy.html) and [Terms of Service](terms.html) for the fu
 ### Honest limits
 
 - This is a manual builder, not a hosted platform.
-- There is no server-side rendering, built-in payment processing, user accounts or automatic image optimisation.
+- There is no server-side rendering, built-in payment processing, user accounts or automatic responsive image sets.
 - Store checkout hands off to a payment link you provide.
 - A page whose content is drawn by JavaScript at runtime cannot be imported as editable blocks until it is exported as rendered HTML.
 - Clean URLs need a host that rewrites requests, or the included fallback router. A plain `file://` folder keeps `.html` links.
@@ -484,7 +502,7 @@ On load, when the tab becomes visible after six hours, every six hours, when the
 
 ### Publishing a release
 
-1. Change `<meta name="wf-version" content="3.4.0">` in `index.html`.
+1. Change `<meta name="wf-version" content="3.4.1">` in `index.html`.
 2. Change `version`, `build`, `released` and `notes` in `updates.json`.
 
 Keep the files static; no server code is involved. Opening from `file://` reports local mode instead of trying to fetch.

@@ -1,0 +1,64 @@
+const { test, expect } = require('@playwright/test');
+
+const READY = () => window.__wfReady === true;
+
+test.describe('WebForge Studio smoke', () => {
+  test('landing page loads without uncaught errors', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+
+    await page.goto('/');
+    await expect(page).toHaveTitle(/WebForge/);
+    await page.waitForFunction(READY, null, { timeout: 30000 });
+    await expect(page.locator('#home')).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test('a blank project opens from the new query', async ({ page }) => {
+    await page.goto('/?new');
+    await page.waitForFunction(READY, null, { timeout: 30000 });
+    await page.waitForFunction(() => typeof state !== 'undefined' && state.pages.length >= 1, null, { timeout: 30000 });
+
+    const project = await page.evaluate(() => ({
+      editing: document.body.classList.contains('editing'),
+      pages: state.pages.length,
+      blocks: state.pages.reduce((n, p) => n + p.els.length, 0)
+    }));
+
+    expect(project.editing).toBe(true);
+    expect(project.pages).toBe(1);
+    expect(project.blocks).toBe(0);
+  });
+
+  test('adding a block makes a history step and undo removes it', async ({ page }) => {
+    await page.goto('/?new');
+    await page.waitForFunction(READY, null, { timeout: 30000 });
+    await page.waitForFunction(() => typeof state !== 'undefined' && state.pages.length === 1, null, { timeout: 30000 });
+
+    const historyBefore = await page.evaluate(() => hist.length);
+
+    await page.evaluate(() => { addEl('h2', { text: 'Smoke test' }); });
+    await expect.poll(() => page.evaluate(() => state.els.length)).toBe(1);
+    expect(await page.evaluate(() => state.els[0].text)).toBe('Smoke test');
+
+    const historyAfter = await page.evaluate(() => hist.length);
+    expect(historyAfter).toBeGreaterThan(historyBefore);
+
+    await page.evaluate(() => document.body.focus());
+    await page.keyboard.press('Control+z');
+    await expect.poll(() => page.evaluate(() => state.els.length)).toBe(0);
+  });
+
+  test('the project JSON has a name and pages', async ({ page }) => {
+    await page.goto('/?new');
+    await page.waitForFunction(READY, null, { timeout: 30000 });
+    await page.waitForFunction(() => typeof state !== 'undefined' && state.pages.length === 1, null, { timeout: 30000 });
+
+    const project = await page.evaluate(() => JSON.parse(projectJson()));
+    expect(typeof project.name).toBe('string');
+    expect(project.name.length).toBeGreaterThan(0);
+    expect(Array.isArray(project.pages)).toBe(true);
+    expect(project.pages.length).toBeGreaterThan(0);
+    expect(Array.isArray(project.pages[0].els)).toBe(true);
+  });
+});

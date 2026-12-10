@@ -1,10 +1,10 @@
-/* WebForge Studio service worker, v14.
+/* WebForge Studio service worker, v15.
    Offline-first for the studio files, network-first for pages and updates.json.
    Clean navigation paths (/index, /store, /guide, /privacy, /terms, /sitemap)
    resolve to the real .html files so the address bar never has to show the
    extension. */
 
-const CACHE = 'webforge-v14';
+const CACHE = 'webforge-v15';
 const CORE = [
   './index.html',
   './store.html',
@@ -17,6 +17,7 @@ const CORE = [
   './js/guide.js',
   './404.html',
   './js/studio-data.js',
+  './js/studio-fonts.js',
   './js/studio-content.js',
   './js/studio-templates.js',
   './js/studio-more.js',
@@ -26,6 +27,12 @@ const CORE = [
   './js/studio-pro.js',
   './js/studio-responsive.js',
   './js/studio-update.js',
+  './js/studio-backup.js',
+  './css/fonts.css',
+  './assets/fonts/inter.woff2',
+  './assets/fonts/bricolage-grotesque.woff2',
+  './assets/fonts/jetbrains-mono.woff2',
+  './assets/apple-touch-icon.png',
   './updates.json',
   './manifest.webmanifest',
   './assets/favicon.svg'
