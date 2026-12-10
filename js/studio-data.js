@@ -29,6 +29,12 @@ const len=v=>{const t=String(v==null?'':v).trim();if(!t)return '';return t.split
 const bdval=v=>{const t=String(v==null?'':v).trim();if(!t)return '';return t.replace(/^(\d+(?:\.\d+)?)(?![\w%.])\s*/,'$1px ').replace(/\s+/g,' ').trim()};
 const fillBox=e=>{const h=e&&e.h;return (typeof h==='number'||/^\d+(?:\.\d+)?$/.test(String(h==null?'':h)))?'height:100%;':''};
 
+/* A button block paints the button, not a box behind it. The colour and
+   surface fields move to the button itself, so a custom colour is never
+   overruled by the site accent. */
+const BTN_TYPES={button:1,buttonGhost:1,buttonGroup:1};
+const BTN_SKIN_DECL=/^(color|background|border|border-(top|right|bottom|left)|border-radius|box-shadow|padding):/;
+
 function cs(e){
   const s=[];
   if(e.ff&&e.ff!=='inherit')s.push('font-family:'+e.ff);
@@ -90,6 +96,24 @@ function cs(e){
   if(e.ppe)s.push('pointer-events:'+e.ppe);
   if(e.usel)s.push('user-select:'+e.usel);
   if(e.css)s.push(e.css.replace(/\n/g,';'));
+  return s.filter(d=>!(BTN_TYPES[e.type]&&BTN_SKIN_DECL.test(d))).join(';');
+}
+function btnCS(e){
+  if(!e||!BTN_TYPES[e.type])return '';
+  const s=[];
+  if(e.col)s.push('color:'+e.col);
+  if(e.nobg)s.push('background:transparent');
+  else if(e.gr)s.push('background:'+e.gr);
+  else if(e.bg){s.push('background:'+e.bg);s.push('border-color:'+e.bg)}
+  if(e.pad)s.push('padding:'+len(e.pad));
+  if(e.pt||e.pr||e.pb||e.pl)s.push(`padding:${len(e.pt)||'0'} ${len(e.pr)||'0'} ${len(e.pb)||'0'} ${len(e.pl)||'0'}`);
+  if(e.brc)s.push('border-radius:'+len(e.brc));else if(e.br)s.push('border-radius:'+e.br+'px');
+  if(e.bs)s.push('box-shadow:'+e.bs);
+  if(e.bd)s.push('border:'+bdval(e.bd));
+  if(e.bt)s.push('border-top:'+bdval(e.bt));
+  if(e.bright)s.push('border-right:'+bdval(e.bright));
+  if(e.bb)s.push('border-bottom:'+bdval(e.bb));
+  if(e.bleft)s.push('border-left:'+bdval(e.bleft));
   return s.join(';');
 }
 const S=(e,cls,inner)=>`<div class="wfc"><section class="${cls||''}" style="${fillBox(e)}${cs(e)}">${inner}</section></div>`;
@@ -225,9 +249,9 @@ REG.videoCard={cat:'Media',tag:'div',ic:'VCD',lb:'Video card',d:{w:420,h:'auto',
 REG.imageText={cat:'Media',tag:'div',ic:'IMG',lb:'Image and text',d:{w:880,h:'auto',text:'Designed to be read\nA short paragraph that sits beside an image and explains the idea in plain words.',src:'https://picsum.photos/seed/side17/900/700'},html:e=>{const l=(e.text||'Designed to be read\nA short paragraph.').split('\n');return D(e,'split',`<div class="media"><img src="${e.src||'https://picsum.photos/seed/side17/900/700'}" alt=""></div><div class="pad" style="display:flex;flex-direction:column;justify-content:center"><h3 style="font-size:24px;margin-bottom:8px">${l[0]}</h3><p class="muted fs14">${l[1]||''}</p></div>`)}};
 
 /* Interactive */
-REG.button={cat:'Interactive',tag:'button',ic:'BTN',lb:'Button',d:{w:180,h:'auto',text:'Get started',href:'#'},html:e=>D(e,'',`<a class="btn" href="${e.href||'#'}">${e.text||'Get started'}</a>`)};
-REG.buttonGhost={cat:'Interactive',tag:'button',ic:'BTG',lb:'Ghost button',d:{w:180,h:'auto',text:'Read the docs',href:'#'},html:e=>D(e,'',`<a class="btn ghost" href="${e.href||'#'}">${e.text||'Read the docs'}</a>`)};
-REG.buttonGroup={cat:'Interactive',tag:'div',ic:'BTG',lb:'Button pair',d:{w:400,h:'auto',text:'Start free|Talk to sales'},html:e=>{const p=split(e,'Start free|Talk to sales');return D(e,'row wrap gap8',`<a class="btn" href="#">${p[0].trim()}</a><a class="btn ghost" href="#">${(p[1]||'Learn more').trim()}</a>`)}};
+REG.button={cat:'Interactive',tag:'button',ic:'BTN',lb:'Button',d:{w:180,h:'auto',text:'Get started',href:'#'},html:e=>D(e,'',`<a class="btn" href="${e.href||'#'}" style="${btnCS(e)}">${e.text||'Get started'}</a>`)};
+REG.buttonGhost={cat:'Interactive',tag:'button',ic:'BTG',lb:'Ghost button',d:{w:180,h:'auto',text:'Read the docs',href:'#'},html:e=>D(e,'',`<a class="btn ghost" href="${e.href||'#'}" style="${btnCS(e)}">${e.text||'Read the docs'}</a>`)};
+REG.buttonGroup={cat:'Interactive',tag:'div',ic:'BTG',lb:'Button pair',d:{w:400,h:'auto',text:'Start free|Talk to sales'},html:e=>{const p=split(e,'Start free|Talk to sales');return D(e,'row wrap gap8',`<a class="btn" href="#" style="${btnCS(e)}">${p[0].trim()}</a><a class="btn ghost" href="#" style="${btnCS(e)}">${(p[1]||'Learn more').trim()}</a>`)}};
 REG.link={cat:'Interactive',tag:'a',ic:'LNK',lb:'Text link',d:{w:260,h:'auto',text:'View the changelog',href:'#'},html:e=>D(e,'',`<a href="${e.href||'#'}" style="font-weight:600;font-size:14px">${e.text||'View the changelog'}</a>`)};
 REG.linkArrow={cat:'Interactive',tag:'a',ic:'ARR',lb:'Arrow link',d:{w:260,h:'auto',text:'Explore the platform',href:'#'},html:e=>D(e,'',`<a href="${e.href||'#'}" style="font-weight:600;font-size:14px;text-decoration:none;display:inline-flex;gap:7px;align-items:center">${e.text||'Explore the platform'}<span style="font-size:15px">&rarr;</span></a>`)};
 REG.accordion={cat:'Interactive',tag:'details',ic:'ACC',lb:'Accordion',d:{w:560,h:'auto',text:'How does billing work\nYou are billed monthly and can cancel at any time.'},html:e=>{const l=(e.text||'How does billing work\nYou are billed monthly and can cancel at any time.').split('\n');return D(e,'',`<details class="acc" open><summary>${l[0]}</summary><p>${l.slice(1).join(' ')}</p></details>`)}};
@@ -363,7 +387,7 @@ REG.productDetail={cat:'Commerce',tag:'div',ic:'PDT',lb:'Product detail',d:{w:92
 REG.priceTag={cat:'Commerce',tag:'div',ic:'PRT',lb:'Price tag',d:{w:200,h:'auto',text:'$148'},html:e=>D(e,'',`<div class="row" style="align-items:flex-end;gap:8px"><span class="price">${e.text||'$148'}</span><span class="tiny" style="text-decoration:line-through;margin-bottom:4px">$190</span><span class="badge bad">Sale</span></div>`)};
 REG.cartRow={cat:'Commerce',tag:'div',ic:'CRT',lb:'Cart row',d:{w:560,h:'auto',text:'Canvas tote, Natural, One size, 1, 38'},html:e=>{const p=split(e,'Canvas tote, Natural, One size, 1, 38');return D(e,'row',`<div style="width:52px;height:62px;border-radius:6px;overflow:hidden;background:var(--wf-tint);flex-shrink:0"><img src="https://picsum.photos/seed/cart91/120/150" alt="" style="width:100%;height:100%;object-fit:cover"></div><div class="flex1"><p class="w600 fs13">${(p[0]||'').trim()}</p><p class="tiny">${(p[1]||'').trim()}, ${(p[2]||'').trim()}</p></div><div class="row gap12"><span class="tiny">Qty ${(p[3]||'1').trim()}</span><span class="w600 fs13">$${(p[4]||'38').trim()}</span></div>`)}};
 REG.checkoutSummary={cat:'Commerce',tag:'div',ic:'CHK',lb:'Checkout summary',d:{w:380,h:'auto',text:'Order summary'},html:e=>D(e,'card',`<h4 style="font-size:15px;margin-bottom:12px">${e.text||'Order summary'}</h4><div class="col gap8 fs13"><div class="row between"><span class="muted">Subtotal</span><span>$184.00</span></div><div class="row between"><span class="muted">Shipping</span><span>Free</span></div><div class="row between"><span class="muted">Tax</span><span>$14.72</span></div></div><hr class="hr" style="margin:12px 0"><div class="row between"><b class="fs14">Total</b><b class="fs14">$198.72</b></div><a class="btn wide mt12" href="#">Checkout</a>`)};
-REG.reviewStars={cat:'Commerce',tag:'div',ic:'RVS',lb:'Review summary',d:{w:420,h:'auto',text:'4.8 out of 5, 148 reviews'},html:e=>D(e,'row',`<div style="text-align:center;padding-right:16px;border-right:1px solid var(--wf-line)"><div class="kpi">4.8</div><div class="stars" style="font-size:11px">&starf;&starf;&starf;&starf;&starf;</div></div><div class="flex1"><div class="col gap6">${[5,4,3,2,1].map((n,i)=>`<div class="row gap8"><span class="tiny" style="width:8px">${n}</span><div class="progress"><i style="width:${[82,12,4,1,1][i]}%"></i></div><span class="tiny" style="width:26px;text-align:right">${[82,12,4,1,1][i]}%</span></div>`).join('')}</div></div>`)};
+REG.reviewStars={cat:'Commerce',tag:'div',ic:'RVS',lb:'Review summary',d:{w:420,h:'auto',text:'4.8 out of 5, 148 reviews'},html:e=>{const text=String(e.text||'4.8 out of 5, 148 reviews');const m=text.match(/[\d.]+/);const score=m?m[0]:text;const rest=m?text.replace(m[0],'').replace(/^[\s,]+/,'').trim():'';return D(e,'row',`<div style="text-align:center;padding-right:16px;border-right:1px solid var(--wf-line)"><div class="kpi">${esc(score)}</div><div class="stars" style="font-size:11px">&starf;&starf;&starf;&starf;&starf;</div>${rest?`<div class="tiny" style="margin-top:3px">${esc(rest)}</div>`:''}</div><div class="flex1"><div class="col gap6">${[5,4,3,2,1].map((n,i)=>`<div class="row gap8"><span class="tiny" style="width:8px">${n}</span><div class="progress"><i style="width:${[82,12,4,1,1][i]}%"></i></div><span class="tiny" style="width:26px;text-align:right">${[82,12,4,1,1][i]}%</span></div>`).join('')}</div></div>`)}};
 REG.sizePicker={cat:'Commerce',tag:'div',ic:'SIZ',lb:'Size picker',d:{w:320,h:'auto',text:'XS|S|M|L|XL'},html:e=>D(e,'',`<p class="label">Size</p><div class="row gap6">${split(e,'XS|S|M|L|XL').map((s,i)=>`<span class="tag" style="${i===2?'background:var(--wf-ink);color:#fff;border-color:var(--wf-ink)':''}">${s.trim()}</span>`).join('')}</div>`)};
 REG.colorPicker={cat:'Commerce',tag:'div',ic:'CLR',lb:'Colour picker',d:{w:280,h:'auto',text:'Colour'},html:e=>D(e,'',`<p class="label">${e.text||'Colour'}</p><div class="swatch-row">${['#101318','#e8e1d5','#7c8a6b','#2f5bea','#c02b2b'].map(c=>`<i style="background:${c}"></i>`).join('')}</div>`)};
 REG.shippingInfo={cat:'Commerce',tag:'div',ic:'SHP',lb:'Shipping info',d:{w:440,h:'auto',text:'Free shipping over 75|Dispatched in one working day|Thirty day returns'},html:e=>D(e,'col gap8',split(e,'Free shipping over 75|Dispatched in one working day|Thirty day returns').map(t=>`<div class="row gap8"><span class="badge ok">&#10003;</span><span class="fs13">${t.trim()}</span></div>`).join(''))};

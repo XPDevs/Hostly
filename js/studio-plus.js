@@ -743,6 +743,7 @@
     function () {
       var el = requireEl(); if (!el) return;
       el.col = state.theme.accent;
+      el.forceCol = true;
       commitUI('Text set to the accent colour');
     });
 
@@ -751,6 +752,7 @@
       var el = requireEl(); if (!el) return;
       el.bg = state.theme.accent;
       el.col = '#ffffff';
+      el.forceCol = true;
       commitUI('Accent fill applied');
     });
 
@@ -766,6 +768,7 @@
       var el = requireEl(); if (!el) return;
       el.bg = shade(state.theme.accent, 0.22);
       el.col = '#ffffff';
+      el.forceCol = true;
       commitUI('Shaded background applied');
     });
 
@@ -773,6 +776,7 @@
     function () {
       var el = requireEl(); if (!el) return;
       el.col = state.theme.mu || '#6d7480';
+      el.forceCol = true;
       commitUI('Muted text colour applied');
     });
 
@@ -857,6 +861,7 @@
       var el = requireEl(); if (!el) return;
       if (!isHex(el.col) || !isHex(el.bg)) return toastMsg('Set both a text and a background colour first');
       var fg = el.col; el.col = el.bg; el.bg = fg;
+      el.forceCol = !!String(el.col || '').trim();
       commitUI('Colours swapped');
     });
 
