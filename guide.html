@@ -49,7 +49,7 @@
       <input id="docSearch" type="search" placeholder="Search the guide" aria-label="Search the guide" aria-controls="searchResults" autocomplete="off" spellcheck="false">
       <span class="slash" aria-hidden="true">/</span>
     </div>
-    <a class="doc-cta" href="index?new=1">
+    <a class="doc-cta" href="studio?new=1">
       Open the studio
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
     </a>
@@ -584,7 +584,7 @@
           <p>Every navigation block should have a current-page state. The exported runtime can mark the active link from the current route, so visitors can see where they are.</p>
 
           <h2 id="clean-urls">Clean URLs</h2>
-          <p>The studio uses clean addresses in its own navigation: <code>index</code>, <code>store</code> and <code>guide</code>, not <code>index.html</code>, <code>store.html</code> and <code>guide.html</code>. The files on disk still have the extension; the address people see does not.</p>
+          <p>The app uses clean addresses in its own navigation: <code>index</code>, <code>studio</code>, <code>store</code> and <code>guide</code>, not <code>index.html</code>, <code>studio.html</code>, <code>store.html</code> and <code>guide.html</code>. The files on disk still have the extension; the address people see does not. The studio keeps its own file name and adds a numbered route, such as <code>studio.html#/project/2/page/3</code>, so a reload always returns to the same page.</p>
           <p>For a static site, clean URLs need one of three things:</p>
           <ol>
             <li><strong>A host with pretty URLs</strong> — Netlify, Cloudflare Pages and Vercel can serve <code>/about</code> from <code>about.html</code>.</li>
@@ -1074,7 +1074,7 @@
     <ul class="toc-list" id="pageToc"></ul>
     <div class="toc-empty" id="tocEmpty">Choose a chapter to see its sections.</div>
     <div class="toc-foot">
-      <a href="index">Open WebForge Studio</a><br>
+      <a href="studio">Open WebForge Studio</a><br>
       Current build: documentation for 3.4.
     </div>
   </aside>
@@ -1092,7 +1092,7 @@
         <ul>
           <li><a href="index">Websites</a></li>
           <li><a href="store">Templates</a></li>
-          <li><a href="index?view=studio">Studio</a></li>
+          <li><a href="studio">Studio</a></li>
           <li><a href="guide">Guide</a></li>
         </ul>
       </div>

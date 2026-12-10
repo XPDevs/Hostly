@@ -5,7 +5,7 @@ const READY = () => window.__wfReady === true;
 test.describe('Style tab, per element', () => {
   test.beforeEach(async ({ page }) => {
     await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
-    await page.goto('/?new');
+    await page.goto('/studio.html?new');
     await page.waitForFunction(READY, null, { timeout: 30000 });
     await page.waitForFunction(() => typeof state !== 'undefined' && state.pages.length >= 1, null, { timeout: 30000 });
   });

@@ -3,19 +3,26 @@ const { test, expect } = require('@playwright/test');
 const READY = () => window.__wfReady === true;
 
 test.describe('WebForge Studio smoke', () => {
-  test('landing page loads without uncaught errors', async ({ page }) => {
+  test('the dashboard loads without uncaught errors', async ({ page }) => {
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
 
     await page.goto('/');
-    await expect(page).toHaveTitle(/WebForge/);
-    await page.waitForFunction(READY, null, { timeout: 30000 });
-    await expect(page.locator('#home')).toBeVisible();
+    await expect(page).toHaveTitle(/your websites/i);
+    await expect(page.locator('#title')).toHaveText('Your websites');
+    await expect(page.locator('#empty')).toBeVisible();
     expect(errors).toEqual([]);
   });
 
+  test('the studio opens at its own address', async ({ page }) => {
+    await page.goto('/studio.html');
+    await page.waitForFunction(READY, null, { timeout: 30000 });
+    await expect(page.locator('#home')).toBeVisible();
+    await expect(page).toHaveURL(/studio\.html$/);
+  });
+
   test('a blank project opens from the new query', async ({ page }) => {
-    await page.goto('/?new');
+    await page.goto('/studio.html?new');
     await page.waitForFunction(READY, null, { timeout: 30000 });
     await page.waitForFunction(() => typeof state !== 'undefined' && state.pages.length >= 1, null, { timeout: 30000 });
 
@@ -31,7 +38,7 @@ test.describe('WebForge Studio smoke', () => {
   });
 
   test('adding a block makes a history step and undo removes it', async ({ page }) => {
-    await page.goto('/?new');
+    await page.goto('/studio.html?new');
     await page.waitForFunction(READY, null, { timeout: 30000 });
     await page.waitForFunction(() => typeof state !== 'undefined' && state.pages.length === 1, null, { timeout: 30000 });
 
@@ -50,7 +57,7 @@ test.describe('WebForge Studio smoke', () => {
   });
 
   test('the project JSON has a name and pages', async ({ page }) => {
-    await page.goto('/?new');
+    await page.goto('/studio.html?new');
     await page.waitForFunction(READY, null, { timeout: 30000 });
     await page.waitForFunction(() => typeof state !== 'undefined' && state.pages.length === 1, null, { timeout: 30000 });
 

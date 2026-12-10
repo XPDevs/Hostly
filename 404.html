@@ -220,7 +220,7 @@
       <div id="loading" class="loading"><span class="spinner" aria-hidden="true"></span><span id="loadingText">Looking for this page…</span></div>
       <div id="content" class="hide">
         <div class="actions">
-          <a class="btn primary" href="index" data-app-link="index">Open the studio</a>
+          <a class="btn primary" href="studio" data-app-link="studio">Open the studio</a>
           <a class="btn" href="store" data-app-link="store">Browse templates</a>
           <a class="btn" href="guide" data-app-link="guide">Read the guide</a>
         </div>
@@ -248,7 +248,7 @@
         <ul>
           <li><a href="index" data-app-link="index">Websites</a></li>
           <li><a href="store" data-app-link="store">Templates</a></li>
-          <li><a href="index?view=studio" data-app-link="index">Studio</a></li>
+          <li><a href="studio" data-app-link="studio">Studio</a></li>
           <li><a href="guide" data-app-link="guide">Guide</a></li>
         </ul>
       </div>
@@ -293,7 +293,7 @@
 (function () {
   'use strict';
 
-  var pages = { index: 'index.html', store: 'store.html', guide: 'guide.html', privacy: 'privacy.html', terms: 'terms.html', sitemap: 'sitemap.html' };
+  var pages = { index: 'index.html', studio: 'studio.html', store: 'store.html', guide: 'guide.html', privacy: 'privacy.html', terms: 'terms.html', sitemap: 'sitemap.html' };
   var path = location.pathname.replace(/\/+$/, '');
   var last = path.split('/').pop() || '';
   var name = last.replace(/\.html?$/i, '');

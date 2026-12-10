@@ -266,9 +266,11 @@ These are captures of the running studio in a desktop browser, not mockups. The 
 ## Quick start
 
 1. Download or clone this folder.
-2. Open `index.html` in a modern browser, or serve the folder with any static server and visit `/`.
-3. Start from a blank canvas or choose one of the 276 templates.
+2. Open `index.html` in a modern browser, or serve the folder with any static server and visit `/`. The dashboard lists your websites.
+3. Open the studio, then start from a blank canvas or choose one of the 276 templates.
 4. Edit the page, preview it at desktop, tablet and mobile widths, then export the files.
+
+Each website and each page has a small number that stays the same. Open one directly with `studio.html#/project/2` or `studio.html#/project/2/page/3`. The studio shows the current address in the browser bar, so you can copy it and return later. The dashboard uses the same links.
 
 It works from a folder, a static host or a USB stick. Keep the files together: the store needs `js/studio-data.js`, `js/studio-content.js` and `js/studio-templates.js`, while the studio also loads the remaining `js/studio-*.js` files. Stylesheets live in `css/`, scripts in `js/`, and the fonts and app icons in `assets/`.
 
@@ -278,7 +280,8 @@ It works from a folder, a static host or a USB stick. Keep the files together: t
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Landing page and the complete studio: dashboard, editor, tablet and mobile versions, site check, history and updates |
+| `index.html` | Dashboard: every saved website with its number and a direct link to each page |
+| `studio.html` | The complete studio: editor, pages, tablet and mobile versions, site check, history and updates |
 | `store.html` | Standalone template store with 276 complete websites, live previews and filters |
 | `guide.html` | Desktop-first documentation site with search, chapter sidebar, in-page contents and print styles |
 | `sitemap.html` | HTML site map listing every public page, guide chapter and legal page |
@@ -456,6 +459,7 @@ App navigation uses clean addresses, not file extensions:
 | Clean address | File on disk |
 | --- | --- |
 | `/index` | `index.html` |
+| `/studio` | `studio.html` |
 | `/store` | `store.html` |
 | `/guide` | `guide.html` |
 | `/privacy` | `privacy.html` |
@@ -466,7 +470,7 @@ How it works:
 
 1. On a static host, `_redirects`, `netlify.toml` or `vercel.json` serves the matching file.
 2. On a host without rewrite support, `404.html` contains a small router that loads the requested page file, keeps the clean address and refuses unknown or path-traversal requests.
-3. A direct `.html` visit is rewritten to the clean address in the browser without a reload.
+3. The studio keeps `studio.html` in its own address, so a reload always works. The store and guide rewrite a direct `.html` visit to the clean address without a reload.
 4. Opening the folder with `file://` keeps normal file links, because a file URL has no server to rewrite.
 
 The same model is written into exported websites: when a site uses its fallback router, `/about` loads `about.html`, while the files remain readable and uploadable anywhere.
