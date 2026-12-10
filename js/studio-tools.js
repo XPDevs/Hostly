@@ -292,7 +292,7 @@
 
   /* ---------- code editor ---------- */
   function openCode() {
-    var o = sheet('wfCode', 'Code editor', 'Write the CSS and tags that travel with the exported site. Nothing runs in the studio.', true);
+    var o = sheet('wfCode', 'Code editor', 'Write CSS, head tags and JavaScript for the exported site. Scripts run in Preview and in the export.', true);
     var page = curPage();
     bodyOf(o).innerHTML =
       '<div class="tabs-mini" id="codeTabs">' +
@@ -300,6 +300,27 @@
         '<button type="button" data-code="head">Head tags</button>' +
         '<button type="button" data-code="script">Body script</button>' +
         '<button type="button" data-code="pagecss">Page CSS</button>' +
+      '</div>' +
+      '<div class="tool-row" id="codeJsRow" style="display:none;margin-bottom:10px">' +
+        '<select class="fin" id="codeFn" aria-label="Add a ready function" style="max-width:250px">' +
+          '<option value="">Add a ready function...</option>' +
+          '<optgroup label="Element actions">' +
+            '<option value="scroll">On click, scroll to a block</option>' +
+            '<option value="show">On click, show a block</option>' +
+            '<option value="hide">On click, hide a block</option>' +
+            '<option value="toggle">On click, show or hide a block</option>' +
+            '<option value="text">On click, change the text in a block</option>' +
+            '<option value="copy">On click, copy the text in a block</option>' +
+          '</optgroup>' +
+          '<optgroup label="Page helpers">' +
+            '<option value="year">Put the current year in a block</option>' +
+            '<option value="smooth">Smooth scroll for # links</option>' +
+            '<option value="reveal">Fade blocks in on scroll</option>' +
+          '</optgroup>' +
+        '</select>' +
+        '<select class="fin" id="codeTarget" aria-label="Target block" style="max-width:230px"></select>' +
+        '<button type="button" class="btn sm" id="codeUpload">Upload .js</button>' +
+        '<input type="file" id="codeFile" accept=".js,.mjs,text/javascript,application/javascript" hidden>' +
       '</div>' +
       '<div class="code-wrap"><textarea class="code-input" id="codeArea" spellcheck="false"></textarea></div>' +
       '<div class="tool-row"><span class="tiny" id="codeNote">CSS applies to every page and is placed after the theme.</span><span class="tiny" id="codeCount"></span></div>';
@@ -317,13 +338,76 @@
       if (key === 'script') state.meta.script = val;
       if (key === 'pagecss') { var p = curPage(); if (p) p.css = val; }
     }
+    function blockList() {
+      return (typeof state !== 'undefined' && state.els) ? state.els : [];
+    }
+    function selectedBlockId() {
+      try {
+        var el = typeof selected === 'function' ? selected() : null;
+        return el && el.id ? el.id : '';
+      } catch (e) { return ''; }
+    }
+    function blockLabel(el) {
+      var name = el.name || (typeof REG !== 'undefined' && REG[el.type] && REG[el.type].lb) || el.type || 'Block';
+      return name + ' · ' + el.id;
+    }
+    function fillTargets() {
+      var sel = id('codeTarget'); if (!sel) return;
+      var chosen = sel.value;
+      var rows = ['<option value="">Target block...</option>'];
+      blockList().forEach(function (el) {
+        if (!el || !el.id) return;
+        rows.push('<option value="' + esc(el.id) + '">' + esc(blockLabel(el)) + '</option>');
+      });
+      sel.innerHTML = rows.join('');
+      if (chosen) sel.value = chosen;
+    }
+    function ref(v) {
+      var safe = String(v || 'YOUR-ELEMENT-ID').replace(/["\\]/g, '');
+      return 'document.querySelector(\'[data-wf-id="' + safe + '"]\')';
+    }
+    function snippet(kind, trigger, target) {
+      var elementKinds = ['scroll', 'show', 'hide', 'toggle', 'text', 'copy', 'year'];
+      var note = '';
+      if (elementKinds.indexOf(kind) >= 0) {
+        if (!trigger) note += '// Select a block in the studio first, or replace YOUR-ELEMENT-ID.\n';
+        if (!target) note += '// Choose a target block, or replace YOUR-ELEMENT-ID.\n';
+      }
+      var g = ref(trigger), t = ref(target);
+      if (kind === 'scroll') return note + 'var trigger = ' + g + ';\nvar target = ' + t + ';\nif (trigger && target) {\n  trigger.addEventListener("click", function (event) {\n    event.preventDefault();\n    target.scrollIntoView({ behavior: "smooth", block: "start" });\n  });\n}\n';
+      if (kind === 'show') return note + 'var trigger = ' + g + ';\nvar target = ' + t + ';\nif (trigger && target) {\n  trigger.addEventListener("click", function () { target.style.display = ""; });\n}\n';
+      if (kind === 'hide') return note + 'var trigger = ' + g + ';\nvar target = ' + t + ';\nif (trigger && target) {\n  trigger.addEventListener("click", function () { target.style.display = "none"; });\n}\n';
+      if (kind === 'toggle') return note + 'var trigger = ' + g + ';\nvar target = ' + t + ';\nif (trigger && target) {\n  trigger.addEventListener("click", function () {\n    target.style.display = target.style.display === "none" ? "" : "none";\n  });\n}\n';
+      if (kind === 'text') return note + 'var trigger = ' + g + ';\nvar target = ' + t + ';\nif (trigger && target) {\n  trigger.addEventListener("click", function () {\n    var label = target.querySelector("h1, h2, h3, button, a") || target;\n    label.textContent = "New text";\n  });\n}\n';
+      if (kind === 'copy') return note + 'var trigger = ' + g + ';\nvar target = ' + t + ';\nif (trigger && target && navigator.clipboard) {\n  trigger.addEventListener("click", function () {\n    navigator.clipboard.writeText(target.innerText).catch(function () {});\n  });\n}\n';
+      if (kind === 'year') return note + 'var target = ' + t + ';\nif (target) target.textContent = new Date().getFullYear();\n';
+      if (kind === 'smooth') return 'document.querySelectorAll(\'a[href^="#"]\').forEach(function (link) {\n  link.addEventListener("click", function (event) {\n    var name = link.getAttribute("href");\n    if (!name || name === "#") return;\n    var section = document.querySelector(name);\n    if (!section) return;\n    event.preventDefault();\n    section.scrollIntoView({ behavior: "smooth", block: "start" });\n  });\n});\n';
+      if (kind === 'reveal') return 'var blocks = document.querySelectorAll("[data-wf-id]");\nblocks.forEach(function (block) {\n  block.style.opacity = "0";\n  block.style.transition = "opacity .6s ease";\n});\nif ("IntersectionObserver" in window) {\n  var watcher = new IntersectionObserver(function (entries) {\n    entries.forEach(function (entry) {\n      if (entry.isIntersecting) {\n        entry.target.style.opacity = "1";\n        watcher.unobserve(entry.target);\n      }\n    });\n  });\n  blocks.forEach(function (block) { watcher.observe(block); });\n} else {\n  blocks.forEach(function (block) { block.style.opacity = "1"; });\n}\n';
+      return '';
+    }
+    function insertCode(code) {
+      if (!code) return;
+      var s = area.selectionStart || 0, e2 = area.selectionEnd || 0;
+      var before = area.value.slice(0, s), after = area.value.slice(e2);
+      var text = code;
+      if (before && !/\n$/.test(before)) text = '\n\n' + text;
+      if (after && !/^\n/.test(after)) text += '\n';
+      area.value = before + text + after;
+      area.selectionStart = area.selectionEnd = (before + text).length;
+      write('script', area.value);
+      id('codeCount').textContent = area.value.length + ' characters';
+      save();
+      area.focus();
+    }
     function load(key) {
       which = key;
       area.value = read(key);
       id('codeCount').textContent = area.value.length + ' characters';
+      id('codeJsRow').style.display = key === 'script' ? 'flex' : 'none';
+      if (key === 'script') fillTargets();
       id('codeNote').textContent = key === 'css' ? 'CSS applies to every page and is placed after the theme.'
         : key === 'head' ? 'Head tags are added to every exported page. Meta tags, extra fonts or verification tags fit here.'
-        : key === 'script' ? 'The script runs at the end of every exported page. It is your own code and is not executed in the studio.'
+        : key === 'script' ? 'The script runs at the end of every exported page and in Preview. It does not run on the studio canvas.'
         : 'Page CSS applies to the current page only, after the site CSS.';
     }
     function check() {
@@ -342,6 +426,34 @@
       write(which, area.value);
       id('codeCount').textContent = area.value.length + ' characters';
       save();
+    });
+    id('codeFn').addEventListener('change', function () {
+      var kind = this.value;
+      if (!kind) return;
+      var needsTarget = ['scroll', 'show', 'hide', 'toggle', 'text', 'copy', 'year'].indexOf(kind) >= 0;
+      var target = needsTarget ? id('codeTarget').value : '';
+      insertCode(snippet(kind, selectedBlockId(), target));
+      this.value = '';
+      notify('Function added to the body script');
+    });
+    id('codeUpload').addEventListener('click', function () { id('codeFile').click(); });
+    id('codeFile').addEventListener('change', function () {
+      var file = this.files && this.files[0];
+      this.value = '';
+      if (!file) return;
+      if (file.size > 300 * 1024) { notify('That file is too large. Keep the script under 300 KB.'); return; }
+      var reader = new FileReader();
+      reader.onload = function () {
+        var text = String(reader.result || '');
+        if (/<\/script/i.test(text)) {
+          text = text.replace(/<\/script/gi, '<\\/script');
+          notify('The closing script tag was escaped for the export');
+        }
+        insertCode('/* ' + file.name.replace(/\*\//g, '') + ' */\n' + text);
+        notify(file.name + ' added to the body script');
+      };
+      reader.onerror = function () { notify('That file could not be read'); };
+      reader.readAsText(file);
     });
     area.addEventListener('keydown', function (ev) {
       if (ev.key === 'Tab') {

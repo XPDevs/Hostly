@@ -69,6 +69,11 @@ svg{display:block}
 @media (max-width:900px){.page-switch{display:none}}
 .save-state{font-size:10px;color:var(--li);padding-left:7px;display:flex;align-items:center;gap:5px}
 .save-state b{width:5px;height:5px;border-radius:50%;background:var(--ok);display:inline-block}
+.save-wrap{position:relative;flex-shrink:0}
+.save-tip{position:absolute;left:50%;top:36px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:10.5px;font-weight:600;line-height:1.25;padding:7px 9px;border-radius:5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .16s;z-index:60;box-shadow:var(--sh2)}
+.save-tip.show{opacity:1}
+html[data-ui-theme="dark"] .save-tip{color:#101318}
+.icon-btn.saved{border-color:var(--ok);color:var(--ok)}
 .tb-space{flex:1}
 .cmdk{display:flex;align-items:center;gap:8px;height:30px;padding:0 8px 0 10px;border:1px solid var(--line);border-radius:7px;background:var(--sf2);color:var(--mu);font-size:12px;min-width:210px;transition:.15s}
 .cmdk:hover{border-color:var(--line2);background:#fff;color:var(--ink)}
@@ -1478,6 +1483,12 @@ html[data-ui-theme="dark"] .set-theme .shot i[data-light]{background:#f2f4f8}
     <input id="projName" class="proj-name" value="Untitled project" spellcheck="false" aria-label="Project name">
     <div class="save-state"><b></b><span id="saveState">Saved locally</span></div>
   </div>
+  <div class="save-wrap">
+    <button class="icon-btn" id="saveBtn" type="button" title="Save now, Ctrl S" aria-label="Save now">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+    </button>
+    <div class="save-tip" id="saveTip" role="status" aria-live="polite">Autosave is on</div>
+  </div>
   <div class="page-switch" title="Switch page">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11l5 5v11H4z"/><path d="M8 12h8M8 16h5"/></svg>
     <select id="pageSelect" aria-label="Current page"></select>
@@ -1515,6 +1526,7 @@ html[data-ui-theme="dark"] .set-theme .shot i[data-light]{background:#f2f4f8}
       <button type="button" role="menuitem" data-tbact="search"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search actions <span class="kbd">Ctrl K</span></button>
       <button type="button" role="menuitem" data-tbact="review"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Review this site</button>
       <hr>
+      <button type="button" role="menuitem" data-tbact="code"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6"/><path d="M16 6l5 6-5 6"/></svg>Code and scripts</button>
       <button type="button" role="menuitem" data-tbact="settings"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Studio settings</button>
       <button type="button" role="menuitem" data-tbact="shortcuts"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h8"/></svg>Keyboard shortcuts</button>
       <button type="button" role="menuitem" data-tbact="about"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>About WebForge Studio</button>
@@ -2371,6 +2383,20 @@ function save(now){
     $('saveState').textContent='Saved locally';
   };
   now?write():saveTimer=setTimeout(write,650);
+}
+function showSaveTip(message){
+  const tip=$('saveTip');if(!tip)return;
+  tip.textContent=message;
+  tip.classList.add('show');
+  clearTimeout(showSaveTip._t);
+  showSaveTip._t=setTimeout(()=>tip.classList.remove('show'),3200);
+}
+function saveNow(){
+  save(true);
+  const ok=$('saveState').textContent!=='Not saved';
+  showSaveTip(ok?'Saved. Autosave is on':'Could not save. Export a copy.');
+  const btn=$('saveBtn');
+  if(ok&&btn){btn.classList.add('saved');setTimeout(()=>btn.classList.remove('saved'),1100)}
 }
 function applyProject(d){
   if(!d)return false;
@@ -4484,6 +4510,7 @@ function initMenus(){
     else if(act==='templates')$('tplBtn').click();
     else if(act==='search')openPalette();
     else if(act==='review')openReview();
+    else if(act==='code'&&window.WFTools)WFTools.code();
     else if(act==='shortcuts')openModal('m-shortcuts');
     else if(act==='settings')openSettings();
     else if(act==='about')openModal('m-about');
@@ -4514,6 +4541,7 @@ const ACTIONS=[
   {g:'Project',l:'Import project file',k:'',r:()=>window.WFImport?WFImport.openProject():importProject()},
   {g:'Project',l:'Import an HTML website',k:'',r:()=>window.WFImport?WFImport.openHtml():importProject()},
   {g:'Project',l:'Download project file',k:'',r:()=>$('dlJson').click()},
+  {g:'Project',l:'Save the website now',k:'Ctrl S',r:saveNow},
   {g:'Project',l:'Stack layers into a page',k:'',r:stackAll},
   {g:'Edit',l:'Find and replace across the site',k:'Ctrl Shift F',r:()=>{openModal('m-find');setTimeout(()=>$('findQ').focus(),60)}},
   {g:'Edit',l:'Save selection as a component',k:'',r:()=>{const b=$('compCreate');if(b)b.click()}},
@@ -4614,12 +4642,13 @@ function importProject(){
 }
 
 /* Keyboard */
-const SHORTCUTS=[['Undo','Ctrl','Z'],['Redo','Ctrl','Y'],['Command palette','Ctrl','K'],['Duplicate','Ctrl','D'],['Copy','Ctrl','C'],['Paste','Ctrl','V'],['Delete selection','Del'],['Deselect','Esc'],['Nudge by one pixel','Arrow keys'],['Nudge by ten pixels','Shift','Arrow keys'],['Bring forward','Ctrl',']'],['Send backward','Ctrl','['],['Preview','Ctrl','Enter'],['Download HTML','Ctrl','S'],['Download ZIP','Ctrl','Shift','S'],['Close any panel','Esc'],['Open template store','Palette'],['Run site check','Palette'],['Find and replace','Ctrl','Shift F'],['Studio settings','Ctrl',',']];
+const SHORTCUTS=[['Undo','Ctrl','Z'],['Redo','Ctrl','Y'],['Command palette','Ctrl','K'],['Duplicate','Ctrl','D'],['Copy','Ctrl','C'],['Paste','Ctrl','V'],['Delete selection','Del'],['Deselect','Esc'],['Nudge by one pixel','Arrow keys'],['Nudge by ten pixels','Shift','Arrow keys'],['Bring forward','Ctrl',']'],['Send backward','Ctrl','['],['Preview','Ctrl','Enter'],['Save the website','Ctrl','S'],['Download ZIP','Ctrl','Shift','S'],['Close any panel','Esc'],['Open template store','Palette'],['Run site check','Palette'],['Find and replace','Ctrl','Shift F'],['Studio settings','Ctrl',',']];
 function initKeys(){
   $('shortcutList').innerHTML=SHORTCUTS.map(s=>`<div class="shortcut-row"><span>${s[0]}</span><div class="keys">${s.slice(1).map(k=>`<span class="kbd">${k}</span>`).join('')}</div></div>`).join('');
   document.addEventListener('keydown',e=>{
     const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
     const meta=e.ctrlKey||e.metaKey;
+    if(meta&&e.key.toLowerCase()==='s'){e.preventDefault();if(e.shiftKey)$('dlZip').click();else saveNow();return}
     if(e.key==='Escape'){
       if($('palette').classList.contains('open')){closePalette();return}
       if($('preview').classList.contains('open')){$('preview').classList.remove('open');return}
@@ -4644,8 +4673,6 @@ function initKeys(){
       else if(k==='d'){e.preventDefault();if(state.sel)dupSelection()}
       else if(k==='c'){e.preventDefault();copySel()}
       else if(k==='v'){e.preventDefault();pasteSel()}
-      else if(k==='s'&&e.shiftKey){e.preventDefault();$('dlZip').click()}
-      else if(k==='s'){e.preventDefault();download(slug()+'.html',buildHtml(),'text/html');toast('HTML file downloaded')}
       else if(k==='enter'){e.preventDefault();openPreview()}
       else if(k===']'){e.preventDefault();orderLayer('up')}
       else if(k==='['){e.preventDefault();orderLayer('down')}
@@ -4819,7 +4846,6 @@ function initApp(){
   const tips=['Tip, hold Shift while resizing to scale proportionally.','Tip, press Ctrl K to insert any of the '+total+' elements.','Tip, switch to Tablet or Mobile to set a version for that screen only.','Tip, the preview shows the real exported site at four device widths.','Tip, the website list keeps every project in this browser.','Tip, a ZIP export includes a sitemap, robots file and your project backup.','Tip, the Check tab reviews titles, alt text, contrast and links.'];
   let ti=0;setInterval(()=>{ti=(ti+1)%tips.length;$('statusTip').textContent=tips[ti]},9000);
   window.addEventListener('beforeunload',()=>save(true));
-  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s')e.preventDefault()});
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='f'){e.preventDefault();openModal('m-find');setTimeout(()=>$('findQ').focus(),60)}});
   if(!state.els.length)commit();
   else commit();
@@ -5275,6 +5301,7 @@ function initHome(){
   $('brandHome').addEventListener('click',showHome);
   $('brandHome').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showHome()}});
   $('homeBtn').addEventListener('click',showHome);
+  $('saveBtn').addEventListener('click',saveNow);
   $('tplBtn').addEventListener('click',openStore);
   $('homeTpl').addEventListener('click',ev=>{
     const a=ev.target.closest('[data-qtpl]');if(!a)return;

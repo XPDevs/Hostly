@@ -58,10 +58,11 @@ Everything the studio and this website can do, grouped by area. Every step runs 
 - Smart guides, layout grid, marquee selection, Shift click multi-select, lock, hide and layer order.
 - Six alignment tools: left edges, centre horizontally, right edges, top edges, centre vertically and bottom edges.
 - Undo and redo, 80 steps of history, autosave in this browser and a status bar with the selection and history count. Undo history survives a reload for seven days.
+- Save icon in the top bar and Ctrl S save the website at once, without a download. A short note under the icon confirms the save and says autosave is on, then fades away after a few seconds.
 - Review mode shows the built site full screen with page controls, so a finished site can be checked on a phone or tablet.
 - Command palette (Ctrl K) that searches project, edit, view, site, file, theme and Studio+ actions, and every block.
 - Preview overlay at 1440, 1280, 834 and 390 pixels, with a page picker, refresh, open in a tab and print.
-- 20 keyboard shortcuts: Undo (Ctrl Z), Redo (Ctrl Y), command palette (Ctrl K), duplicate (Ctrl D), copy (Ctrl C), paste (Ctrl V), delete (Del), deselect (Esc), nudge one pixel (arrow keys), nudge ten pixels (Shift and arrow keys), bring forward (Ctrl ]), send backward (Ctrl [), preview (Ctrl Enter), download HTML (Ctrl S), download ZIP (Ctrl Shift S), close any panel (Esc), open template store (palette), run site check (palette), find and replace (Ctrl Shift F) and studio settings (Ctrl ,).
+- 20 keyboard shortcuts: Undo (Ctrl Z), Redo (Ctrl Y), command palette (Ctrl K), duplicate (Ctrl D), copy (Ctrl C), paste (Ctrl V), delete (Del), deselect (Esc), nudge one pixel (arrow keys), nudge ten pixels (Shift and arrow keys), bring forward (Ctrl ]), send backward (Ctrl [), preview (Ctrl Enter), save the website (Ctrl S), download ZIP (Ctrl Shift S), close any panel (Esc), open template store (palette), run site check (palette), find and replace (Ctrl Shift F) and studio settings (Ctrl ,).
 
 ### Blocks, templates and components
 
@@ -70,6 +71,7 @@ Everything the studio and this website can do, grouped by area. Every step runs 
 - 276 templates in 49 categories, each a real editable site rather than a picture.
 - Components: turn any selection into a reusable block, edit one copy and every copy on every page follows, and detach a copy to break the link.
 - Block type switcher and a per block custom CSS field.
+- Code editor for site CSS, head tags, page CSS and a body script. Upload a .js file or add a ready function for a block: scroll to, show, hide, toggle, change text, copy text, current year, smooth links and reveal on scroll.
 
 ### Style inspector
 
