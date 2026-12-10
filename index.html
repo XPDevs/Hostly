@@ -208,6 +208,7 @@ select.fin{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 #canvas.has-els #hint{display:none}
 .cel{position:absolute;cursor:move;min-width:24px;min-height:14px;outline:none}
 .cel.locked{cursor:default}
+.cel-content.wf-col *{color:inherit!important}
 .cel:hover>.ring{opacity:1}
 .ring{position:absolute;inset:-1px;border:1px solid var(--ab);border-radius:2px;pointer-events:none;opacity:0;z-index:8;transition:opacity .1s}
 .cel.sel>.ring{opacity:1;border-color:var(--ac);border-width:calc(2px / var(--wfc-zoom,1))}
@@ -2639,6 +2640,7 @@ function render(){
     }else{
       content.style.cssText='width:100%;height:100%;overflow:hidden;pointer-events:none;'+(sc!==1?'zoom:'+sc:'');
     }
+    if(el.forceCol&&el.col){content.style.color=el.col;content.classList.add('wf-col')}
     content.dataset.fit=el.fit||'stretch';
     try{content.innerHTML=SD.fitImages((REG[el.type]?.html||(x=>`<div class="wfc">${esc(x.text||'')}</div>`))(el),el);}
     catch(err){content.innerHTML='<div class="wfc" style="padding:10px;color:#c02b2b;font-size:12px">This element needs a value.</div>';}
@@ -3112,7 +3114,7 @@ const SECTIONS=[
   {t:'Custom CSS',open:false,f:[{k:'css',l:'Declarations',ty:'area',ph:'letter-spacing:.02em;\ntext-wrap:balance;'}]}
 ];
 let styleClip=null;
-const STYLE_KEYS=['ff','fs','fw','col','gr','bg','nobg','pad','br','bd','bs','mxw','lh','ls','ta','op','tf','fi','tr','bm','an','ov','fsi','tdu','tds','css','m','pt','pr','pb','pl','minh','maxh','miw','dis','gap','ai','jc','fdir','gcols','pos','top','right','bottom','left','bt','bright','bb','bleft','brc','obf','obp','asp','cur','tsh','bf','cp','tt','ws','wb','cols','lst','ppe','usel','fit','scPct'];
+const STYLE_KEYS=['ff','fs','fw','col','forceCol','gr','bg','nobg','pad','br','bd','bs','mxw','lh','ls','ta','op','tf','fi','tr','bm','an','ov','fsi','tdu','tds','css','m','pt','pr','pb','pl','minh','maxh','miw','dis','gap','ai','jc','fdir','gcols','pos','top','right','bottom','left','bt','bright','bb','bleft','brc','obf','obp','asp','cur','tsh','bf','cp','tt','ws','wb','cols','lst','ppe','usel','fit','scPct'];
 function elementStyleSet(el){const o={};STYLE_KEYS.forEach(k=>{if(el[k]!==undefined&&el[k]!=='')o[k]=el[k]});return o}
 function copyElementStyle(){const el=selected();if(!el)return toast('Select an element first');styleClip=elementStyleSet(el);toast('Style copied')}
 function pasteElementStyle(){
@@ -3235,6 +3237,7 @@ function applyProp(k,val,node){
     const m=compById(el.comp);
     if(m){
       m.el[k]=val;
+      if(k==='col')m.el.forceCol=!!String(val||'').trim();
       persistComponent(m);
       if(k==='fs'||k==='op'||k==='br'){const out=document.querySelector(`[data-out="${k}"]`);if(out)out.textContent=val+(k==='op'?'%':'px')}
       clearTimeout(applyProp._t);applyProp._t=setTimeout(()=>commit(),700);
@@ -3245,6 +3248,7 @@ function applyProp(k,val,node){
   else if(['x','y','w','zidx','fs','op','br','scPct'].includes(k)){el[k]=parseInt(val);if(isNaN(el[k]))el[k]=0}
   else if(['visible','locked','fsi','tdu','tds','nobg'].includes(k)){el[k]=!!val}
   else if(k==='name'){el.name=val}
+  else if(k==='col'){el.col=val;el.forceCol=!!String(val||'').trim()}
   else el[k]=val;
   if(k==='visible'||k==='locked'||k==='name'){render();renderLayers();commit();}
   else{render();renderLayers()}
