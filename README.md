@@ -9,6 +9,7 @@ Version 3.4 adds a full Studio settings dialog with light, dark and system theme
 ## Contents
 
 - [At a glance](#at-a-glance)
+- [Features](#features)
 - [Screenshots](#screenshots)
 - [Quick start](#quick-start)
 - [Project structure](#project-structure)
@@ -17,6 +18,7 @@ Version 3.4 adds a full Studio settings dialog with light, dark and system theme
 - [Clean URLs and hosting](#clean-urls-and-hosting)
 - [Storage, privacy and limits](#storage-privacy-and-limits)
 - [Updates and releases](#updates-and-releases)
+- [Licence](#licence)
 - [Credits](#credits)
 
 ## At a glance
@@ -25,6 +27,7 @@ Version 3.4 adds a full Studio settings dialog with light, dark and system theme
 | --- | --- |
 | **Version** | 3.4.0 |
 | **Type** | Static browser app, no backend |
+| **Licence** | GNU General Public License, version 3 |
 | **Templates** | 276 complete sites across 49 categories |
 | **Blocks** | 337 in the registry |
 | **Library size** | 469 finished pages and 3,334 placed blocks |
@@ -32,6 +35,192 @@ Version 3.4 adds a full Studio settings dialog with light, dark and system theme
 | **Storage** | IndexedDB, with local storage fallback |
 | **Account required** | No |
 | **Export formats** | ZIP package, one routed HTML file, project JSON |
+
+## Features
+
+Everything the studio and this website can do, grouped by area. Every step runs in your browser unless it says otherwise.
+
+### Getting started
+
+- Landing page with the studio tour, live project facts, status panel, featured templates, tool cards, ownership comparison, sector browser, what's new and FAQ.
+- Start a blank website, open one of 276 templates, load the four page college project, or import a project file.
+- Install the site as an app and use it offline.
+- Website library with search, folders, tags, status filters (All, Drafts, In review, Ready), sorting (last edited, date created, name, most pages, most blocks), grid or list view and live thumbnails.
+- Bulk actions: export several websites as one ZIP, move them to a folder, add a tag, mark as ready and delete.
+- Duplicate a website and keep the original.
+- Welcome screen, About dialog and a confirm dialog that asks for a name when a step needs one.
+
+### Editor and canvas
+
+- Desktop 1280, tablet 834 and mobile 390 canvases.
+- Zoom out, zoom in, actual size and fit to screen.
+- Drag, resize from eight handles, hold Shift to resize proportionally, and edit text in place.
+- Smart guides, layout grid, marquee selection, Shift click multi-select, lock, hide and layer order.
+- Six alignment tools: left edges, centre horizontally, right edges, top edges, centre vertically and bottom edges.
+- Undo and redo, 80 steps of history, autosave in this browser and a status bar with the selection and history count.
+- Command palette (Ctrl K) that searches project, edit, view, site, file, theme and Studio+ actions, and every block.
+- Preview overlay at 1440, 1280, 834 and 390 pixels, with a page picker, refresh, open in a tab and print.
+- 20 keyboard shortcuts: Undo (Ctrl Z), Redo (Ctrl Y), command palette (Ctrl K), duplicate (Ctrl D), copy (Ctrl C), paste (Ctrl V), delete (Del), deselect (Esc), nudge one pixel (arrow keys), nudge ten pixels (Shift and arrow keys), bring forward (Ctrl ]), send backward (Ctrl [), preview (Ctrl Enter), download HTML (Ctrl S), download ZIP (Ctrl Shift S), close any panel (Esc), open template store (palette), run site check (palette), find and replace (Ctrl Shift F) and studio settings (Ctrl ,).
+
+### Blocks, templates and components
+
+- 337 blocks in 17 insert categories: Layout, Text, Lists, Media, Shapes, Interactive, Forms, Tables, Components, Sections, Data, Commerce, Editorial, Blog, Academic, Trust and Semantic.
+- Search blocks by name, with live thumbnails and a category filter.
+- 276 templates in 49 categories, each a real editable site rather than a picture.
+- Components: turn any selection into a reusable block, edit one copy and every copy on every page follows, and detach a copy to break the link.
+- Block type switcher and a per block custom CSS field.
+
+### Style inspector
+
+- Position and size, and element sizing with Stretch, Scale, Reflow and Crop, with content scale from 35 to 300 percent.
+- Layer name, visibility and lock.
+- Content: text, media address, alt text, link target, link to a page and placeholder text.
+- Typography: 12 fonts, size, weight, alignment, line height, letter spacing, case, wrapping, text shadow, italic, underline and strikethrough.
+- Colour and surface, spacing, border, corners and shadow.
+- Layout and flow: display, gap, flex, alignment, grid, aspect ratio, image fit and position, minimum and maximum size, overflow, position and offsets.
+- Effects: transform, filter, transition, backdrop blur, clip path, blend mode, entrance animation and cursor.
+- Copy style, paste style, reset style, centre on canvas, duplicate and delete.
+- Multi-select tools: align left, centre and right, align top, lock, unlock, duplicate all and delete all.
+- Tablet and mobile overrides for every block: hide, order, width, space above, alignment and custom CSS, with reset.
+
+### Pages and navigation
+
+- New page, duplicate, rename, reorder with Up and Down, delete and a page list.
+- Page name, address slug, title and description, with a search result preview and a social card preview.
+- Per page language, theme colour, social image, favicon, author, organisation, version, date and notes.
+- Find and replace across text, links, alt text, titles, descriptions and custom code, with match case and replace every result.
+- Load the college project, print every page and print the page list.
+- Clean addresses such as `/about` that work from a folder or any static host.
+- Custom head tags, site CSS and page CSS.
+
+### Theme and design tokens
+
+- Accent colour with eight palettes, a colour picker and a hex field.
+- Type pairing presets.
+- Page background colour and background image.
+- Corner radius and content width sliders.
+- Brand palette: ink, muted, line and tint.
+- Design tokens: spacing unit, shadow, button radius and custom tokens, exported as CSS variables.
+- Style presets, saved from the current theme and applied again.
+
+### Assets and media
+
+- Upload images, SVG and web fonts (WOFF, WOFF2, TTF, OTF), held in the browser database.
+- Asset library with file size, usage count, unused filter and delete.
+- Media list for the current page with alt text editing and image replacement.
+- Exports carry the image data itself, so a site never depends on a missing file.
+
+### Site check
+
+- Audit score ring that updates as you edit.
+- Run checks, fix titles in one action and a list of results.
+- Checks for missing titles and descriptions, heading order, alt text, links, forms and page weight.
+
+### Studio+ actions (190 in 12 groups)
+
+Open the panel with Alt P, the Studio+ button or the command palette. Search all 190 actions and read the report each one returns.
+
+- **Layout (24):** Align left edge, Centre horizontally, Align right edge, Align to the top, Centre vertically, Align to the bottom, Distribute horizontally, Distribute vertically, Tidy the whole page, Arrange as a row, Arrange as a column, Swap with the next block, Snap everything to the 8px grid, Make full width, Match the widest block, Rewrite the layer order, Centre every block, Equal block heights, Add space above, Close the gap above, Reset every position, Fit the 1200 pixel frame, Lock or unlock this block, Show or hide this block.
+- **Typography (28):** Increase the text size, Decrease the text size, Use the default size, Bold on or off, Italic on or off, Underline on or off, Strikethrough on or off, Uppercase, Lowercase, Title case, Sentence case, Tighten letter spacing, Loosen letter spacing, Tighten line height, Loosen line height, Normalise heading sizes, Strip formatting, Reading time report, Word count for this page, Set a reading measure, Use curly quotation marks, Fix double spaces, Use the heading font, Use the body font, Cycle the font weight, Cycle the text alignment, Highlight this text, Serif and sans toggle.
+- **Colour (17):** Colour the text with the accent, Fill with the accent, Tint the background, Shade the background, Use the muted text colour, Switch to a dark theme, Return to a light theme, Soften to a pastel theme, Use a single ink palette, Complement the accent, Try the next palette, Copy the colour value, Check text contrast, List every colour in the site, Swap text and background, Deepen a weak accent, Accent underline. Eight palettes: Forge blue, Forest, Clay, Plum, Ocean, Rose, Graphite and Citrus.
+- **Spacing (23):** Remove the padding, Small padding, Medium padding, Large padding, Square corners, Fully rounded corners, Add a one pixel border, Add a raised shadow, Set fifty percent opacity, Restore full opacity, Full width, Three quarter width, Half width, One third width, Wide 16 by 9 shape, Square 1 by 1 shape, Reset width and height, Grow by five percent, Shrink by five percent, Make a tall section, Frosted glass surface, Make it circular, Clear transforms and filters.
+- **Pages (17):** Page map, Duplicate this page, Move this page earlier, Move this page later, Rename this page, Remove empty pages, Merge the next page into this one, Split the page at this block, New page from this block, Repair internal links, Add a back to top link, Add a breadcrumb, Add a site footer, Create a 404 page, Add a contents list, Add a full page menu, Print the page list.
+- **Content (15):** Find and replace text, Find placeholder copy, Replace placeholder wording, Fill missing image descriptions, Replace empty links, Turn an email into a mail link, Turn a number into a call link, Remove empty blocks, Copy this block to every page, Content inventory, Export all the writing, Clear the selected text, Write today's date, Copy this block to the next page, Fill with neutral copy.
+- **SEO (12):** Fill every page title, Write missing descriptions, Use a real social image, Set the canonical address, Download the sitemap, Download a robots file, Add structured data, Heading outline, Search metadata audit, Set the page language, Word frequency report, Add social card tags.
+- **Accessibility (12):** Image description audit, Text contrast audit, Heading order audit, Link name audit, Form label audit, Check the page language, Add a skip link, Add visible focus styles, Landmark report, Table header audit, Reduce motion, Reading order report.
+- **Media (10):** List the images on this page, Replace the image source, Crop to fill the frame, Fit the whole image, Match the image proportions, Find unused uploaded assets, Make a favicon from the accent, Measure the image weight, Set a page background image, Export the image list.
+- **Export (14):** Download the site as one HTML file, Download a ZIP package, Download the project file, Download the writing as Markdown, Download the theme CSS variables, Download a small site script, Download the README, Download a web app manifest, Print the whole site, Copy the site HTML, Copy this page address, Download a diagnostics report, Download the theme file, Export the page list.
+- **Workflow (10):** Save now, Save a named version, Named versions, Compare with the first restore point, Pause or resume autosave, Project statistics, Session activity, Storage report, Duplicate this website, Keyboard shortcuts.
+- **Site (8):** Try the next font pairing, Try the next corner radius, Try the next content width, Try the next shadow depth, Desktop canvas, Tablet canvas, Mobile canvas, Preview the real site.
+
+### Studio tools
+
+Ten local tools in one dialog. Nothing is uploaded.
+
+- **Content packs:** 14 packs inserted as ordinary blocks: Homepage starter, Product launch, About page, Pricing page, FAQ page, Contact page, Blog index, Event page, Restaurant menu, Portfolio grid, Case study, Help centre, Team page and Newsletter landing.
+- **Content collections:** create a collection, add fields, add items in a table, delete entries and insert a list block.
+- **Code editor:** Site CSS, Head tags, Body script and Page CSS, with a brace check and apply.
+- **Motion timeline:** nine presets (Fade in, Slide up, Slide from the left, Slide from the right, Zoom in, Blur in, Pulse, Float and Slow spin), per block delay, duration and easing, a draggable track, play on the canvas and clear the page.
+- **SVG studio:** eight shapes (rect, circle, triangle, star, arrow, wave, blob and cross), size, fill, stroke, stroke width and corner controls, editable source, save to assets and place on the page.
+- **Image studio:** source from the library, a file or a web address; output width, crop shape, focus point, brightness, contrast, saturation and grey, a quarter turn rotation, reset, live preview, save to assets and place on the page.
+- **Languages:** a default language and extra languages with their own text, exported as one folder per language with shared layout and images.
+- **Form endpoints:** endpoint, method, subject line and return address for every form, with named fields and a hidden bot trap.
+- **Layout presets:** five presets (Full width stack, Narrow reading column, Wide margin, Two column grid and Editorial rhythm), save the current layout, apply and delete, up to 20 saved layouts.
+- **Deployment assistant:** GitHub Pages, Netlify, Cloudflare Pages, Vercel and any static host, with a domain field, a readiness checklist, numbered steps, the right config files in the ZIP, copy checklist and download deployment ZIP.
+
+### Publishing studio
+
+- **Overview:** page, block, post and form counts, recent writing and a list of what needs attention.
+- **Blog:** posts with title, address, date, author, tags, excerpt, cover image and body, reading time, live preview, live and draft states, publish and unpublish, delete, a journal title and intro, a blog rebuild that makes the index and article pages, and an RSS feed.
+- **Store:** currency (GBP, USD, EUR, CAD, AUD), checkout address, shipping and returns notes, product schema, a product table, CSV import and export, a product grid and a JSON download.
+- **Forms:** endpoint, method, submit label, success message, required fields and a hidden bot trap for every form, with a state badge.
+- **Search:** a local search block, a search index download and the list of indexed pages, with no service and no tracking.
+- **Audit:** SEO, accessibility, link, form and performance checks, a content inventory table, and a Markdown or JSON download.
+- **Handoff:** a publishing kit ZIP, a read only site file, handoff notes, a 1200 by 630 social card, starter Privacy, Terms and Accessibility pages, and rss.xml, sitemap.xml, _redirects and _headers.
+
+### Import
+
+- Project file importer from the dashboard, the Page tab, drag and drop and the command palette.
+- Accepts this studio's projects, older builds, a project wrapped in a `project` or `site` key, a template, `[type, props]` pairs, a single page or a list of projects.
+- Checks every page and block before it loads, keeps unknown block types as imported HTML, keeps page CSS and head tags, makes duplicate addresses unique and reports what changed.
+- HTML importer for one file or a whole site: each file becomes a page, one block per element by default, nested wrappers walked, internal links rewritten, and page styles collected and scoped.
+- Import options: one block per element, keep the page styles, link files as pages, keep scripts, add as a new website or replace this website. A replaced website keeps an undo point.
+
+### Export
+
+- Four formats: ZIP package, one routed website file, project file and separate files (HTML, styles.css and script.js).
+- Options: include the project file, include a README, single file site, fill the browser window, separate CSS and JS files, and reduce the file size.
+- Per format preview and copy, with the page count, element count and total size.
+- The ZIP includes one HTML file per page, tablet rules below 1024 pixels, mobile rules below 640 pixels, page CSS, robots.txt, sitemap.xml and a README.
+- The routed website file switches pages with hash addresses and works from a folder or a static host.
+
+### Versions, history and recovery
+
+- Every edit is a restore point in the session history.
+- Named versions with a name, save, list, compare, restore and delete, and 12 versions kept.
+- Version comparison shows added and removed pages, block counts, titles, descriptions, theme values and metadata.
+- Project statistics, session activity, storage report and an autosave pause.
+- Project file backup, import and reset this page.
+- Storage in IndexedDB with a local storage fallback, a saved size meter and storage warnings.
+
+### Updates and offline use
+
+- Update check on load, every six hours, when the tab returns after six hours, when the connection returns and from Check for updates.
+- Update available chip with the latest version, build, changelog, diagnostics, and reload and update.
+- Service worker that caches the studio, maps clean addresses, serves a custom offline page and supports skip waiting updates.
+- Install as an app from the top bar when the browser offers it.
+- A local file mode message when the studio runs from a folder.
+
+### Template store
+
+- 276 templates in 49 categories with live previews.
+- Search by name, use, style or block, with a `/` shortcut.
+- Sort by curated order, name, most pages, richest layout or newest first.
+- Category chips with counts.
+- Preview dialog with the template facts, Use this template and Keep browsing.
+- Counters for templates, categories, finished pages, blocks in use and editable content.
+- New blank website from the store.
+
+### Guide
+
+- 12 chapters: Start here, Your first site, The interface, Blocks and layout, Responsive design, Pages and navigation, Content and publishing, Design and media, SEO and quality, Export and publish, Importing work and Reference.
+- Search with a matching sections panel and a result count.
+- Chapter sidebar, in page contents, reading time, previous and next pager.
+- Scroll tracking, clean chapter addresses and print styles.
+
+### This website
+
+- Landing page, template store, guide, site map, privacy policy, terms of service and a designed 404 page.
+- Clean addresses without `.html`, with redirect rules for Netlify, Cloudflare Pages and Vercel, and a fallback router.
+- Shared four column footer and a site map of every public page, guide chapter and legal page.
+- Installable app manifest, theme colour, icons and security headers.
+- Privacy and terms pages written for this project.
+
+### Licence and source
+
+- GNU General Public License, version 3, in `LICENSE.md`.
+- You may run, study, change and share the studio, and share your changed versions.
+- The WebForge and XPDevs names and logos stay with XPDevs.
 
 ## Screenshots
 
@@ -298,9 +487,19 @@ On load, when the tab becomes visible after six hours, every six hours, when the
 
 Keep the files static; no server code is involved. Opening from `file://` reports local mode instead of trying to fetch.
 
+## Licence
+
+WebForge Studio is free software, licensed under the [GNU General Public License, version 3](LICENSE.md).
+
+You may run the studio for any purpose, study how it works, change it, share copies and share your changed versions. If you pass it on, keep the same licence and the copyright notices, and give the people who receive it the source code. You may charge a price for a copy, but you may not add terms that remove these rights.
+
+The licence covers copyright only. It does not give you the right to use the WebForge or XPDevs names or logos in a way that suggests XPDevs made, approved or supports your version. That is a separate matter from copyright.
+
+The websites you build and the files you export stay yours.
+
 ## Credits
 
-WebForge Studio is built by [XPDevs](https://xpdevs.github.io/) and is free to use. The app, guide, template store and exported sites all run without an account, a server or a build step.
+WebForge Studio is built by [XPDevs](https://xpdevs.github.io/) and is free software under the GNU GPL v3. The app, guide, template store and exported sites all run without an account, a server or a build step.
 
 - [XPDevs](https://xpdevs.github.io/)
 - [GitHub](https://github.com/XPDevs)
