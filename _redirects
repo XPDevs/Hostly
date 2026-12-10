@@ -4,6 +4,7 @@
 # 404.html automatically when a path does not match.
 
 /index       /index.html   200
+/dashboard   /dashboard.html 200
 /studio      /studio.html  200
 /store       /store.html   200
 /guide       /guide.html   200
@@ -11,6 +12,7 @@
 
 # Older shared links should land on the clean address instead of a redirect loop.
 /index.html  /index        301
+/dashboard.html /dashboard 301
 /studio.html /studio       301
 /store.html  /store        301
 /guide.html  /guide        301

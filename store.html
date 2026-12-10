@@ -52,7 +52,7 @@ img{display:block;max-width:100%}
 .btn[disabled]{opacity:.5;cursor:progress}
 
 /* header */
-.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{height:62px;display:flex;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none}
 .brandmark{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center;color:#fff;flex-shrink:0}
@@ -101,7 +101,7 @@ img{display:block;max-width:100%}
 .shot{height:208px;position:relative;overflow:hidden;background:var(--sf3);border-bottom:1px solid var(--line);cursor:pointer}
 .shot iframe{position:absolute;z-index:1;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
 .shot .loading{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mo);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#aab1bd}
-.shot .ftag{position:absolute;z-index:2;top:9px;left:9px;background:rgba(16,19,24,.84);color:#fff;font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;border-radius:4px;backdrop-filter:blur(4px)}
+.shot .ftag{position:absolute;z-index:2;top:9px;left:9px;background:rgba(16,19,24,.84);color:#fff;font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;border-radius:4px;-webkit-backdrop-filter:blur(4px)}
 .shot .fpages{position:absolute;z-index:2;top:9px;right:9px;background:rgba(255,255,255,.94);color:var(--ink2);font-size:8.5px;font-weight:700;padding:3px 6px;border-radius:4px}
 .shot .fnew{position:absolute;z-index:2;bottom:9px;left:9px;background:var(--ac);color:#fff;font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;border-radius:4px}
 .card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
@@ -183,7 +183,7 @@ img{display:block;max-width:100%}
       <span class="brandtag">Store</span>
     </a>
     <nav class="topnav">
-      <a href="index">All websites</a>
+      <a href="dashboard.html">All websites</a>
       <a class="on" href="store" aria-current="page">Templates</a>
       <a href="studio" id="studioLink">Studio</a>
       <a href="guide" id="guideLink">Guide</a>
@@ -244,7 +244,7 @@ img{display:block;max-width:100%}
       <div class="sf-col">
         <h3>Explore</h3>
         <ul>
-          <li><a href="index">Websites</a></li>
+          <li><a href="dashboard.html">Websites</a></li>
           <li><a href="store">Templates</a></li>
           <li><a href="studio">Studio</a></li>
           <li><a href="guide">Guide</a></li>
@@ -490,7 +490,7 @@ function applyTemplate(i){
   var t=TPL[i];if(!t)return;
   var btns=qa('[data-use]');
   btns.forEach(function(b){b.setAttribute('disabled','disabled')});
-  var go=function(){location.href='index?tpl='+i};
+  var go=function(){location.href='studio.html?tpl='+i};
   setTimeout(go,120);
 }
 function openFullSize(){
@@ -541,7 +541,7 @@ $('dside').addEventListener('click',function(ev){
   if(use){applyTemplate(+use.dataset.use);return}
   if(ev.target.closest('#dback2'))closeDetail();
 });
-$('newSite').addEventListener('click',function(){location.href='studio?new=1'});
+$('newSite').addEventListener('click',function(){location.href='studio.html?new=1'});
 window.addEventListener('resize',function(){if(current>=0)renderDetailFrame()});
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){if(current>=0)closeDetail();return}
@@ -549,16 +549,16 @@ document.addEventListener('keydown',function(e){
   if(e.key==='ArrowRight'&&current>=0){detailPage=Math.min(detailPage,(tplPages(TPL[current]).length)-1);renderDetailPages();renderDetailFrame()}
   if(e.key==='ArrowLeft'&&current>=0){detailPage=Math.max(0,detailPage-1);renderDetailPages();renderDetailFrame()}
 });
-// Return link: keep the studio path and query when the store was opened from there.
-// Accepts index, index.html, /Hostly/index and index?view=studio, then normalises to a clean URL.
+// Return link: keep the studio page when the store was opened from there.
+// Accepts studio, studio.html, index and index.html, and keeps the page hash.
 (function(){
   try{
     var from=new URLSearchParams(location.search).get('from');
     if(!from)return;
     var u=new URL(from,location.href);
     if(u.origin!==location.origin)return;
-    if(/\/index(?:\.html)?$/.test(u.pathname)){
-      $('studioLink').href=u.pathname.replace(/index(?:\.html)?$/,'index')+u.search+u.hash;
+    if(/\/(index|studio)(?:\.html)?$/.test(u.pathname)){
+      $('studioLink').href='studio.html'+u.hash;
     }
   }catch(e){}
 })();

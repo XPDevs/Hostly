@@ -3,7 +3,7 @@
   "short_name": "WebForge",
   "description": "A manual website builder that runs in the browser. No account, no server, export a plain folder of HTML.",
   "id": "./",
-  "start_url": "./",
+  "start_url": "./dashboard.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -15,6 +15,8 @@
     { "src": "./assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ],
   "shortcuts": [
+    { "name": "New website", "url": "./studio.html#/new" },
+    { "name": "Dashboard", "url": "./dashboard.html" },
     { "name": "Template store", "url": "./store" },
     { "name": "Studio guide", "url": "./guide" }
   ]

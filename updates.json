@@ -1,17 +1,15 @@
 {
-  "version": "3.4.2",
-  "build": "2026.12.10.1",
+  "version": "3.5.0",
+  "build": "2026.12.10.2",
   "channel": "stable",
   "released": "2026-12-10",
   "notes": [
-    { "type": "new", "text": "Folder backups: choose a folder once and the studio writes a full library copy there while work changes" },
-    { "type": "new", "text": "Restore a backup file, and ask the browser to keep the library when space gets low" },
-    { "type": "new", "text": "Review mode shows the built site full screen with page controls, ready for a phone or tablet" },
-    { "type": "improved", "text": "Large photos are resized and converted to WebP before they enter the asset library" },
-    { "type": "improved", "text": "Paste an image from the clipboard straight onto the canvas" },
-    { "type": "improved", "text": "Undo history survives a reload for seven days" },
-    { "type": "improved", "text": "Fonts are served from this site, so no request goes to Google" },
-    { "type": "new", "text": "Home screen icons for iOS and Android, with a maskable icon" }
+    { "type": "new", "text": "A new home page for new users, with the latest version notes and browser support" },
+    { "type": "new", "text": "A dashboard page for saved websites, with draft, review and ready filters and quick actions" },
+    { "type": "improved", "text": "The studio is now the editor only, and opens your latest website straight away" },
+    { "type": "improved", "text": "A website and a page keep a number, so a direct link opens that exact page" },
+    { "type": "improved", "text": "Firefox support, and a clear note where folder backup needs Chrome or Edge" },
+    { "type": "improved", "text": "The service worker caches the new pages, so the dashboard and studio open offline" }
   ],
   "minVersion": "3.0.0"
 }
