@@ -115,6 +115,8 @@ It works from a folder, a static host or a USB stick. Keep the files together: t
 | `_redirects` | Clean URL rules for Netlify and Cloudflare Pages |
 | `_headers` | Security and cache defaults for hosts that read it |
 | `netlify.toml` | Netlify build, redirect and header configuration |
+| `sitemap.xml` | Sitemap of the six public pages, with clean addresses |
+| `robots.txt` | Crawl rules and the sitemap address |
 | `vercel.json` | Vercel clean URL and rewrite configuration |
 | `manifest.webmanifest` | Installable app metadata |
 | `404.html` | Resolves clean paths on hosts without rewrite support |
