@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="wf-version" content="3.5.0">
+<title>Dashboard — WebForge Studio</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Your WebForge dashboard. Open a saved website or page straight away, see draft, review and ready work, or start a new site. No account and nothing is uploaded.">
+<link rel="canonical" href="https://xpdevs.github.io/WebForge/dashboard.html">
+<meta property="og:title" content="Dashboard — WebForge Studio">
+<meta property="og:description" content="Your saved websites, with pages, status and direct links. A local-first visual website builder.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xpdevs.github.io/WebForge/dashboard.html">
+<meta property="og:site_name" content="WebForge Studio">
+<meta property="og:image" content="https://xpdevs.github.io/WebForge/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#101318">
+<style>
+:root{
+  --ink:#101318;--ink2:#3d444f;--mu:#6d7480;--li:#9aa1ad;
+  --line:#e4e7ec;--line2:#d3d8e0;--bg:#f5f6f8;--sf:#fff;--sf2:#f8f9fb;--sf3:#eff1f5;
+  --ac:#2f5bea;--ac2:#2447c8;--acs:#edf1fe;--ab:#cfdbfb;
+  --ok:#0b7a4b;--oks:#eaf7f0;--warn:#96590a;--dgs:#fdeeee;--dg:#c02b2b;
+  --r:8px;--rl:12px;--sh1:0 1px 2px rgba(16,24,40,.05);--sh2:0 8px 24px rgba(16,24,40,.09);
+  --ui:'Inter',system-ui,-apple-system,sans-serif;--dp:'Bricolage Grotesque',Georgia,serif;--mo:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--ui);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+::selection{background:var(--ab)}
+svg{display:block;flex:none}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:4px}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:14px;height:58px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.brand img{width:30px;height:30px;border-radius:8px}
+.brandname{font-family:var(--dp);font-size:16px;font-weight:800;letter-spacing:-.02em}
+.brandtag{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);background:var(--acs);padding:3px 6px;border-radius:4px}
+.nav{display:flex;align-items:center;gap:2px;margin-left:8px}
+.nav a{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px;border-radius:6px;font-size:12.5px;font-weight:600;color:var(--mu);text-decoration:none;white-space:nowrap}
+.nav a:hover{background:var(--sf3);color:var(--ink)}
+.nav a.on{background:var(--sf3);color:var(--ink)}
+.top-space{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:34px;padding:0 13px;border:1px solid var(--line);border-radius:7px;background:var(--sf);font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap;transition:.15s}
+.btn:hover{border-color:var(--line2);background:var(--sf2)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.primary:hover{background:var(--ac2);border-color:var(--ac2)}
+.btn.lg{height:42px;padding:0 18px;font-size:13.5px;border-radius:8px}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink2)}
+.btn.ghost:hover{background:var(--sf3);color:var(--ink)}
+
+/* hero */
+main{flex:1;padding:34px 0 50px}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;padding:6px 0 26px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--ok);display:inline-block}
+.hero h1{font-family:var(--dp);font-size:40px;font-weight:800;letter-spacing:-.035em;line-height:1.02;margin:10px 0 10px}
+.hero p{font-size:14px;color:var(--mu);max-width:520px;line-height:1.65}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.facts{display:flex;gap:0;flex:none;border:1px solid var(--line);background:var(--sf);border-radius:12px;overflow:hidden;box-shadow:var(--sh1)}
+.fact{padding:14px 18px;min-width:92px;border-left:1px solid var(--line)}
+.fact:first-child{border-left:0}
+.fact b{display:block;font-family:var(--dp);font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.fact span{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--li)}
+
+/* list */
+.list-head{display:flex;align-items:baseline;gap:10px;padding:18px 0 12px;border-top:1px solid var(--line)}
+.list-head h2{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.count{font-family:var(--mo);font-size:10px;color:var(--li)}
+.list-head .space{flex:1}
+.list-head .note{font-size:11.5px;color:var(--mu);text-align:right;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.site{display:flex;align-items:flex-start;gap:12px;background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:15px 16px;box-shadow:var(--sh1);transition:.16s}
+.site:hover{border-color:var(--ab);box-shadow:var(--sh2);transform:translateY(-1px)}
+.site-num{font-family:var(--mo);font-size:11px;font-weight:600;color:var(--ac);background:var(--acs);border:1px solid var(--ab);padding:3px 6px;border-radius:5px;flex:none;min-width:30px;text-align:center;margin-top:2px}
+.site-body{flex:1;min-width:0}
+.site h3{font-family:var(--dp);font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.site h3 a{text-decoration:none}
+.site h3 a:hover{color:var(--ac)}
+.site-meta{font-size:11.5px;color:var(--mu);margin-top:4px}
+.site-pages{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:10px}
+.pchip-label{font-size:8.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--li);margin-right:1px}
+.pchip{font-size:10.5px;font-weight:600;color:var(--ink2);background:var(--sf2);border:1px solid var(--line);border-radius:99px;padding:3px 9px;text-decoration:none;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pchip:hover{border-color:var(--ab);background:var(--acs);color:var(--ac)}
+.pchip.more{color:var(--mu);font-family:var(--mo);font-size:9.5px}
+.site-open{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border:1px solid var(--line);border-radius:6px;font-size:11.5px;font-weight:700;text-decoration:none;color:var(--ink2);flex:none;margin-top:2px;transition:.15s}
+.site-open:hover{border-color:var(--ac);color:var(--ac);background:var(--acs)}
+.site-open svg{width:12px;height:12px}
+
+/* empty, loading, message */
+.panel{border:1px dashed var(--line2);border-radius:14px;background:var(--sf);padding:36px 24px;text-align:center}
+.panel .mark{width:44px;height:44px;border-radius:11px;background:var(--sf3);display:grid;place-items:center;margin:0 auto 14px;color:var(--mu)}
+.panel h3{font-family:var(--dp);font-size:20px;font-weight:800;letter-spacing:-.02em}
+.panel p{color:var(--mu);font-size:13px;max-width:440px;margin:7px auto 18px;line-height:1.6}
+.panel .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.small-note{margin-top:14px;font-size:11.5px;color:var(--mu);line-height:1.6}
+.small-note b{color:var(--ink2)}
+.small-note code{font-family:var(--mo);font-size:10.5px;background:var(--sf2);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.msg{margin-top:14px;border:1px solid var(--line);border-left:3px solid var(--warn);background:#fffdf8;border-radius:8px;padding:10px 13px;font-size:12px;color:var(--ink2)}
+.msg.bad{border-left-color:var(--dg);background:var(--dgs)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* footer */
+.foot{border-top:1px solid var(--line);background:var(--sf);padding:20px 0}
+.foot-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mu)}
+.foot-in .space{flex:1}
+.foot a{text-decoration:none;color:var(--ink2);font-weight:600}
+.foot a:hover{color:var(--ac)}
+
+/* search, filters, status, actions */
+.tools{display:flex;align-items:center;gap:10px;padding:8px 0 4px;flex-wrap:wrap}
+.search{display:flex;align-items:center;gap:8px;height:34px;padding:0 11px;border:1px solid var(--line);border-radius:7px;background:var(--sf);color:var(--mu);min-width:220px;flex:0 1 300px}
+.search:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px var(--acs)}
+.search input{border:0;outline:0;background:none;width:100%;font-size:12.5px;color:var(--ink)}
+.tabs{display:flex;align-items:center;gap:2px;background:var(--sf3);border:1px solid var(--line);border-radius:8px;padding:2px;flex-wrap:wrap}
+.tabs button{height:28px;padding:0 10px;border-radius:6px;font-size:11.5px;font-weight:700;color:var(--mu);white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{background:var(--sf);color:var(--ink);box-shadow:var(--sh1)}
+.tabs button span{font-family:var(--mo);font-size:9.5px;color:var(--li);margin-left:2px}
+.status{font-size:8.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 5px;border-radius:4px;white-space:nowrap;border:1px solid var(--line);color:var(--mu);background:var(--sf2);display:inline-block;margin-right:5px;vertical-align:1px}
+.status.ready{color:var(--ok);background:var(--oks);border-color:#bfe5cf}
+.status.review{color:var(--warn);background:#fdf6e9;border-color:#f0dcb4}
+.site-side{display:flex;align-items:center;gap:4px;flex:none;margin-top:2px}
+.menu{position:relative}
+.menu summary{list-style:none;display:grid;place-items:center;width:30px;height:30px;border:1px solid transparent;border-radius:6px;cursor:pointer;font-size:15px;line-height:1;color:var(--mu)}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary:hover,.menu[open] summary{border-color:var(--line);color:var(--ink);background:var(--sf2)}
+.menu-pop{position:absolute;right:0;top:34px;z-index:30;min-width:168px;background:var(--sf);border:1px solid var(--line2);border-radius:9px;box-shadow:var(--sh2);padding:4px;display:flex;flex-direction:column}
+.menu-pop button{text-align:left;padding:8px 9px;border-radius:6px;font-size:12px;font-weight:600;color:var(--ink2)}
+.menu-pop button:hover{background:var(--sf3);color:var(--ink)}
+.menu-pop button.danger{color:var(--dg)}
+.menu-pop button.danger:hover{background:var(--dgs)}
+.menu-pop hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
+.ov{position:fixed;inset:0;z-index:60;background:rgba(16,19,24,.44);display:flex;align-items:center;justify-content:center;padding:18px}
+.ov[hidden]{display:none}
+.ov-box{width:100%;max-width:400px;background:var(--sf);border-radius:12px;box-shadow:0 20px 50px rgba(16,24,40,.25);padding:20px}
+.ov-box h3{font-family:var(--dp);font-size:19px;font-weight:800;letter-spacing:-.02em}
+.ov-box p{font-size:12.5px;color:var(--mu);margin:6px 0 12px;line-height:1.55}
+.ov-box input{width:100%;height:36px;border:1px solid var(--line2);border-radius:7px;padding:0 10px;font-size:13px;background:var(--sf)}
+.ov-box input:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px var(--acs)}
+.ov-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.ov-actions .danger{background:var(--dg);border-color:var(--dg);color:#fff}
+.ov-actions .danger:hover{background:#a82424;border-color:#a82424}
+
+@media (max-width:980px){
+  .nav a span{display:none}
+  .nav a{padding:0 9px}
+  .top .btn span{display:none}
+  .top .btn{padding:0 10px}
+}
+@media (max-width:900px){
+  .hero{flex-direction:column;align-items:flex-start}
+  .facts{width:100%}
+  .fact{flex:1;min-width:0}
+  .list-head .note{display:none}
+}
+@media (max-width:720px){
+  .nav{order:3;margin-left:0;flex:1}
+  .top-in{flex-wrap:wrap;height:auto;padding:8px 0;row-gap:6px}
+  main{padding:22px 0 40px}
+  .hero h1{font-size:31px}
+  .grid{grid-template-columns:1fr}
+  .site{flex-wrap:wrap}
+  .site-side{margin-left:auto}
+  .tools{gap:8px}
+  .search{flex:1 1 100%;min-width:0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html" aria-label="WebForge home">
+      <img src="assets/favicon.svg" width="30" height="30" alt="">
+      <span><span class="brandname">WebForge</span> <span class="brandtag">Studio</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html" title="Home">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+        <span>Home</span>
+      </a>
+      <a class="on" href="dashboard.html" aria-current="page" title="Dashboard">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="store.html" title="Templates">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span>Templates</span>
+      </a>
+      <a href="guide.html" title="Guide">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        <span>Guide</span>
+      </a>
+      <a href="studio.html" title="Studio">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/></svg>
+        <span>Studio</span>
+      </a>
+    </nav>
+    <div class="top-space"></div>
+    <a class="btn" href="studio.html" title="Open the studio">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      <span>Open the studio</span>
+    </a>
+    <a class="btn primary" href="studio.html#/new" title="New website">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <span>New website</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <span class="eyebrow"><i></i>Your dashboard</span>
+        <h1 id="title">Your websites</h1>
+        <p>Every website is saved in this browser. Open one and go straight to the page you need, or start something new. No account and nothing is uploaded.</p>
+        <div class="hero-actions">
+          <a class="btn primary lg" href="studio.html#/new">Start a blank website</a>
+          <a class="btn lg" href="store.html">Browse 276 templates</a>
+        </div>
+      </div>
+      <div class="facts" aria-label="Your totals">
+        <div class="fact"><b id="factSites">0</b><span>Websites</span></div>
+        <div class="fact"><b id="factPages">0</b><span>Pages</span></div>
+        <div class="fact"><b id="factBlocks">0</b><span>Blocks</span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="saved">
+      <div class="tools">
+        <label class="search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="q" type="search" placeholder="Search websites" aria-label="Search websites" autocomplete="off">
+        </label>
+        <div class="tabs" id="filters" role="group" aria-label="Filter by status">
+          <button type="button" class="on" data-f="all">All <span>0</span></button>
+          <button type="button" data-f="draft">Draft <span>0</span></button>
+          <button type="button" data-f="review">In review <span>0</span></button>
+          <button type="button" data-f="ready">Ready <span>0</span></button>
+        </div>
+      </div>
+      <div class="list-head">
+        <h2 id="saved">Saved in this browser</h2>
+        <span class="count" id="count"></span>
+        <span class="space"></span>
+        <span class="note" id="storeNote">Reading local storage</span>
+      </div>
+      <div class="grid" id="sites" aria-live="polite"></div>
+      <div id="empty" hidden></div>
+      <div id="message" class="msg" hidden></div>
+      <p class="small-note">Each website and page has a number that stays the same. A direct link looks like <code>studio.html#/project/1/page/2</code>. The studio shows the address for the page you have open, so you can copy it and return later.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>WebForge Studio, your files, your browser.</span>
+    <span class="space"></span>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="studio.html">Studio</a>
+    <a href="store.html">Templates</a>
+    <a href="guide.html">Guide</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </div>
+</footer>
+
+<noscript><div class="wrap"><div class="msg bad">Your browser has JavaScript off, so this list cannot load. <a href="studio.html">Open the studio</a> in a browser with JavaScript on.</div></div></noscript>
+
+<div id="dlg" class="ov" hidden>
+  <div class="ov-box" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" aria-describedby="dlgMsg">
+    <h3 id="dlgTitle">Rename website</h3>
+    <p id="dlgMsg"></p>
+    <input id="dlgInput" type="text" autocomplete="off" maxlength="80" aria-label="Website name">
+    <div class="ov-actions">
+      <button id="dlgCancel" class="btn" type="button">Cancel</button>
+      <button id="dlgOk" class="btn primary" type="button">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/studio-routes.js"></script>
+
+<script>
+(function () {
+  'use strict';
+  var routes = window.WFRoutes;
+  var DB_NAME = 'webforge.studio';
+  var PROJ_KEY = 'webforge.projects.v2';
+  var sites = document.getElementById('sites');
+  var empty = document.getElementById('empty');
+  var message = document.getElementById('message');
+  var count = document.getElementById('count');
+  var storeNote = document.getElementById('storeNote');
+  var qInput = document.getElementById('q');
+  var filters = document.getElementById('filters');
+  var dlg = document.getElementById('dlg');
+  var dlgTitle = document.getElementById('dlgTitle');
+  var dlgMsg = document.getElementById('dlgMsg');
+  var dlgInput = document.getElementById('dlgInput');
+  var dlgOk = document.getElementById('dlgOk');
+  var dlgCancel = document.getElementById('dlgCancel');
+  var all = [], mode = 'local', filter = 'all', term = '', pending = null;
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function label(status) { return status === 'ready' ? 'Ready' : status === 'review' ? 'In review' : 'Draft'; }
+  function statusClass(status) { return status === 'ready' ? 'ready' : status === 'review' ? 'review' : ''; }
+
+  function legacy() {
+    try {
+      var list = JSON.parse(localStorage.getItem(PROJ_KEY) || '[]');
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+
+  /* Read the same database as the studio. */
+  function readProjects() {
+    return new Promise(function (resolve) {
+      if (!('indexedDB' in window)) return resolve({ list: legacy(), mode: 'local' });
+      var settled = false;
+      var finish = function (value) { if (!settled) { settled = true; resolve(value); } };
+      var req;
+      try { req = indexedDB.open(DB_NAME, 2); }
+      catch (e) { return finish({ list: legacy(), mode: 'local' }); }
+      req.onupgradeneeded = function () {
+        var d = req.result;
+        if (!d.objectStoreNames.contains('projects')) d.createObjectStore('projects', { keyPath: 'id' });
+        if (!d.objectStoreNames.contains('settings')) d.createObjectStore('settings', { keyPath: 'key' });
+        if (!d.objectStoreNames.contains('components')) d.createObjectStore('components', { keyPath: 'id' });
+        if (!d.objectStoreNames.contains('assets')) d.createObjectStore('assets', { keyPath: 'id' });
+      };
+      req.onsuccess = function () {
+        var d = req.result;
+        if (!d.objectStoreNames.contains('projects')) {
+          d.close();
+          return finish({ list: legacy(), mode: 'local' });
+        }
+        try {
+          var tx = d.transaction('projects', 'readonly');
+          var rows = tx.objectStore('projects').getAll();
+          rows.onsuccess = function () {
+            var list = rows.result || [];
+            d.close();
+            finish({ list: list.length ? list : legacy(), mode: 'indexeddb' });
+          };
+          rows.onerror = function () { d.close(); finish({ list: legacy(), mode: 'local' }); };
+        } catch (e) { d.close(); finish({ list: legacy(), mode: 'local' }); }
+      };
+      req.onerror = function () { finish({ list: legacy(), mode: 'local' }); };
+      req.onblocked = function () { finish({ list: legacy(), mode: 'local' }); };
+      setTimeout(function () { finish({ list: legacy(), mode: 'local' }); }, 4000);
+    });
+  }
+
+  /* Write every website back in one transaction. */
+  function writeAll(list) {
+    return new Promise(function (resolve, reject) {
+      if (mode !== 'indexeddb') {
+        try { localStorage.setItem(PROJ_KEY, JSON.stringify(list)); resolve(); }
+        catch (e) { reject(e); }
+        return;
+      }
+      var req;
+      try { req = indexedDB.open(DB_NAME, 2); } catch (e) { return reject(e); }
+      req.onupgradeneeded = function () {
+        var d = req.result;
+        if (!d.objectStoreNames.contains('projects')) d.createObjectStore('projects', { keyPath: 'id' });
+        if (!d.objectStoreNames.contains('settings')) d.createObjectStore('settings', { keyPath: 'key' });
+        if (!d.objectStoreNames.contains('components')) d.createObjectStore('components', { keyPath: 'id' });
+        if (!d.objectStoreNames.contains('assets')) d.createObjectStore('assets', { keyPath: 'id' });
+      };
+      req.onsuccess = function () {
+        var d = req.result;
+        try {
+          var tx = d.transaction('projects', 'readwrite');
+          var store = tx.objectStore('projects');
+          store.clear();
+          list.forEach(function (p) { store.put(p); });
+          tx.oncomplete = function () { d.close(); resolve(); };
+          tx.onerror = function () { d.close(); reject(tx.error); };
+        } catch (e) { d.close(); reject(e); }
+      };
+      req.onerror = function () { reject(req.error); };
+      req.onblocked = function () { reject(new Error('The database is blocked by another tab.')); };
+    });
+  }
+
+  function card(p) {
+    var pages = Array.isArray(p.pages) ? p.pages.slice() : [];
+    routes.ensurePageNums(pages);
+    var blocks = pages.reduce(function (total, pg) { return total + ((pg.els || []).length); }, 0);
+    var href = routes.studioUrl(p.num);
+    var status = p.status || 'draft';
+    var chips = pages.slice(0, 5).map(function (pg) {
+      return '<a class="pchip" href="' + routes.studioUrl(p.num, pg.num) + '" title="Open ' + esc(pg.name || 'page') + '">' + esc(pg.name || 'Page') + '</a>';
+    }).join('');
+    if (pages.length > 5) chips += '<span class="pchip more">+' + (pages.length - 5) + '</span>';
+    return '<article class="site" data-id="' + esc(p.id) + '">' +
+      '<span class="site-num" title="Website number">' + pad(p.num) + '</span>' +
+      '<div class="site-body">' +
+        '<h3><a href="' + href + '">' + esc(p.name || 'Untitled website') + '</a></h3>' +
+        '<p class="site-meta"><span class="status ' + statusClass(status) + '">' + label(status) + '</span>' + pages.length + ' page' + (pages.length === 1 ? '' : 's') + ' · ' + blocks + ' block' + (blocks === 1 ? '' : 's') + ' · Saved ' + esc(routes.when(p.updated)) + '</p>' +
+        (chips ? '<div class="site-pages"><span class="pchip-label">Pages</span>' + chips + '</div>' : '') +
+      '</div>' +
+      '<div class="site-side">' +
+        '<a class="site-open" href="' + href + '" aria-label="Open ' + esc(p.name || 'website') + '">Open' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>' +
+        '<details class="menu"><summary title="More actions for ' + esc(p.name || 'this website') + '" aria-label="More actions for ' + esc(p.name || 'this website') + '">···</summary>' +
+          '<div class="menu-pop">' +
+            '<button type="button" data-act="rename">Rename</button>' +
+            '<button type="button" data-act="dup">Duplicate</button>' +
+            '<button type="button" data-act="ready">Mark as ready</button>' +
+            '<button type="button" data-act="review">Move to review</button>' +
+            '<button type="button" data-act="draft">Move to draft</button>' +
+            '<hr><button type="button" class="danger" data-act="del">Delete website</button>' +
+          '</div>' +
+        '</details>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function visible() {
+    return all.filter(function (p) {
+      var status = p.status || 'draft';
+      if (filter !== 'all' && status !== filter) return false;
+      if (!term) return true;
+      var hay = ((p.name || '') + ' ' + ((p.meta && p.meta.org) || '')).toLowerCase();
+      return hay.indexOf(term) !== -1;
+    });
+  }
+
+  function renderFilters() {
+    var tally = { all: all.length, draft: 0, review: 0, ready: 0 };
+    all.forEach(function (p) {
+      var s = p.status || 'draft';
+      if (tally[s] === undefined) tally[s] = 0;
+      tally[s]++;
+    });
+    Array.prototype.forEach.call(filters.querySelectorAll('[data-f]'), function (b) {
+      var kind = b.getAttribute('data-f');
+      b.classList.toggle('on', kind === filter);
+      var slot = b.querySelector('span');
+      if (slot) slot.textContent = tally[kind] || 0;
+    });
+  }
+
+  function showMessage(text, bad) {
+    message.textContent = text;
+    message.className = 'msg' + (bad ? ' bad' : '');
+    message.hidden = false;
+  }
+
+  function paint() {
+    routes.ensureProjectNums(all);
+    all.sort(function (a, b) { return (Number(b.updated) || 0) - (Number(a.updated) || 0); });
+
+    var pages = all.reduce(function (n, p) { return n + ((p.pages || []).length); }, 0);
+    var blocks = all.reduce(function (n, p) {
+      return n + (p.pages || []).reduce(function (m, pg) { return m + ((pg.els || []).length); }, 0);
+    }, 0);
+    document.getElementById('factSites').textContent = all.length;
+    document.getElementById('factPages').textContent = pages;
+    document.getElementById('factBlocks').textContent = blocks;
+    renderFilters();
+    var shown = visible();
+    count.textContent = !all.length ? '' : (shown.length === all.length ? all.length + (all.length === 1 ? ' website' : ' websites') : shown.length + ' of ' + all.length + ' websites');
+    storeNote.textContent = mode === 'indexeddb' ? 'IndexedDB in this browser' : 'Local storage in this browser';
+
+    if (!all.length) {
+      sites.innerHTML = '';
+      empty.hidden = false;
+      empty.innerHTML = '<div class="panel">' +
+        '<span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>' +
+        '<h3>No websites yet</h3>' +
+        '<p>Start a blank page or choose a finished template. Everything stays in this browser until you export it.</p>' +
+        '<div class="row"><a class="btn primary" href="studio.html#/new">New website</a><a class="btn" href="store.html">Browse templates</a><a class="btn ghost" href="index.html">Go to the homepage</a></div>' +
+      '</div>';
+      return;
+    }
+    if (!shown.length) {
+      sites.innerHTML = '';
+      empty.hidden = false;
+      empty.innerHTML = '<div class="panel">' +
+        '<h3>No websites match this view</h3>' +
+        '<p>Try another status, or clear the search to see all ' + all.length + ' websites.</p>' +
+        '<div class="row"><button type="button" class="btn primary" id="clearView">Show all websites</button></div>' +
+      '</div>';
+      return;
+    }
+    empty.hidden = true;
+    sites.innerHTML = shown.map(card).join('');
+  }
+
+  function closeMenus() {
+    Array.prototype.forEach.call(document.querySelectorAll('.menu[open]'), function (m) { m.removeAttribute('open'); });
+  }
+
+  function openDialog(opts) {
+    pending = opts;
+    dlgTitle.textContent = opts.title;
+    dlgMsg.textContent = opts.msg || '';
+    dlgInput.value = opts.value || '';
+    dlgInput.hidden = !opts.input;
+    dlgOk.textContent = opts.ok || 'Save';
+    dlgOk.className = 'btn ' + (opts.danger ? 'danger' : 'primary');
+    dlg.hidden = false;
+    if (opts.input) setTimeout(function () { dlgInput.focus(); dlgInput.select(); }, 30);
+    else dlgOk.focus();
+  }
+  function closeDialog() { dlg.hidden = true; pending = null; }
+
+  function saveList(next, text) {
+    writeAll(next).then(function () {
+      all = next;
+      paint();
+      if (text) showMessage(text, false);
+    }).catch(function () {
+      showMessage('The browser refused the change. Open the studio and try again.', true);
+      paint();
+    });
+  }
+
+  filters.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-f]');
+    if (!b) return;
+    filter = b.getAttribute('data-f');
+    paint();
+  });
+  qInput.addEventListener('input', function () {
+    term = qInput.value.toLowerCase().trim();
+    paint();
+  });
+  empty.addEventListener('click', function (ev) {
+    if (!ev.target.closest('#clearView')) return;
+    filter = 'all';
+    term = '';
+    qInput.value = '';
+    paint();
+  });
+
+  sites.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('[data-act]');
+    if (!btn) return;
+    var art = btn.closest('.site');
+    var p = art && all.filter(function (x) { return x.id === art.getAttribute('data-id'); })[0];
+    if (!p) return;
+    var act = btn.getAttribute('data-act');
+    closeMenus();
+
+    if (act === 'rename') {
+      openDialog({
+        title: 'Rename website',
+        msg: 'The name appears on the dashboard and in the exported page titles.',
+        input: true, value: p.name || '', ok: 'Save name',
+        onOk: function (name) {
+          if (!name) return;
+          saveList(all.map(function (x) {
+            return x.id === p.id ? Object.assign({}, x, { name: name, updated: Date.now() }) : x;
+          }), 'Website renamed');
+        }
+      });
+      return;
+    }
+    if (act === 'dup') {
+      var copy = JSON.parse(JSON.stringify(p));
+      copy.id = 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      copy.name = (p.name || 'Website') + ' copy';
+      copy.created = Date.now();
+      copy.updated = Date.now();
+      saveList([copy].concat(all), 'Website duplicated');
+      return;
+    }
+    if (act === 'ready' || act === 'review' || act === 'draft') {
+      saveList(all.map(function (x) {
+        return x.id === p.id ? Object.assign({}, x, { status: act, updated: Date.now() }) : x;
+      }), 'Status set to ' + label(act));
+      return;
+    }
+    if (act === 'del') {
+      openDialog({
+        title: 'Delete ' + (p.name || 'this website'),
+        msg: 'The website and all its pages are removed from this browser. An exported ZIP or project file stays yours. This cannot be undone.',
+        ok: 'Delete website', danger: true,
+        onOk: function () {
+          saveList(all.filter(function (x) { return x.id !== p.id; }), 'Website deleted');
+        }
+      });
+    }
+  });
+  document.addEventListener('click', function (ev) { if (!ev.target.closest('.menu')) closeMenus(); });
+  dlgOk.addEventListener('click', function () {
+    var cb = pending && pending.onOk;
+    if (pending && pending.input && !dlgInput.value.trim()) { dlgInput.focus(); return; }
+    var value = dlgInput.value.trim();
+    closeDialog();
+    if (cb) cb(value);
+  });
+  dlgCancel.addEventListener('click', closeDialog);
+  dlg.addEventListener('mousedown', function (ev) { if (ev.target === dlg) closeDialog(); });
+  dlgInput.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter') { ev.preventDefault(); dlgOk.click(); }
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !dlg.hidden) closeDialog(); });
+
+  readProjects().then(function (result) {
+    all = result.list;
+    mode = result.mode;
+    paint();
+    if (mode === 'local' && all.length) {
+      showMessage('This browser blocked the studio database, so the list uses local storage. The studio does the same.', false);
+    }
+  }).catch(function () {
+    all = [];
+    paint();
+    showMessage('The browser could not read the saved websites. Open the studio to check them.', true);
+  });
+})();
+</script>
+
+</body>
+</html>

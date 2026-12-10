@@ -86,7 +86,7 @@ function cs(e){
   if(e.asp)s.push('aspect-ratio:'+e.asp);
   if(e.cur)s.push('cursor:'+e.cur);
   if(e.tsh)s.push('text-shadow:'+e.tsh);
-  if(e.bf)s.push('backdrop-filter:'+e.bf);
+  if(e.bf)s.push('-webkit-backdrop-filter:'+e.bf);
   if(e.cp)s.push('clip-path:'+e.cp);
   if(e.tt)s.push('text-transform:'+e.tt);
   if(e.ws)s.push('white-space:'+e.ws);

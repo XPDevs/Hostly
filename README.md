@@ -25,7 +25,7 @@ Version 3.4 adds a full Studio settings dialog with light, dark and system theme
 
 | Item | Detail |
 | --- | --- |
-| **Version** | 3.4.1 |
+| **Version** | 3.5.0 |
 | **Type** | Static browser app, no backend |
 | **Licence** | GNU General Public License, version 3 |
 | **Templates** | 276 complete sites across 49 categories |
@@ -266,11 +266,11 @@ These are captures of the running studio in a desktop browser, not mockups. The 
 ## Quick start
 
 1. Download or clone this folder.
-2. Open `index.html` in a modern browser, or serve the folder with any static server and visit `/`. The dashboard lists your websites.
-3. Open the studio, then start from a blank canvas or choose one of the 276 templates.
+2. Open `index.html` in a modern browser, or serve the folder with any static server and visit `/`. The home page explains the studio and links to everything else.
+3. Open `dashboard.html` to see saved websites, or go straight to `studio.html` and start from a blank canvas or one of the 276 templates.
 4. Edit the page, preview it at desktop, tablet and mobile widths, then export the files.
 
-Each website and each page has a small number that stays the same. Open one directly with `studio.html#/project/2` or `studio.html#/project/2/page/3`. The studio shows the current address in the browser bar, so you can copy it and return later. The dashboard uses the same links.
+Each website and each page has a small number that stays the same. Open one directly with `studio.html#/project/2` or `studio.html#/project/2/page/3`. The editor shows the current address in the browser bar, so you can copy it and return later. The dashboard uses the same links.
 
 It works from a folder, a static host or a USB stick. Keep the files together: the store needs `js/studio-data.js`, `js/studio-content.js` and `js/studio-templates.js`, while the studio also loads the remaining `js/studio-*.js` files. Stylesheets live in `css/`, scripts in `js/`, and the fonts and app icons in `assets/`.
 
@@ -280,8 +280,9 @@ It works from a folder, a static host or a USB stick. Keep the files together: t
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Dashboard: every saved website with its number and a direct link to each page |
-| `studio.html` | The complete studio: editor, pages, tablet and mobile versions, site check, history and updates |
+| `index.html` | Home page for new users: what the studio does, the latest version notes and browser support |
+| `dashboard.html` | Dashboard: every saved website with its status, number and a direct link to each page |
+| `studio.html` | The editor only: canvas, pages, tablet and mobile versions, site check, history and updates |
 | `store.html` | Standalone template store with 276 complete websites, live previews and filters |
 | `guide.html` | Desktop-first documentation site with search, chapter sidebar, in-page contents and print styles |
 | `sitemap.html` | HTML site map listing every public page, guide chapter and legal page |
@@ -459,6 +460,7 @@ App navigation uses clean addresses, not file extensions:
 | Clean address | File on disk |
 | --- | --- |
 | `/index` | `index.html` |
+| `/dashboard` | `dashboard.html` |
 | `/studio` | `studio.html` |
 | `/store` | `store.html` |
 | `/guide` | `guide.html` |
@@ -500,15 +502,25 @@ See [Privacy Policy](privacy.html) and [Terms of Service](terms.html) for the fu
 - Clean URLs need a host that rewrites requests, or the included fallback router. A plain `file://` folder keeps `.html` links.
 - Static hosting cannot provide real form inboxes, live inventory or real-time booking availability without a third-party service.
 
+### Browser support
+
+| Browser | Editor, dashboard and home | Folder backup | Install |
+| --- | --- | --- | --- |
+| Chrome and Edge | Yes | Yes, the File System Access API | Install prompt |
+| Firefox | Yes | Download a backup file | Browser menu |
+| Safari | Yes | Download a backup file | Add to Home Screen |
+
+The tests run in Chromium. Firefox and Safari use the same standard APIs. The studio checks for the folder picker and shows the download path when it is missing. Project storage falls back to local storage when IndexedDB is blocked. The interface also keeps `-webkit-` prefixes for backdrop blur and guards the install prompt, so an older browser loses polish, not data.
+
 ## Updates and releases
 
-The running version is in `<meta name="wf-version">` in `index.html`. The latest published version is in `updates.json`.
+The running version is in `<meta name="wf-version">` in `studio.html`. The latest published version is in `updates.json`.
 
 On load, when the tab becomes visible after six hours, every six hours, when the connection returns, and from the **Check for updates** button, the studio fetches `updates.json` with no cache and compares the two versions. If a newer version exists it shows an **Update available** chip with a changelog, current and latest build, a diagnostics copy and a **Reload and update** button. A newly installed service worker is detected separately; applying it posts `SKIP_WAITING`, waits for `controllerchange` and reloads.
 
 ### Publishing a release
 
-1. Change `<meta name="wf-version" content="3.4.1">` in `index.html`.
+1. Change `<meta name="wf-version" content="3.5.0">` in `studio.html`. Update the same value in `index.html` and `dashboard.html` if you want the pages to agree.
 2. Change `version`, `build`, `released` and `notes` in `updates.json`.
 
 Keep the files static; no server code is involved. Opening from `file://` reports local mode instead of trying to fetch.

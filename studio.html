@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="wf-version" content="3.4.1">
+<meta name="wf-version" content="3.5.0">
 <title>WebForge Studio — the editor</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="description" content="A local-first visual website builder. Start from a blank page or 276 templates, import an existing HTML site, add responsive rules, then export clean HTML and CSS you can host anywhere. No account, tracking or AI.">
@@ -278,7 +278,7 @@ body.wf-resizing,body.wf-resizing *{cursor:var(--wf-rs-cursor,nwse-resize)!impor
 
 
 /* modals */
-.overlay{position:fixed;inset:0;background:rgba(16,19,24,.44);backdrop-filter:blur(3px);z-index:400;display:none;align-items:center;justify-content:center;padding:24px 18px;overflow-y:auto}
+.overlay{position:fixed;inset:0;background:rgba(16,19,24,.44);-webkit-backdrop-filter:blur(3px);z-index:400;display:none;align-items:center;justify-content:center;padding:24px 18px;overflow-y:auto}
 .overlay.open{display:flex}
 .modal{background:var(--sf);border-radius:var(--rl);width:100%;max-width:560px;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);box-shadow:var(--sh3);border:1px solid var(--line);position:relative;animation:pop .18s ease;display:flex;flex-direction:column;overflow:hidden}
 .modal-h,.modal-f{flex:0 0 auto}
@@ -321,7 +321,7 @@ body.wf-resizing,body.wf-resizing *{cursor:var(--wf-rs-cursor,nwse-resize)!impor
 .shortcut-row .kbd{font-size:9.5px;padding:3px 6px;color:var(--ink2)}
 
 /* palette */
-#palette{position:fixed;inset:0;background:rgba(16,19,24,.42);backdrop-filter:blur(3px);z-index:120;display:none;justify-content:center;align-items:flex-start;padding-top:14vh}
+#palette{position:fixed;inset:0;background:rgba(16,19,24,.42);-webkit-backdrop-filter:blur(3px);z-index:120;display:none;justify-content:center;align-items:flex-start;padding-top:14vh}
 #palette.open{display:flex}
 .pal-box{width:100%;max-width:560px;background:#fff;border-radius:10px;box-shadow:var(--sh3);border:1px solid var(--line);overflow:hidden;animation:pop .15s ease}
 .pal-input{display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid var(--line)}
@@ -467,7 +467,7 @@ body.wf-resizing,body.wf-resizing *{cursor:var(--wf-rs-cursor,nwse-resize)!impor
 .tcard2:hover{border-color:var(--ab);box-shadow:0 14px 34px rgba(16,24,40,.12);transform:translateY(-2px)}
 .tprev{height:200px;position:relative;overflow:hidden;background:#eef1f5;border-bottom:1px solid var(--line);flex-shrink:0}
 .tprev iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
-.tprev .tprev-tag{position:absolute;top:8px;left:8px;background:rgba(16,19,24,.82);color:#fff;font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;border-radius:4px;backdrop-filter:blur(4px)}
+.tprev .tprev-tag{position:absolute;top:8px;left:8px;background:rgba(16,19,24,.82);color:#fff;font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;border-radius:4px;-webkit-backdrop-filter:blur(4px)}
 .tprev .tprev-pages{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.92);color:var(--ink2);font-size:8.5px;font-weight:700;padding:3px 6px;border-radius:4px}
 .tprev .tprev-load{position:absolute;inset:0;display:grid;place-items:center;color:#aab1bd;font-family:var(--mo);font-size:9px;letter-spacing:.12em;text-transform:uppercase}
 .tcard2-body{padding:12px 13px 13px;display:flex;flex-direction:column;gap:5px;flex:1}
@@ -1213,7 +1213,7 @@ html[data-ui-theme="dark"] .set-theme .shot i[data-light]{background:#f2f4f8}
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#101318">
 </head>
-<body class="home-mode">
+<body class="editing">
 <div id="home">
   <div class="home-top">
     <div class="ht-brand">
@@ -1243,7 +1243,7 @@ html[data-ui-theme="dark"] .set-theme .shot i[data-light]{background:#f2f4f8}
     <div class="home-wrap">
       <section class="land-hero">
         <div class="land-copy">
-          <div class="home-kicker"><span class="home-version">Version 3.4.1</span><span id="homeKickerFacts">A local-first website studio</span></div>
+          <div class="home-kicker"><span class="home-version">Version 3.5.0</span><span id="homeKickerFacts">A local-first website studio</span></div>
           <h1>Build a website you actually own.</h1>
           <p class="land-sub">A complete visual studio in your browser. Start from a blank page or a finished template, import an existing site, then export clean HTML and CSS you can host anywhere. No account, no tracking, no AI and no monthly platform.</p>
           <div class="land-actions">
@@ -1288,7 +1288,7 @@ html[data-ui-theme="dark"] .set-theme .shot i[data-light]{background:#f2f4f8}
             <div class="ls-row"><span>Storage</span><b id="sideStore">IndexedDB</b></div>
             <div class="ls-row"><span>Saved</span><b id="sideSize">calculating</b></div>
             <div class="ls-row"><span>Connection</span><b id="netPill">Online</b></div>
-            <div class="ls-row"><span>Version</span><b id="sideVersion">3.4.1</b></div>
+            <div class="ls-row"><span>Version</span><b id="sideVersion">3.5.0</b></div>
             <div class="ls-row"><span>Library</span><b id="sideTpl">0 templates</b></div>
             <div class="ls-row"><span>Blocks</span><b id="sideBlocks">0</b></div>
             <div class="ls-row"><span>Actions</span><b id="sideTools">0</b></div>
@@ -1427,7 +1427,7 @@ html[data-ui-theme="dark"] .set-theme .shot i[data-light]{background:#f2f4f8}
             <div class="sf-col">
               <h3>Explore</h3>
               <ul>
-                <li><a href="index" data-wf-page="index">Websites</a></li>
+                <li><a href="dashboard.html" data-wf-page="dashboard">Websites</a></li>
                 <li><a href="store" data-wf-page="store">Templates</a></li>
                 <li><a href="studio">Studio</a></li>
                 <li><a href="guide" data-wf-page="guide">Guide</a></li>
@@ -1958,7 +1958,7 @@ html[data-ui-theme="dark"] .set-theme .shot i[data-light]{background:#f2f4f8}
           <p>There is no hosting, form handling or database. Forms are visual only until you connect them yourself. Export gives you the files, so you stay in control.</p>
         </div>
       </div>
-      <div class="about-ver"><span>Version 3.4.1, local-first studio</span><span>Made for the open web</span></div>
+      <div class="about-ver"><span>Version 3.5.0, local-first studio</span><span>Made for the open web</span></div>
     </div>
     <div class="modal-f">
       <button class="btn" data-open="m-shortcuts">Keyboard shortcuts</button>
@@ -2469,6 +2469,7 @@ function restore(h){
       const page=newPage('Home','home',d.els);state.pages=[page];state.pageId=page.id;
     }
     state.theme=Object.assign(state.theme,d.theme);state.meta=Object.assign(state.meta,d.meta);state.name=d.name;
+    pageNum=state.pages.reduce((m,p)=>Math.max(m,Number(p.num)||0),0)+1;
     if(Array.isArray(d.collections))state.collections=d.collections;
     if(state.sel&&!state.els.some(e=>e.id===state.sel))state.sel=null;
     state.multi=(state.multi||[]).filter(id=>id!==state.sel&&state.els.some(e=>e.id===id));
@@ -5046,10 +5047,7 @@ function loadProject(id){
 }
 function showHome(){
   if(document.body.classList.contains('editing'))save(true);
-  document.body.classList.remove('editing');
-  document.body.classList.add('home-mode');
-  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
-  renderHome();
+  location.href='dashboard.html';
 }
 function showEditor(){
   document.body.classList.add('editing');
@@ -5159,7 +5157,7 @@ function renderHome(){
   $('sideTpl').textContent=TPL.length+' templates';
   if($('sideBlocks'))$('sideBlocks').textContent=Object.keys(REG).length+' blocks';
   if($('sideTools'))$('sideTools').textContent=(window.WFPlus&&WFPlus.count?WFPlus.count:'loading')+(window.WFPlus&&WFPlus.count?' actions':'');
-  if($('sideVersion'))$('sideVersion').textContent=(document.querySelector('meta[name="wf-version"]')||{}).content||'3.4.1';
+  if($('sideVersion'))$('sideVersion').textContent=(document.querySelector('meta[name="wf-version"]')||{}).content||'3.5.0';
   if($('homeKickerFacts'))$('homeKickerFacts').textContent=TPL.length+' templates, '+Object.keys(REG).length+' blocks, '+((window.WFPlus&&WFPlus.count)||0)+' local actions';
   $('factSaved').textContent=storeMode==='indexeddb'?'Browser':'Local';
   if($('sideStore'))$('sideStore').textContent=storeMode==='indexeddb'?'IndexedDB, this browser':'Local storage, this browser';
@@ -5313,7 +5311,7 @@ function initHome(){
     if(b.dataset.hv==='templates'){openStore();return}
     qa('.ht-nav [data-hv]').forEach(x=>x.classList.toggle('on',x===b));renderHome();
   }));
-  $('brandHome').addEventListener('click',showHome);
+  $('brandHome').addEventListener('click',()=>{location.href='dashboard.html'});
   $('brandHome').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showHome()}});
   $('homeBtn').addEventListener('click',showHome);
   $('saveBtn').addEventListener('click',saveNow);
@@ -5543,7 +5541,7 @@ function projectNumNow(){
   return p&&p.num?p.num:0;
 }
 function syncStudioUrl(){
-  if(!activeProjectId||!document.body.classList.contains('editing'))return;
+  if(bootRoute||!activeProjectId||!document.body.classList.contains('editing'))return;
   const p=curPage();
   const hash=WFRoutes.projectHash(projectNumNow(),p&&p.num);
   if(!hash||location.hash===hash)return;
@@ -5555,7 +5553,7 @@ function applyStudioRoute(){
   if(r.home){showHome();return true}
   if(!r.project)return false;
   const hit=WFRoutes.findProject(projectList(),r.project);
-  if(!hit)return false;
+  if(!hit){showEditor();syncStudioUrl();toast('Website '+r.project+' is not in this browser. Opened your latest website.');return true}
   openProjectById(hit.id);
   if(r.page){
     const pg=WFRoutes.findPage(state.pages,r.page);
@@ -5575,7 +5573,7 @@ function initWelcome(){
 
 
 SD.bind({state,pageHref,curPage});
-let hadDraft=false;
+let hadDraft=false,bootRoute=true;
 (async function boot(){
   loadPrefs();
   await initStorage();
@@ -5600,7 +5598,11 @@ let hadDraft=false;
   rememberActive();
   initApp();
   templateFromQuery();
-  if(!applyStudioRoute()&&document.body.classList.contains('editing'))syncStudioUrl();
+  applyStudioRoute();
+  bootRoute=false;
+  if(!state.pages.length)newBlankProject();
+  if(!document.body.classList.contains('editing'))showEditor();
+  syncStudioUrl();
   window.addEventListener('hashchange',()=>{applyStudioRoute()});
   if(location.hash==='#guide')location.replace(wfUrl('guide'));
 })().then(()=>{window.__wfReady=true;window.dispatchEvent(new Event('wf-ready'))});

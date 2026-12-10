@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 const READY = () => window.__wfReady === true;
-const PAGES = ['/', '/store.html', '/guide.html', '/privacy.html', '/terms.html', '/sitemap.html', '/404.html'];
+const PAGES = ['/', '/dashboard.html', '/store.html', '/guide.html', '/privacy.html', '/terms.html', '/sitemap.html', '/404.html'];
 const WIDTHS = [280, 320, 390, 768, 1024, 1440];
 
 test.describe('Responsive layout', () => {
@@ -27,11 +27,11 @@ test.describe('Responsive layout', () => {
       await page.goto('/studio.html', { waitUntil: 'load' });
       await page.waitForFunction(READY, null, { timeout: 30000 });
       const size = await page.evaluate(() => {
-        const button = document.getElementById('homeNew').getBoundingClientRect();
+        const button = document.getElementById('saveBtn').getBoundingClientRect();
         const doc = document.documentElement;
         return { right: button.right, width: button.width, over: doc.scrollWidth - doc.clientWidth };
       });
-      expect(size.width, `the main button at ${width}px`).toBeGreaterThan(60);
+      expect(size.width, `the main button at ${width}px`).toBeGreaterThan(20);
       expect(size.right, `the main button at ${width}px`).toBeLessThanOrEqual(width);
       expect(size.over, `the page at ${width}px`).toBeLessThanOrEqual(1);
     }

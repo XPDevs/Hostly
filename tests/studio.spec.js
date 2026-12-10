@@ -7,18 +7,19 @@ test.describe('WebForge Studio smoke', () => {
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
 
-    await page.goto('/');
-    await expect(page).toHaveTitle(/your websites/i);
+    await page.goto('/dashboard.html');
+    await expect(page).toHaveTitle(/dashboard/i);
     await expect(page.locator('#title')).toHaveText('Your websites');
     await expect(page.locator('#empty')).toBeVisible();
     expect(errors).toEqual([]);
   });
 
-  test('the studio opens at its own address', async ({ page }) => {
+  test('the studio opens at its own address as the editor', async ({ page }) => {
     await page.goto('/studio.html');
     await page.waitForFunction(READY, null, { timeout: 30000 });
-    await expect(page.locator('#home')).toBeVisible();
-    await expect(page).toHaveURL(/studio\.html$/);
+    await expect(page.locator('#home')).toBeHidden();
+    expect(await page.evaluate(() => document.body.classList.contains('editing'))).toBe(true);
+    await expect(page).toHaveURL(/studio\.html#\/project\/\d+\/page\/\d+$/);
   });
 
   test('a blank project opens from the new query', async ({ page }) => {

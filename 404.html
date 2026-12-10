@@ -42,7 +42,7 @@
   }
   a{color:inherit}
   button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-  .top{height:60px;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 22px;backdrop-filter:blur(10px);position:relative;z-index:2}
+  .top{height:60px;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 22px;-webkit-backdrop-filter:blur(10px);position:relative;z-index:2}
   .brand{display:flex;align-items:center;gap:9px;text-decoration:none}
   .brandmark{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center;color:#fff}
   .brandname{font-family:var(--dp);font-size:16px;font-weight:800;letter-spacing:-.02em}
@@ -202,7 +202,7 @@
   </a>
   <span class="spacer"></span>
   <nav class="topnav" aria-label="Primary">
-    <a href="index" data-app-link="index">Websites</a>
+    <a href="dashboard.html" data-app-link="dashboard">Websites</a>
     <a href="store" data-app-link="store">Templates</a>
     <a href="guide" data-app-link="guide">Guide</a>
   </nav>
@@ -225,7 +225,7 @@
           <a class="btn" href="guide" data-app-link="guide">Read the guide</a>
         </div>
         <div class="links">
-          <a class="link" href="index" data-app-link="index"><b>Your websites</b><span>Open saved projects, imports and exports.</span></a>
+          <a class="link" href="dashboard.html" data-app-link="dashboard"><b>Your websites</b><span>Open saved projects, imports and exports.</span></a>
           <a class="link" href="store" data-app-link="store"><b>Template store</b><span>Start from a finished, editable website.</span></a>
           <a class="link" href="guide" data-app-link="guide"><b>Studio guide</b><span>Learn the editor from first page to publish.</span></a>
         </div>
@@ -246,7 +246,7 @@
       <div class="sf-col">
         <h3>Explore</h3>
         <ul>
-          <li><a href="index" data-app-link="index">Websites</a></li>
+          <li><a href="dashboard.html" data-app-link="dashboard">Websites</a></li>
           <li><a href="store" data-app-link="store">Templates</a></li>
           <li><a href="studio" data-app-link="studio">Studio</a></li>
           <li><a href="guide" data-app-link="guide">Guide</a></li>
@@ -293,7 +293,7 @@
 (function () {
   'use strict';
 
-  var pages = { index: 'index.html', studio: 'studio.html', store: 'store.html', guide: 'guide.html', privacy: 'privacy.html', terms: 'terms.html', sitemap: 'sitemap.html' };
+  var pages = { index: 'index.html', dashboard: 'dashboard.html', studio: 'studio.html', store: 'store.html', guide: 'guide.html', privacy: 'privacy.html', terms: 'terms.html', sitemap: 'sitemap.html' };
   var path = location.pathname.replace(/\/+$/, '');
   var last = path.split('/').pop() || '';
   var name = last.replace(/\.html?$/i, '');

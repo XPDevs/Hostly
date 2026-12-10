@@ -22,7 +22,7 @@ test.describe('Studio pages and numbered links', () => {
     expect(saved.project).toBeGreaterThan(0);
     expect(saved.page).toBeGreaterThan(0);
 
-    await page.goto('/');
+    await page.goto('/dashboard.html');
     await expect(page.locator('.site')).toHaveCount(1);
     await expect(page.locator('.site-num')).toHaveText(String(saved.project).padStart(2, '0'));
     await expect(page.locator('.site h3')).toHaveText(saved.name);
@@ -51,7 +51,7 @@ test.describe('Studio pages and numbered links', () => {
     expect(saved.about).not.toBe(saved.home);
     await page.evaluate(() => persistNow());
 
-    await page.goto('/');
+    await page.goto('/dashboard.html');
     await page.goto('/studio.html#/project/' + saved.project + '/page/' + saved.home);
     await page.waitForFunction(READY, null, { timeout: 30000 });
     const first = await page.evaluate(() => ({
@@ -122,10 +122,59 @@ test.describe('Studio pages and numbered links', () => {
     expect(blank.hash).toMatch(/^#\/project\/\d+\/page\/\d+$/);
   });
 
-  test('the studio home keeps a clean address', async ({ page }) => {
+  test('the studio always opens the editor', async ({ page }) => {
     await page.goto('/studio.html');
     await page.waitForFunction(READY, null, { timeout: 30000 });
-    await expect(page.locator('#home')).toBeVisible();
-    expect(await page.evaluate(() => location.hash)).toBe('');
+    await page.waitForFunction(STUDIO, null, { timeout: 30000 });
+    await expect(page.locator('#home')).toBeHidden();
+    expect(await page.evaluate(() => document.body.classList.contains('editing'))).toBe(true);
+    expect(await page.evaluate(() => location.hash)).toMatch(/^#\/project\/\d+\/page\/\d+$/);
+  });
+
+  test('the studio brand goes to the dashboard', async ({ page }) => {
+    await page.goto('/studio.html');
+    await page.waitForFunction(READY, null, { timeout: 30000 });
+    await page.click('#brandHome');
+    await page.waitForURL(/dashboard\.html$/);
+    await expect(page.locator('#title')).toHaveText('Your websites');
+  });
+
+  test('an old link to the studio opens studio.html', async ({ page }) => {
+    await page.goto('/?new');
+    await page.waitForFunction(READY, null, { timeout: 30000 });
+    await page.waitForFunction(STUDIO, null, { timeout: 30000 });
+    expect(await page.evaluate(() => location.pathname)).toBe('/studio.html');
+    expect(await page.evaluate(() => document.body.classList.contains('editing'))).toBe(true);
+  });
+
+  test('an unknown website number opens the latest website instead', async ({ page }) => {
+    await page.goto('/studio.html#/project/99');
+    await page.waitForFunction(READY, null, { timeout: 30000 });
+    await page.waitForFunction(STUDIO, null, { timeout: 30000 });
+    const opened = await page.evaluate(() => ({
+      editing: document.body.classList.contains('editing'),
+      hash: location.hash
+    }));
+    expect(opened.editing).toBe(true);
+    expect(opened.hash).toMatch(/^#\/project\/\d+\/page\/\d+$/);
+    expect(opened.hash).not.toContain('/project/99');
+  });
+
+  test('a template from the store opens in the studio', async ({ page }) => {
+    await page.goto('/store.html');
+    const name = await page.evaluate(() => TPL[0].name);
+    await page.locator('[data-use]').first().click();
+    await page.waitForURL(/\/studio\.html(\?|$)/, { timeout: 30000 });
+    await page.waitForFunction(READY, null, { timeout: 45000 });
+    await page.waitForFunction(() => document.body.classList.contains('editing'), null, { timeout: 45000 });
+    expect(await page.evaluate(() => state.name)).toBe(name);
+    expect(await page.evaluate(() => location.search)).toBe('');
+  });
+
+  test('the store returns to the same studio page', async ({ page }) => {
+    await page.goto('/store.html?from=' + encodeURIComponent('studio.html#/project/1/page/2'));
+    expect(await page.locator('#studioLink').getAttribute('href')).toBe('studio.html#/project/1/page/2');
+    await page.goto('/store.html?from=' + encodeURIComponent('studio#/project/3/page/1'));
+    expect(await page.locator('#studioLink').getAttribute('href')).toBe('studio.html#/project/3/page/1');
   });
 });

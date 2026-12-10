@@ -13,6 +13,11 @@
   status = 200
 
 [[redirects]]
+  from = "/dashboard"
+  to = "/dashboard.html"
+  status = 200
+
+[[redirects]]
   from = "/studio"
   to = "/studio.html"
   status = 200
@@ -30,6 +35,11 @@
 [[redirects]]
   from = "/index.html"
   to = "/index"
+  status = 301
+
+[[redirects]]
+  from = "/dashboard.html"
+  to = "/dashboard"
   status = 301
 
 [[redirects]]

@@ -93,7 +93,7 @@ img { max-width: 100%; }
   height: var(--top);
   background: rgba(255, 255, 255, .96);
   border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 .doc-top-in {
   max-width: var(--shell);
