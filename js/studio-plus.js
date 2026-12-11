@@ -2097,7 +2097,6 @@
         };
         list.unshift(copy);
         writeProjects(list);
-        if (typeof renderHome === 'function') renderHome();
         toastMsg('Website duplicated as “' + copy.name + '”');
       } catch (e) { toastMsg('The website could not be duplicated'); }
     });
@@ -2355,18 +2354,6 @@
       b.title = 'Open the Studio+ tools, Alt P';
       b.addEventListener('click', openPanel);
       stage.insertBefore(b, count);
-    }
-    var home = document.querySelector('.home-top');
-    var importBtn = document.getElementById('homeImport');
-    if (home && importBtn && !document.getElementById('wfpHomeBtn')) {
-      var h = document.createElement('button');
-      h.id = 'wfpHomeBtn';
-      h.type = 'button';
-      h.className = 'btn ghost wfp-launch';
-      h.innerHTML = '<span class="wfp-plus">+</span> Studio+ tools';
-      h.title = 'Open the Studio+ tools, Alt P';
-      h.addEventListener('click', openPanel);
-      home.insertBefore(h, importBtn);
     }
   }
 

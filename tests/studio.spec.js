@@ -17,7 +17,7 @@ test.describe('WebForge Studio smoke', () => {
   test('the studio opens at its own address as the editor', async ({ page }) => {
     await page.goto('/studio.html');
     await page.waitForFunction(READY, null, { timeout: 30000 });
-    await expect(page.locator('#home')).toBeHidden();
+    await expect(page.locator('#home')).toHaveCount(0);
     expect(await page.evaluate(() => document.body.classList.contains('editing'))).toBe(true);
     await expect(page).toHaveURL(/studio\.html#\/project\/\d+\/page\/\d+$/);
   });

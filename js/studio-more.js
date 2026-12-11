@@ -1,6 +1,6 @@
 /* WebForge Studio, workspace extras.
-   Project folders, tags and bulk actions, named versions, an export size report,
-   a page weight panel and a publish checklist. Everything stays in this browser.
+   Named versions, an export size report, a page weight panel and a publish
+   checklist for the editor. Everything stays in this browser.
    Loaded after the editor and hooked into its existing functions. */
 (function () {
   'use strict';
@@ -8,13 +8,7 @@
   var doc = document;
   var byId = function (id) { return doc.getElementById(id); };
 
-  var folderFilter = '';
-  var tagFilter = '';
-  var sortBy = 'updated';
-  var viewMode = 'grid';
-  var picked = Object.create(null);
   var versionPid = '';
-  var viewBound = false;
   var installed = false;
 
   /* ---------- helpers ---------- */
@@ -22,9 +16,6 @@
   function txt(v) { return String(v == null ? '' : v); }
   function clean(t) { return String(t == null ? '' : t).toLowerCase().replace(/[^a-z0-9]+/g, '') || 'site'; }
   function projectOf(id) { return projectList().filter(function (p) { return p.id === id; })[0]; }
-  function listOf(p) { return Array.isArray(p && p.pages) ? p.pages : []; }
-  function blocksOf(p) { return listOf(p).reduce(function (n, pg) { return n + ((pg.els || []).length); }, 0); }
-  function tagsOf(p) { return Array.isArray(p && p.tags) ? p.tags.filter(Boolean) : []; }
   function size(n) {
     n = Number(n) || 0;
     if (n < 1024) return n + ' B';
@@ -45,377 +36,6 @@
     if (box) box.checked = !!on;
     var btn = byId('wOptimise');
     if (btn) btn.textContent = on ? 'Stop reducing the size' : 'Reduce the export size';
-  }
-
-  /* ---------- dashboard toolbar ---------- */
-  function injectTools(grid) {
-    if (byId('projTools')) return;
-    var tools = doc.createElement('div');
-    tools.className = 'proj-tools';
-    tools.id = 'projTools';
-    tools.innerHTML =
-      '<div class="folders" id="folderBar"></div>' +
-      '<div class="tool-right">' +
-        '<select id="projSort" aria-label="Sort websites">' +
-          '<option value="updated">Last edited</option>' +
-          '<option value="created">Date created</option>' +
-          '<option value="name">Name</option>' +
-          '<option value="pages">Most pages</option>' +
-          '<option value="blocks">Most blocks</option>' +
-        '</select>' +
-        '<div class="pv-seg" id="projView">' +
-          '<button type="button" data-pview="grid" class="on">Grid</button>' +
-          '<button type="button" data-pview="list">List</button>' +
-        '</div>' +
-        '<button type="button" class="btn sm" id="projSelectAll">Select all</button>' +
-      '</div>';
-    grid.parentNode.insertBefore(tools, grid);
-
-    var bulk = doc.createElement('div');
-    bulk.className = 'bulk-bar';
-    bulk.id = 'bulkBar';
-    bulk.hidden = true;
-    tools.parentNode.insertBefore(bulk, tools.nextSibling);
-
-    byId('folderBar').addEventListener('click', function (ev) {
-      var b = ev.target.closest('[data-folder]');
-      if (b) { folderFilter = b.dataset.folder || ''; renderHome(); return; }
-      var t = ev.target.closest('[data-cleartag]');
-      if (t) { tagFilter = ''; renderHome(); }
-    });
-    byId('projSort').addEventListener('change', function () { sortBy = this.value; renderHome(); });
-    byId('projView').addEventListener('click', function (ev) {
-      var b = ev.target.closest('[data-pview]');
-      if (!b) return;
-      viewMode = b.dataset.pview;
-      renderHome();
-    });
-    byId('projSelectAll').addEventListener('click', function () {
-      var cards = Array.prototype.slice.call(byId('projGrid').querySelectorAll('.pcard'))
-        .filter(function (c) { return c.style.display !== 'none'; });
-      var all = cards.length > 0 && cards.every(function (c) { return picked[c.dataset.proj]; });
-      cards.forEach(function (c) { if (all) delete picked[c.dataset.proj]; else picked[c.dataset.proj] = 1; });
-      renderHome();
-    });
-    bulk.addEventListener('click', function (ev) {
-      var b = ev.target.closest('[data-bulk]');
-      if (b) runBulk(b.dataset.bulk);
-    });
-  }
-
-  function renderTools() {
-    var bar = byId('folderBar');
-    if (!bar) return;
-    var list = projectList();
-    var counts = {};
-    list.forEach(function (p) {
-      var f = txt(p.folder).trim();
-      if (f) counts[f] = (counts[f] || 0) + 1;
-    });
-    var folders = Object.keys(counts).sort(function (a, b) { return a.localeCompare(b); });
-    var html = '<button type="button" class="chip' + (folderFilter ? '' : ' on') + '" data-folder="">All websites, ' + list.length + '</button>';
-    folders.forEach(function (f) {
-      html += '<button type="button" class="chip' + (folderFilter === f ? ' on' : '') + '" data-folder="' + esc(f) + '">' + esc(f) + ', ' + counts[f] + '</button>';
-    });
-    if (tagFilter) html += '<button type="button" class="chip on" data-cleartag="">Tag, ' + esc(tagFilter) + '</button>';
-    bar.innerHTML = html;
-    var sel = byId('projSort');
-    if (sel) sel.value = sortBy;
-    var seg = byId('projView');
-    if (seg) Array.prototype.forEach.call(seg.querySelectorAll('[data-pview]'), function (b) {
-      b.classList.toggle('on', b.dataset.pview === viewMode);
-    });
-    var grid = byId('projGrid');
-    if (grid) grid.classList.toggle('list', viewMode === 'list');
-  }
-
-  function decorate(card, p) {
-    var id = p.id;
-    if (!card.querySelector('[data-psel]')) {
-      var box = doc.createElement('button');
-      box.type = 'button';
-      box.className = 'psel' + (picked[id] ? ' on' : '');
-      box.dataset.psel = id;
-      box.setAttribute('aria-label', 'Select ' + p.name);
-      box.setAttribute('aria-pressed', picked[id] ? 'true' : 'false');
-      box.innerHTML = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
-      card.querySelector('.pthumb').appendChild(box);
-    }
-    card.classList.toggle('selected', !!picked[id]);
-
-    var body = card.querySelector('.pbody');
-    if (body && !body.querySelector('.pchips')) {
-      var row = doc.createElement('div');
-      row.className = 'pchips';
-      var bits = '';
-      var folder = txt(p.folder).trim();
-      if (folder) bits += '<span class="pfolder">' + esc(folder) + '</span>';
-      tagsOf(p).slice(0, 4).forEach(function (t) {
-        bits += '<button type="button" class="ptag" data-ptag="' + esc(t) + '">' + esc(t) + '</button>';
-      });
-      row.innerHTML = bits;
-      if (bits) body.appendChild(row);
-    }
-
-    var menu = card.querySelector('.pmenu');
-    if (menu && !menu.querySelector('[data-pversions]')) {
-      var extra = doc.createElement('span');
-      extra.innerHTML =
-        '<button type="button" data-pversions="' + esc(id) + '">Named versions</button>' +
-        '<button type="button" data-pfolder="' + esc(id) + '">Move to a folder</button>' +
-        '<button type="button" data-ptagsedit="' + esc(id) + '">Edit tags</button>';
-      menu.insertBefore(extra, menu.querySelector('hr'));
-    }
-
-    var hide = (folderFilter && txt(p.folder).trim() !== folderFilter) || (tagFilter && tagsOf(p).indexOf(tagFilter) < 0);
-    card.style.display = hide ? 'none' : '';
-  }
-
-  function applyOrder(grid) {
-    var cards = Array.prototype.slice.call(grid.querySelectorAll('.pcard'));
-    if (!cards.length) return;
-    var key = {
-      updated: function (p) { return -(p.updated || 0); },
-      created: function (p) { return -(p.created || 0); },
-      name: function (p) { return txt(p.name).toLowerCase(); },
-      pages: function (p) { return -listOf(p).length; },
-      blocks: function (p) { return -blocksOf(p); }
-    }[sortBy] || function () { return 0; };
-    cards.sort(function (a, b) {
-      var pa = projectOf(a.dataset.proj) || {};
-      var pb = projectOf(b.dataset.proj) || {};
-      var va = key(pa), vb = key(pb);
-      if (va < vb) return -1;
-      if (va > vb) return 1;
-      return 0;
-    });
-    cards.forEach(function (c) { grid.appendChild(c); });
-  }
-
-  function renderBulk() {
-    var bar = byId('bulkBar');
-    if (!bar) return;
-    var ids = Object.keys(picked).filter(function (id) { return !!projectOf(id); });
-    ids.forEach(function (id) { if (!projectOf(id)) delete picked[id]; });
-    if (!ids.length) { bar.hidden = true; bar.innerHTML = ''; return; }
-    bar.hidden = false;
-    bar.innerHTML =
-      '<span class="bcount">' + ids.length + ' selected</span>' +
-      '<button type="button" class="btn sm" data-bulk="export">Export as one ZIP</button>' +
-      '<button type="button" class="btn sm" data-bulk="folder">Move to a folder</button>' +
-      '<button type="button" class="btn sm" data-bulk="tag">Add a tag</button>' +
-      '<button type="button" class="btn sm" data-bulk="ready">Mark as ready</button>' +
-      '<span class="bspace"></span>' +
-      '<button type="button" class="btn sm danger" data-bulk="delete">Delete</button>' +
-      '<button type="button" class="btn sm ghost" data-bulk="clear">Clear</button>';
-  }
-
-  function selectedIds() {
-    return Object.keys(picked).filter(function (id) { return !!projectOf(id); });
-  }
-
-  function runBulk(kind) {
-    var ids = selectedIds();
-    if (!ids.length) return;
-    if (kind === 'clear') { picked = Object.create(null); renderHome(); return; }
-    if (kind === 'export') {
-      var files = [], used = {};
-      ids.forEach(function (id) {
-        var p = projectOf(id);
-        if (!p) return;
-        var folder = txt(p.folder).trim();
-        var base = (folder ? clean(folder) + '/' : '') + clean(p.name) + '/';
-        if (used[base]) base = (folder ? clean(folder) + '/' : '') + clean(p.name) + '-' + id.slice(-3) + '/';
-        used[base] = 1;
-        (projectFiles(p) || []).forEach(function (f) { files.push({ name: base + f.name, text: f.text }); });
-      });
-      if (!files.length) return;
-      download('websites.zip', zipStore(files), 'application/zip');
-      toast('ZIP downloaded with ' + files.length + ' files from ' + ids.length + ' websites');
-      return;
-    }
-    if (kind === 'delete') {
-      askConfirm({
-        title: 'Delete ' + ids.length + ' websites',
-        msg: 'Every page in these websites is removed from this browser database. Exported files stay yours. This cannot be undone.',
-        ok: 'Delete websites',
-        onOk: function () {
-          var active = ids.indexOf(activeProjectId) >= 0;
-          var left = projectList().filter(function (p) { return ids.indexOf(p.id) < 0; });
-          ids.forEach(function (id) { delete picked[id]; });
-          writeProjects(left);
-          if (active) { activeProjectId = ''; state.name = 'Untitled website'; rememberActive(); }
-          showHome();
-          renderHome();
-          toast('Deleted ' + ids.length + ' websites');
-        }
-      });
-      return;
-    }
-    if (kind === 'ready') {
-      var list = projectList();
-      ids.forEach(function (id) {
-        var p = list.filter(function (x) { return x.id === id; })[0];
-        if (p) { p.status = 'ready'; p.updated = Date.now(); }
-      });
-      writeProjects(list);
-      renderHome();
-      toast(ids.length + ' websites marked as ready');
-      return;
-    }
-    if (kind === 'folder') {
-      askConfirm({
-        title: 'Move ' + ids.length + ' websites',
-        msg: 'Type a folder name. Use the same name again to group more websites. Leave it empty to remove the folder.',
-        label: 'Folder name',
-        value: '',
-        ok: 'Move websites',
-        onOk: function (name) {
-          var list = projectList();
-          ids.forEach(function (id) {
-            var p = list.filter(function (x) { return x.id === id; })[0];
-            if (p) { p.folder = txt(name).trim(); p.updated = Date.now(); }
-          });
-          writeProjects(list);
-          renderHome();
-          toast(txt(name).trim() ? 'Moved to ' + name : 'Folder removed');
-        }
-      });
-      return;
-    }
-    if (kind === 'tag') {
-      askConfirm({
-        title: 'Tag ' + ids.length + ' websites',
-        msg: 'Type one tag or several tags separated by commas. Tags make it easy to find a group later.',
-        label: 'Tags',
-        value: '',
-        ok: 'Add tags',
-        onOk: function (value) {
-          var add = txt(value).split(',').map(function (t) { return t.trim(); }).filter(Boolean);
-          if (!add.length) return;
-          var list = projectList();
-          ids.forEach(function (id) {
-            var p = list.filter(function (x) { return x.id === id; })[0];
-            if (!p) return;
-            p.tags = Array.isArray(p.tags) ? p.tags : [];
-            add.forEach(function (t) { if (p.tags.indexOf(t) < 0) p.tags.push(t); });
-            p.updated = Date.now();
-          });
-          writeProjects(list);
-          renderHome();
-          toast(add.length + ' tags added');
-        }
-      });
-    }
-  }
-
-  function enhanceHome() {
-    var grid = byId('projGrid');
-    if (!grid) return;
-    injectTools(grid);
-    var list = projectList();
-    var tools = byId('projTools');
-    if (tools) tools.hidden = !list.length;
-    Array.prototype.forEach.call(grid.querySelectorAll('.pcard'), function (card) {
-      var p = list.filter(function (x) { return x.id === card.dataset.proj; })[0];
-      if (p) decorate(card, p);
-    });
-    document.querySelectorAll('#projGrid .pcard').forEach(function (c) {
-      if (!projectOf(c.dataset.proj)) c.remove();
-    });
-    applyOrder(grid);
-    renderTools();
-    renderBulk();
-    var visible = Array.prototype.filter.call(grid.querySelectorAll('.pcard'), function (c) { return c.style.display !== 'none'; }).length;
-    var count = byId('homeCount');
-    if (count && (folderFilter || tagFilter)) {
-      count.textContent = visible + ' of ' + list.length + ' websites in this view';
-    }
-    var empty = byId('folderEmpty');
-    if (!visible && list.length && (folderFilter || tagFilter)) {
-      if (!empty) {
-        empty = doc.createElement('div');
-        empty.id = 'folderEmpty';
-        empty.className = 'home-empty';
-        empty.style.gridColumn = '1/-1';
-        empty.innerHTML = '<h3>Nothing here yet</h3><p>No website matches this folder or tag. Choose another filter in the toolbar.</p>';
-        grid.appendChild(empty);
-      }
-    } else if (empty) empty.remove();
-  }
-
-  /* ---------- card and toolbar events ---------- */
-  function bindHomeEvents() {
-    if (viewBound) return;
-    var grid = byId('projGrid');
-    if (!grid) return;
-    viewBound = true;
-    grid.addEventListener('click', function (ev) {
-      var sel = ev.target.closest('[data-psel]');
-      if (sel) {
-        var id = sel.dataset.psel;
-        if (picked[id]) delete picked[id]; else picked[id] = 1;
-        renderHome();
-        return;
-      }
-      var tag = ev.target.closest('[data-ptag]');
-      if (tag) { tagFilter = tag.dataset.ptag; renderHome(); return; }
-      var pf = ev.target.closest('[data-pfolder]');
-      if (pf) { closeMenus(); return folderFor([pf.dataset.pfolder]); }
-      var pe = ev.target.closest('[data-ptagsedit]');
-      if (pe) { closeMenus(); return tagsFor([pe.dataset.ptagsedit]); }
-      var pv = ev.target.closest('[data-pversions]');
-      if (pv) { closeMenus(); openVersions(pv.dataset.pversions); return; }
-    });
-  }
-
-  function closeMenus() {
-    Array.prototype.forEach.call(doc.querySelectorAll('[data-pmenubox]'), function (b) { b.classList.remove('open'); });
-  }
-
-  function folderFor(ids) {
-    var p = projectOf(ids[0]);
-    if (!p) return;
-    askConfirm({
-      title: 'Move to a folder',
-      msg: 'Type a folder name, or leave it empty to remove the folder.',
-      label: 'Folder name',
-      value: txt(p.folder),
-      ok: 'Save folder',
-      onOk: function (name) {
-        var list = projectList();
-        ids.forEach(function (id) {
-          var x = list.filter(function (y) { return y.id === id; })[0];
-          if (x) { x.folder = txt(name).trim(); x.updated = Date.now(); }
-        });
-        writeProjects(list);
-        renderHome();
-        toast(txt(name).trim() ? 'Moved to ' + name : 'Folder removed');
-      }
-    });
-  }
-
-  function tagsFor(ids) {
-    var p = projectOf(ids[0]);
-    if (!p) return;
-    askConfirm({
-      title: 'Edit tags',
-      msg: 'Type the tags separated by commas. Clear the field to remove every tag.',
-      label: 'Tags',
-      value: tagsOf(p).join(', '),
-      ok: 'Save tags',
-      onOk: function (value) {
-        var tags = txt(value).split(',').map(function (t) { return t.trim(); }).filter(Boolean);
-        var list = projectList();
-        ids.forEach(function (id) {
-          var x = list.filter(function (y) { return y.id === id; })[0];
-          if (x) { x.tags = tags.slice(); x.updated = Date.now(); }
-        });
-        writeProjects(list);
-        renderHome();
-        toast(tags.length ? 'Tags saved' : 'Tags removed');
-      }
-    });
   }
 
   /* ---------- named versions ---------- */
@@ -545,7 +165,6 @@
           applyTheme(); syncPage(); renderPages(); render(); renderLayers(); syncStyle(); commit(); save(true);
         }
         closeVersions();
-        renderHome();
         toast('Version restored');
       }
     });
@@ -846,14 +465,6 @@
     if (installed) return;
     installed = true;
 
-    var baseHome = window.renderHome;
-    window.renderHome = function () {
-      var r = baseHome.apply(this, arguments);
-      bindHomeEvents();
-      enhanceHome();
-      return r;
-    };
-
     var baseRefresh = window.refreshExportPreview;
     window.refreshExportPreview = function () {
       var r = baseRefresh.apply(this, arguments);
@@ -890,8 +501,6 @@
       );
     }
 
-    bindHomeEvents();
-    enhanceHome();
     window.__wfMoreReady = true;
   }
 
