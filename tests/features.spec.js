@@ -105,6 +105,70 @@ test.describe('Recovery, review and images', () => {
     expect(result.types[0]).toBe('img');
   });
 
+  test('several selected blocks copy to another page with their layout and style', async ({ page }) => {
+    await page.goto('/studio.html?new');
+    await page.waitForFunction(READY, null, { timeout: 30000 });
+    await page.waitForFunction(STUDIO, null, { timeout: 30000 });
+
+    const result = await page.evaluate(() => {
+      addEl('h2', { text: 'First block', x: 10, y: 10 });
+      addEl('p', { text: 'Second block', x: 10, y: 90 });
+      const ids = state.els.map((e) => e.id);
+      select(ids[0]);
+      select(ids[1], true);
+      const selected = selIds().length;
+      copySel();
+      const second = newPage('Second page', 'second');
+      state.pages.push(second);
+      switchPage(second.id);
+      const pageName = curPage().name;
+      const before = state.els.length;
+      pasteSel();
+      const after = state.els.length;
+      const types = state.els.map((e) => e.type);
+      const xs = state.els.map((e) => e.x);
+      const pasted = selIds().length;
+      applyProp('fs', '22px');
+      const sizes = state.els.map((e) => e.fs);
+      return { selected, pageName, before, after, types, xs, pasted, sizes };
+    });
+
+    expect(result.selected).toBe(2);
+    expect(result.pageName).toBe('Second page');
+    expect(result.before).toBe(0);
+    expect(result.after).toBe(2);
+    expect(result.types).toEqual(['h2', 'p']);
+    expect(result.xs).toEqual([34, 34]);
+    expect(result.pasted).toBe(2);
+    expect(result.sizes).toEqual([22, 22]);
+  });
+
+  test('the block toolbar and the layer name act on the whole selection', async ({ page }) => {
+    await page.goto('/studio.html?new');
+    await page.waitForFunction(READY, null, { timeout: 30000 });
+    await page.waitForFunction(STUDIO, null, { timeout: 30000 });
+
+    await page.evaluate(() => {
+      addEl('h2', { text: 'One', x: 40, y: 40 });
+      addEl('p', { text: 'Two', x: 40, y: 140 });
+      const ids = state.els.map((e) => e.id);
+      select(ids[0]);
+      select(ids[1], true);
+    });
+
+    await expect(page.locator('#styleBody .sel-head h3')).toHaveText('2 blocks selected');
+    await page.locator('.cel.multi.primary .el-tools button[title="Duplicate"]').dispatchEvent('click');
+    await expect.poll(() => page.evaluate(() => state.els.length)).toBe(4);
+    await expect.poll(() => page.evaluate(() => selIds().length)).toBe(2);
+
+    await page.locator('#styleBody .sec-h', { hasText: 'Layer' }).click();
+    await page.locator('#styleBody [data-k="name"]').fill('Group block');
+    await expect.poll(() => page.evaluate(() => selectedEls().map((e) => e.name))).toEqual(['Group block', 'Group block']);
+
+    await page.locator('.cel.multi.primary .el-tools button[title="Delete"]').dispatchEvent('click');
+    await expect.poll(() => page.evaluate(() => state.els.length)).toBe(2);
+  });
+
   test('exported pages carry the local fonts', async ({ page }) => {
     await page.goto('/studio.html?new');
     await page.waitForFunction(READY, null, { timeout: 30000 });

@@ -229,40 +229,6 @@
 
   /* ---------- chrome: chip, nav item, menu item, dialog ---------- */
 
-  function injectChip() {
-    if (byId('wfUpdateChip')) return;
-    var host = document.querySelector('.home-top');
-    if (!host) return;
-    var chip = document.createElement('button');
-    chip.type = 'button';
-    chip.id = 'wfUpdateChip';
-    chip.className = 'btn ghost wfu-chip';
-    chip.hidden = true;
-    chip.setAttribute('aria-live', 'polite');
-    chip.title = 'WebForge Studio update';
-    chip.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span class="wfu-chip-t">Update available</span>';
-    chip.addEventListener('click', openDialog);
-    var before = byId('homeImport');
-    if (before && before.parentNode === host) host.insertBefore(chip, before);
-    else host.appendChild(chip);
-    refs.chip = chip;
-  }
-
-  function injectNav() {
-    if (byId('wfNavUpdates')) return;
-    var nav = document.querySelector('.ht-nav');
-    if (!nav) return;
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.id = 'wfNavUpdates';
-    b.className = 'wfu-nav';
-    b.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>Updates</span>';
-    b.title = 'Check for a newer version of the studio';
-    b.addEventListener('click', openDialog);
-    nav.appendChild(b);
-    refs.nav = b;
-  }
-
   function injectMenu() {
     if (byId('wfTbUpdate')) return;
     var menu = byId('tbMore');
@@ -350,8 +316,6 @@
 
   function injectAll() {
     injectCSS();
-    injectChip();
-    injectNav();
     injectMenu();
     injectDialog();
   }

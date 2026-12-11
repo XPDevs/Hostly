@@ -1286,17 +1286,6 @@
     if (prev && prev.parentNode === bar) bar.insertBefore(b, prev.nextSibling); else bar.appendChild(b);
     b.addEventListener('click', function () { openPro('overview'); });
   }
-  function addHomeLink() {
-    if ($('wfProHome')) return;
-    var host = document.querySelector('.home-top');
-    if (!host) return;
-    var b = document.createElement('button');
-    b.type = 'button'; b.id = 'wfProHome'; b.className = 'btn ghost'; b.setAttribute('data-pro-home', '1');
-    b.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/><path d="M19 16l2 2-2 2"/></svg><span>Publishing</span>';
-    var before = $('installBtn') || document.querySelector('.home-top .btn.primary');
-    if (before && before.parentNode === host) host.insertBefore(b, before); else host.appendChild(b);
-    b.addEventListener('click', function () { openPro('overview'); });
-  }
   function addActions() {
     try {
       if (typeof ACTIONS === 'undefined' || !Array.isArray(ACTIONS)) return;
@@ -1316,22 +1305,11 @@
       add('Rich text formatting', function () { openRichEditor(); });
     } catch (e) {}
   }
-  function addToolCard() {
-    var host = document.querySelector('.home-tools');
-    if (!host || host.querySelector('[data-pro-tool]')) return;
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'home-tool'; b.setAttribute('data-pro-tool', '1');
-    b.innerHTML = '<span class="ht-ic">PUB</span><span><b>Publishing</b><span>Blog, store, forms, search and handoff.</span></span>';
-    host.appendChild(b);
-    b.addEventListener('click', function () { openPro('overview'); });
-  }
-
   function boot() {
     if (installed) return;
     installed = true;
     injectCSS();
     addLauncher();
-    addHomeLink();
     addActions();
     try { ensureSearchBlock(); } catch (e) {}
     if (!window.WFPro) installAPI();

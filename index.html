@@ -210,7 +210,7 @@ main{flex:1;padding:38px 0 50px}
         </div>
         <p class="proof">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-          Works in current Chrome, Edge, Firefox and Safari. Folder backup needs Chrome or Edge.
+          Tested in Chromium, the engine inside Chrome and Edge. Firefox and Safari are not tested yet. Folder backup needs Chrome or Edge.
         </p>
       </div>
       <figure class="shot">
@@ -273,7 +273,7 @@ main{flex:1;padding:38px 0 50px}
           <span class="tag">Latest version</span>
           <h2>Version 3.5.0</h2>
           <div class="when">10 December 2026, stable</div>
-          <p class="desc">This release makes the studio easier to start with and easier to return to. It also adds Firefox support and direct links to every page.</p>
+          <p class="desc">This release makes the studio easier to start with and easier to return to. It also adds direct links to every page and a plain note about which browsers are tested.</p>
           <div class="more">
             <a class="btn primary" href="studio.html#/new">Try it now</a>
             <a class="btn" href="guide.html">Read the guide</a>
@@ -284,20 +284,22 @@ main{flex:1;padding:38px 0 50px}
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Dashboard page.</b> Every website with its status, pages and actions. Filters for draft, review and ready.</span></li>
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Editor-only studio.</b> The editor now opens the last website instead of a second list.</span></li>
           <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Numbered links.</b> A direct address such as <code>studio.html#/project/1/page/2</code> opens that page.</span></li>
-          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>More browsers.</b> Firefox support, and fallbacks for browsers without the folder backup feature.</span></li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Group copy and paste.</b> Select several blocks, copy or cut them, then paste them on any page. Every style field now changes the whole group.</span>
+          </li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span><b>Plain browser notes.</b> The editor is tested in Chromium. Firefox and Safari are not tested yet, and the folder backup falls back to a download.</span></li>
         </ul>
       </div>
     </section>
 
     <section class="sec" aria-labelledby="browsers">
       <div class="sec-head">
-        <h2 id="browsers">Built for the browsers you use.</h2>
-        <p>The editor uses standard web features and keeps no server. It is designed for current Chrome, Edge, Firefox and Safari.</p>
+        <h2 id="browsers">Which browsers are tested.</h2>
+        <p>The editor uses standard web features. It is tested in Chromium, the engine inside Chrome and Edge. Firefox and Safari are not tested yet, so check them on your own device before you rely on them.</p>
       </div>
       <div class="browsers">
-        <div class="browser"><span class="dot"></span><div><b>Chrome and Edge</b><span>Full editor, folder backup and install.</span></div></div>
-        <div class="browser"><span class="dot"></span><div><b>Firefox</b><span>Full editor and backup by download.</span></div></div>
-        <div class="browser"><span class="dot"></span><div><b>Safari</b><span>Full editor and backup by download.</span></div></div>
+        <div class="browser"><span class="dot"></span><div><b>Chrome and Edge</b><span>Tested in Chromium: full editor, folder backup and install.</span></div></div>
+        <div class="browser"><span class="dot" style="background:var(--warn)"></span><div><b>Firefox</b><span>Not tested yet. Uses the same standard web features.</span></div></div>
+        <div class="browser"><span class="dot" style="background:var(--warn)"></span><div><b>Safari</b><span>Not tested yet. Uses the same standard web features.</span></div></div>
         <div class="browser"><span class="dot" style="background:var(--warn)"></span><div><b>Folder backup</b><span class="note">Needs the File System Access API, so it is Chrome and Edge only. Other browsers download a backup file.</span></div></div>
       </div>
     </section>

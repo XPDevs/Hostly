@@ -4,12 +4,34 @@
   "channel": "stable",
   "released": "2026-12-10",
   "notes": [
-    { "type": "new", "text": "A new home page for new users, with the latest version notes and browser support" },
-    { "type": "new", "text": "A dashboard page for saved websites, with draft, review and ready filters and quick actions" },
-    { "type": "improved", "text": "The studio is now the editor only, and opens your latest website straight away" },
-    { "type": "improved", "text": "A website and a page keep a number, so a direct link opens that exact page" },
-    { "type": "improved", "text": "Firefox support, and a clear note where folder backup needs Chrome or Edge" },
-    { "type": "improved", "text": "The service worker caches the new pages, so the dashboard and studio open offline" }
+    {
+      "type": "new",
+      "text": "A new home page for new users, with the latest version notes and browser support"
+    },
+    {
+      "type": "new",
+      "text": "A dashboard page for saved websites, with draft, review and ready filters and quick actions"
+    },
+    {
+      "type": "improved",
+      "text": "The studio is now the editor only, and opens your latest website straight away"
+    },
+    {
+      "type": "improved",
+      "text": "A website and a page keep a number, so a direct link opens that exact page"
+    },
+    {
+      "type": "new",
+      "text": "Copy and paste several selected blocks at once, with their layout, on any page"
+    },
+    {
+      "type": "improved",
+      "text": "Plain browser notes: the editor is tested in Chromium, and Firefox and Safari are not tested yet"
+    },
+    {
+      "type": "improved",
+      "text": "The service worker caches the new pages, so the dashboard and studio open offline"
+    }
   ],
   "minVersion": "3.0.0"
 }

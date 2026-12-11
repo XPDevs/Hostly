@@ -62,7 +62,7 @@ Everything the studio and this website can do, grouped by area. Every step runs 
 - Review mode shows the built site full screen with page controls, so a finished site can be checked on a phone or tablet.
 - Command palette (Ctrl K) that searches project, edit, view, site, file, theme and Studio+ actions, and every block.
 - Preview overlay at 1440, 1280, 834 and 390 pixels, with a page picker, refresh, open in a tab and print.
-- 20 keyboard shortcuts: Undo (Ctrl Z), Redo (Ctrl Y), command palette (Ctrl K), duplicate (Ctrl D), copy (Ctrl C), paste (Ctrl V), delete (Del), deselect (Esc), nudge one pixel (arrow keys), nudge ten pixels (Shift and arrow keys), bring forward (Ctrl ]), send backward (Ctrl [), preview (Ctrl Enter), save the website (Ctrl S), download ZIP (Ctrl Shift S), close any panel (Esc), open template store (palette), run site check (palette), find and replace (Ctrl Shift F) and studio settings (Ctrl ,).
+- 21 keyboard shortcuts: Undo (Ctrl Z), Redo (Ctrl Y), command palette (Ctrl K), duplicate (Ctrl D), copy (Ctrl C), cut (Ctrl X), paste (Ctrl V), delete (Del), deselect (Esc), nudge one pixel (arrow keys), nudge ten pixels (Shift and arrow keys), bring forward (Ctrl ]), send backward (Ctrl [), preview (Ctrl Enter), save the website (Ctrl S), download ZIP (Ctrl Shift S), close any panel (Esc), open template store (palette), run site check (palette), find and replace (Ctrl Shift F) and studio settings (Ctrl ,).
 
 ### Blocks, templates and components
 
@@ -83,7 +83,7 @@ Everything the studio and this website can do, grouped by area. Every step runs 
 - Layout and flow: display, gap, flex, alignment, grid, aspect ratio, image fit and position, minimum and maximum size, overflow, position and offsets.
 - Effects: transform, filter, transition, backdrop blur, clip path, blend mode, entrance animation and cursor.
 - Copy style, paste style, reset style, centre on canvas, duplicate and delete.
-- Multi-select tools: align left, centre and right, align top, lock, unlock, duplicate all and delete all.
+- Multi-select tools: a full style panel for the whole group, copy, cut and paste with the layout kept, align left, centre and right, align top, lock, unlock, duplicate all and delete all. A copied group pastes on any page of any website in the studio.
 - Tablet and mobile overrides for every block: hide, order, width, space above, alignment and custom CSS, with reset.
 
 ### Pages and navigation
@@ -504,13 +504,13 @@ See [Privacy Policy](privacy.html) and [Terms of Service](terms.html) for the fu
 
 ### Browser support
 
-| Browser | Editor, dashboard and home | Folder backup | Install |
+| Browser | Editor and dashboard | Folder backup | Install |
 | --- | --- | --- | --- |
-| Chrome and Edge | Yes | Yes, the File System Access API | Install prompt |
-| Firefox | Yes | Download a backup file | Browser menu |
-| Safari | Yes | Download a backup file | Add to Home Screen |
+| Chrome and Edge | Tested in Chromium | Yes, the File System Access API | Install prompt |
+| Firefox | Not tested | Download a backup file | Browser menu |
+| Safari | Not tested | Download a backup file | Add to Home Screen |
 
-The tests run in Chromium. Firefox and Safari use the same standard APIs. The studio checks for the folder picker and shows the download path when it is missing. Project storage falls back to local storage when IndexedDB is blocked. The interface also keeps `-webkit-` prefixes for backdrop blur and guards the install prompt, so an older browser loses polish, not data.
+Every automated test runs in Chromium, the engine inside Chrome and Edge. Firefox and Safari use standard web APIs, but they are not tested yet. The studio checks for the folder picker and shows the download path when it is missing. Project storage falls back to local storage when IndexedDB is blocked. The interface also keeps `-webkit-` prefixes for backdrop blur and guards the install prompt, so an older browser loses polish, not data.
 
 ## Updates and releases
 

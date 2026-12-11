@@ -623,19 +623,6 @@
       b.addEventListener('click', function () { closeMenus(); API.openProject(); });
       more.appendChild(hr); more.appendChild(a); more.appendChild(b);
     }
-    var htmlBtn = document.getElementById('homeImportHtml');
-    if (htmlBtn) htmlBtn.addEventListener('click', function () { API.openHtml(); });
-    var homeMenu = document.querySelector('.ht-nav');
-    if (homeMenu) {
-      var hb = document.createElement('button');
-      hb.type = 'button';
-      hb.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 01-5 5L4 17v3h3l5.7-5.7a4 4 0 015-5l-2.3 2.3-2-2 2.3-2.3z"/></svg><span>Tools</span>';
-      hb.addEventListener('click', function () {
-        var belt = document.getElementById('homeToolbelt');
-        if (belt) belt.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-      homeMenu.appendChild(hb);
-    }
     if (typeof ACTIONS !== 'undefined' && Array.isArray(ACTIONS)) {
       ACTIONS.forEach(function (a) {
         if (a.l === 'Import project file') a.r = function () { API.openProject(); };

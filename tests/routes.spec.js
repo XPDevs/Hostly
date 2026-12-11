@@ -126,7 +126,7 @@ test.describe('Studio pages and numbered links', () => {
     await page.goto('/studio.html');
     await page.waitForFunction(READY, null, { timeout: 30000 });
     await page.waitForFunction(STUDIO, null, { timeout: 30000 });
-    await expect(page.locator('#home')).toBeHidden();
+    await expect(page.locator('#home')).toHaveCount(0);
     expect(await page.evaluate(() => document.body.classList.contains('editing'))).toBe(true);
     expect(await page.evaluate(() => location.hash)).toMatch(/^#\/project\/\d+\/page\/\d+$/);
   });
